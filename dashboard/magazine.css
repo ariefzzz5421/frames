@@ -464,3 +464,65 @@ html.splash-on .splash{display:flex;position:fixed;inset:0;z-index:200;align-ite
 .dd-menu [role="option"]:hover,.dd-menu [role="option"]:focus-visible{background:var(--color-paper);outline:none}
 .dd-menu [role="option"][aria-selected="true"]{color:var(--color-accent,var(--color-ink))}
 .dd-menu [role="option"][aria-selected="true"]::after{content:"✓";margin-left:auto;font-size:.75rem}
+
+/* Bookmark icon at title top-right */
+.story-body,.anim-body{position:relative}
+.story-body h3,.anim-body h2{padding-right:44px}
+.bookmark-btn{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--color-rule-strong);border-radius:999px;background:var(--color-sheet);color:var(--color-ink);cursor:pointer}
+.bookmark-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bookmark-btn[aria-pressed="true"]{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
+.bookmark-btn[aria-pressed="true"] svg{fill:currentColor}
+/* Theme transition previews */
+.theme-preview{position:relative;aspect-ratio:16/10;border:1px solid var(--color-rule);border-radius:12px;overflow:hidden}
+.tp-mock{position:absolute;inset:0;display:grid;align-content:start;gap:10px;padding:18px}
+.tp-light{background:#eeece7}.tp-dark{background:#17171b}
+.tp-bar{width:38%;height:14px;border-radius:4px;background:currentColor;opacity:.85}
+.tp-light{color:#1d1d21}.tp-dark{color:#f2f0ea}
+.tp-line{width:78%;height:8px;border-radius:4px;background:currentColor;opacity:.35}
+.tp-short{width:52%}
+.tp-dot{width:26px;height:26px;border-radius:999px;background:var(--color-accent);margin-top:6px}
+.tp-dark{animation:tp-loop 3.4s ease-in-out infinite alternate}
+@keyframes tp-loop{0%,18%{clip-path:inset(0 100% 0 0)}55%,100%{clip-path:inset(0 0 0 0)}}
+.tp-circle .tp-dark{animation-name:tp-circle}
+@keyframes tp-circle{0%,18%{clip-path:circle(0% at 85% 15%)}55%,100%{clip-path:circle(150% at 85% 15%)}}
+.tp-ripple .tp-dark{animation-name:tp-circle}
+.tp-fade .tp-dark{animation-name:tp-fade;clip-path:none}
+@keyframes tp-fade{0%,18%{opacity:0}55%,100%{opacity:1}}
+.tp-slide .tp-dark{animation-name:tp-slide;clip-path:none}
+@keyframes tp-slide{0%,18%{transform:translateY(102%)}55%,100%{transform:translateY(0)}}
+.tp-curtain .tp-dark{animation-name:tp-curtain}
+@keyframes tp-curtain{0%,18%{clip-path:inset(0 0 100% 0)}55%,100%{clip-path:inset(0 0 0 0)}}
+.tp-diagonal .tp-dark{animation-name:tp-diagonal}
+@keyframes tp-diagonal{0%,18%{clip-path:polygon(0 0,-40% 0,0 100%,-40% 100%)}55%,100%{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}}
+.tp-split .tp-dark{animation-name:tp-split}
+@keyframes tp-split{0%,18%{clip-path:inset(0 50% 0 50%)}55%,100%{clip-path:inset(0 0 0 0)}}
+.tp-shutter .tp-dark{animation-name:tp-loop;animation-timing-function:steps(5)}
+.tp-pixel .tp-dark{animation-name:tp-loop;animation-timing-function:steps(12)}
+.tp-zoom .tp-dark{animation-name:tp-zoom;clip-path:none}
+@keyframes tp-zoom{0%,18%{opacity:0;transform:scale(1.12)}55%,100%{opacity:1;transform:scale(1)}}
+.tp-flash .tp-dark{animation-name:tp-flash;clip-path:none}
+@keyframes tp-flash{0%,30%{opacity:0;filter:invert(1)}45%{opacity:1;filter:invert(1)}60%,100%{opacity:1;filter:invert(0)}}
+.theme-try{min-height:40px;padding:0 16px;border:1px solid var(--color-accent);border-radius:999px;background:var(--color-accent);color:var(--color-on-accent);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tp-dark{animation:none;clip-path:inset(0 0 0 45%)}}
+/* Try-on-site view transition techniques */
+html[data-theme-fx]::view-transition-old(root){animation:none}
+html[data-theme-fx="sweep"]::view-transition-new(root){animation:fx-sweep .65s ease-in-out}
+@keyframes fx-sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html[data-theme-fx="circle"]::view-transition-new(root),html[data-theme-fx="ripple"]::view-transition-new(root){animation:fx-circle .7s ease-in-out}
+@keyframes fx-circle{from{clip-path:circle(0% at 90% 8%)}to{clip-path:circle(150% at 90% 8%)}}
+html[data-theme-fx="fade"]::view-transition-new(root){animation:fx-fade .45s ease}
+@keyframes fx-fade{from{opacity:0}to{opacity:1}}
+html[data-theme-fx="slide"]::view-transition-new(root){animation:fx-slide .6s cubic-bezier(.22,1,.36,1)}
+@keyframes fx-slide{from{transform:translateY(100%)}to{transform:translateY(0)}}
+html[data-theme-fx="curtain"]::view-transition-new(root){animation:fx-curtain .65s ease-in-out}
+@keyframes fx-curtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+html[data-theme-fx="diagonal"]::view-transition-new(root){animation:fx-diagonal .65s ease-in-out}
+@keyframes fx-diagonal{from{clip-path:polygon(0 0,-40% 0,0 100%,-40% 100%)}to{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}}
+html[data-theme-fx="split"]::view-transition-new(root){animation:fx-split .65s ease-in-out}
+@keyframes fx-split{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+html[data-theme-fx="shutter"]::view-transition-new(root){animation:fx-sweep .7s steps(5)}
+html[data-theme-fx="pixel"]::view-transition-new(root){animation:fx-sweep .7s steps(12)}
+html[data-theme-fx="zoom"]::view-transition-new(root){animation:fx-zoom .6s ease}
+@keyframes fx-zoom{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ease}
+@keyframes fx-flash{0%{opacity:0;filter:invert(1)}45%{opacity:1;filter:invert(1)}100%{opacity:1;filter:invert(0)}}

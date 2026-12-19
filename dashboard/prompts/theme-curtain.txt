@@ -1,0 +1,11 @@
+Recreate the Curtain Drop light/dark theme transition.
+
+Goal: The new theme drops from the top like a theatre curtain.
+
+How to use: Inset clip from top with a slight overshoot easing at the end.
+
+Implementation:
+- One toggle button; store the choice in localStorage; respect prefers-reduced-motion (switch instantly).
+- Use the View Transitions API when available: document.startViewTransition(() => applyTheme(next)), animate ::view-transition-new(root) with the Curtain Drop keyframes, ::view-transition-old(root) static beneath.
+- Fallback: a fixed overlay veil in the incoming theme color animated the same way, swap the theme at the midpoint, then remove the veil.
+- Keep it GPU-only (clip-path, transform, opacity), 350-700ms, and lock re-entry while a transition runs.

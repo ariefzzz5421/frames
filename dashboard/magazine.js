@@ -344,12 +344,12 @@
     const toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'insight-toggle micro';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = 'Read more';
+    toggle.textContent = 'How to use';
     toggle.addEventListener('click', () => {
       const open = insight.hidden;
       insight.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Show less' : 'Read more';
+      toggle.textContent = open ? 'Hide usage' : 'How to use';
     });
     actions.before(toggle);
   });
@@ -559,7 +559,7 @@
     document.querySelectorAll('.bookmark-btn').forEach(btn => {
       const on = saved.some(f => f.slug === btn.dataset.save);
       btn.setAttribute('aria-pressed', String(on));
-      btn.querySelector('.bookmark-label').textContent = on ? 'Saved' : 'Bookmark';
+      btn.title = on ? 'Saved' : 'Bookmark';
     });
   }
   document.querySelectorAll('.story .prompt-action, .anim-card .prompt-action').forEach(action => {
@@ -574,7 +574,7 @@
     btn.dataset.save = slug;
     btn.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-label', 'Bookmark ' + (action.dataset.title || slug));
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span class="bookmark-label">Bookmark</span>';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>'; btn.title = 'Bookmark';
     btn.addEventListener('click', () => {
       saved = saved.some(f => f.slug === slug)
         ? saved.filter(f => f.slug !== slug)
@@ -583,7 +583,8 @@
       renderSaved();
       syncBookmarks();
     });
-    action.parentElement.append(btn);
+    const body = card.querySelector('.story-body, .anim-body');
+    (body || action.parentElement).append(btn);
   });
   syncBookmarks();
 
@@ -622,6 +623,20 @@
     }).catch(() => { pre.textContent = 'Prompt could not load.'; });
   });
 
+
+  /* Themes: Try on site — run the card's transition on this page */
+  document.querySelectorAll('[data-theme-try]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      const fx = btn.dataset.themeTry;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.startViewTransition) {
+        applyTheme(next, true); return;
+      }
+      document.documentElement.dataset.themeFx = fx;
+      const vt = document.startViewTransition(() => applyTheme(next, true));
+      vt.finished.finally(() => delete document.documentElement.dataset.themeFx);
+    });
+  });
 })();
 
 /* Broken-media safety net: never show a broken-image icon / alt-text box.
@@ -660,4 +675,5 @@
   setTimeout(function(){finish(false);},2350);
   splash.addEventListener('click',function(){finish(true);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
+
 })();
