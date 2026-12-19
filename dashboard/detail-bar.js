@@ -22,30 +22,33 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .ff-detail-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;
-      display:flex;align-items:center;gap:10px;max-width:min(94vw,640px);padding:8px 10px 8px 14px;
+    .ff-detail-bar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;
+      display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(96vw,680px);padding:6px 8px 6px 12px;
       background:rgba(17,20,26,.92);color:#f4f2ec;border:1px solid rgba(255,255,255,.16);border-radius:999px;
       font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(10px)}
     .ff-detail-bar .ff-code{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;color:#7aa2f7}
     .ff-detail-bar .ff-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ff-detail-bar .ff-badge{flex:none;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.14em;
       padding:2px 7px;border:1px solid #7aa2f7;border-radius:999px;color:#7aa2f7}
-    .ff-detail-bar button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+    .ff-detail-bar button{flex:none;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
       background:transparent;color:#f4f2ec;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
     .ff-detail-bar button:hover{border-color:#7aa2f7;color:#7aa2f7}
     .ff-detail-bar button[aria-pressed="true"]{background:#7aa2f7;border-color:#7aa2f7;color:#0b0d10}
-    .ff-prompt{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:2147483000;
+    .ff-prompt{position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;
       width:min(94vw,640px);max-height:52dvh;display:none;flex-direction:column;overflow:hidden;
       background:#11141a;color:#f4f2ec;border:1px solid rgba(255,255,255,.16);border-radius:16px;
       box-shadow:0 24px 64px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
     .ff-prompt[data-open="true"]{display:flex}
     .ff-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
     .ff-prompt-head span{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .ff-prompt-head button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #7aa2f7;background:transparent;
+    .ff-prompt-head button{min-height:32px;padding:0 11px;border-radius:999px;border:1px solid #7aa2f7;background:transparent;
       color:#7aa2f7;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
     .ff-prompt pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;
       font:12.5px/1.65 "JetBrains Mono",monospace;color:#c9d2e4}
-    @media(max-width:560px){.ff-detail-bar .ff-name{display:none}}
+    @media(max-width:560px){.ff-detail-bar .ff-name{display:none}.ff-detail-bar{border-radius:999px;width:max-content;max-width:96vw;flex-wrap:nowrap;gap:5px;padding:5px 6px 5px 10px}.ff-detail-bar .ff-badge{display:none}.ff-detail-bar button{min-height:30px;padding:0 9px;font-size:10px;letter-spacing:.04em}}
+    .ff-restore{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:2147483000;display:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(17,20,26,.85);color:#f4f2ec;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    body.ff-fullview .ff-detail-bar,body.ff-fullview .ff-prompt{display:none!important}
+    body.ff-fullview .ff-restore{display:block}
   `;
   document.head.append(style);
 
@@ -57,7 +60,8 @@
     '<span class="ff-name"></span>' +
     '<span class="ff-badge">CORE</span>' +
     '<button type="button" class="ff-bookmark" aria-pressed="false">Bookmark</button>' +
-    '<button type="button" class="ff-prompt-toggle" aria-expanded="false">Recreation Prompt</button>';
+    '<button type="button" class="ff-prompt-toggle" aria-expanded="false">Recreation Prompt</button>' +
+    '<button type="button" class="ff-full">Full view</button>';
   bar.querySelector('.ff-name').textContent = name;
   document.body.append(bar);
 
@@ -87,6 +91,18 @@
   });
   sync();
 
+  const restore = document.createElement('button');
+  restore.type = 'button'; restore.className = 'ff-restore'; restore.textContent = 'Exit full view';
+  document.body.append(restore);
+  const setFull = on => {
+    document.body.classList.toggle('ff-fullview', on);
+    if (on) { panel.dataset.open = 'false'; document.documentElement.requestFullscreen?.().catch(() => {}); }
+    else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  };
+  bar.querySelector('.ff-full').addEventListener('click', () => setFull(true));
+  restore.addEventListener('click', () => setFull(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setFull(false); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('ff-fullview'); });
   const toggle = bar.querySelector('.ff-prompt-toggle');
   const copy = panel.querySelector('.ff-copy');
   const pre = panel.querySelector('pre');

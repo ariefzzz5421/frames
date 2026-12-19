@@ -394,24 +394,42 @@
 
   /* ————— Fix round: Search ⌘K, card bookmarks, inline recreation prompt ————— */
   const rootPrefix = location.pathname.includes('/animation/') ? '../' : './';
+
+  const CMD_ICONS = {
+    animation: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
+    components: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    loaders: '<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/>',
+    core: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
+    saltwake: '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13a7 7 0 0 0 14 0M3 13h4M17 13h4"/>',
+    lumora: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    phoenix: '<path d="M12 3c1 3.5-3.5 5-3.5 9a3.5 3.5 0 0 0 7 0c0-1.5-.8-2.6-1.7-3.8-.3 1.2-1 2-2 2.4.7-2.6.5-5.2-.8-7.6z"/><path d="M6.5 15.5A6 6 0 0 0 12 21a6 6 0 0 0 5.5-5.5"/>',
+    portfolio3d: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    orvante: '<path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21L8.5 9 12 3l3.5 6z"/>',
+    leon: '<path d="M4 18h16M5 18l-1.5-9L9 13l3-7 3 7 5.5-4L19 18z"/>',
+    nature: '<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19c3-6 7-10 12-12"/>',
+    ai: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/>',
+    shutter: '<path d="M4 4v16M9.3 4v16M14.7 4v16M20 4v16"/>',
+    book: '<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/>',
+    splash: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+  };
   const CATALOG = [
-    { code: '01', name: 'Saltwake', cat: 'Core Sites', badge: 'CORE', href: 'designs/saltwake/' },
-    { code: '02', name: 'Lumora', cat: 'Core Sites', badge: 'CORE', href: 'designs/lumora/' },
-    { code: '03', name: 'Phoenix Ignis', cat: 'Core Sites', badge: 'CORE', href: 'designs/phoenix-ignis/' },
-    { code: '04', name: '3D Portfolio', cat: 'Core Sites', badge: 'CORE', href: 'designs/3d-portfolio/' },
-    { code: '05', name: 'Orvante', cat: 'Core Sites', badge: 'CORE', href: 'designs/orvante/' },
-    { code: '06', name: 'Leon Vasari', cat: 'Core Sites', badge: 'CORE', href: 'designs/leon-vasari/' },
-    { code: '07', name: 'Nature Portfolio', cat: 'Core Sites', badge: 'CORE', href: 'designs/nature-portfolio/' },
-    { code: '08', name: 'AI Runtime', cat: 'Core Sites', badge: 'CORE', href: 'designs/ai-runtime/' },
-    { code: 'A1', name: 'Unmask Shutter', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a1' },
-    { code: 'A2', name: 'Book-Open Transition', cat: 'Animation · Components', badge: 'SHIPPED', href: 'animation/#a2' },
-    { code: 'A3', name: 'Splash Intro', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a3' },
+    { code: '01', name: 'Saltwake', icon: 'saltwake', cat: 'Core Sites', badge: 'CORE', href: 'designs/saltwake/' },
+    { code: '02', name: 'Lumora', icon: 'lumora', cat: 'Core Sites', badge: 'CORE', href: 'designs/lumora/' },
+    { code: '03', name: 'Phoenix Ignis', icon: 'phoenix', cat: 'Core Sites', badge: 'CORE', href: 'designs/phoenix-ignis/' },
+    { code: '04', name: '3D Portfolio', icon: 'portfolio3d', cat: 'Core Sites', badge: 'CORE', href: 'designs/3d-portfolio/' },
+    { code: '05', name: 'Orvante', icon: 'orvante', cat: 'Core Sites', badge: 'CORE', href: 'designs/orvante/' },
+    { code: '06', name: 'Leon Vasari', icon: 'leon', cat: 'Core Sites', badge: 'CORE', href: 'designs/leon-vasari/' },
+    { code: '07', name: 'Nature Portfolio', icon: 'nature', cat: 'Core Sites', badge: 'CORE', href: 'designs/nature-portfolio/' },
+    { code: '08', name: 'AI Runtime', icon: 'ai', cat: 'Core Sites', badge: 'CORE', href: 'designs/ai-runtime/' },
+    { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a1' },
+    { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', badge: 'SHIPPED', href: 'animation/#a2' },
+    { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a3' },
   ];
   const CATEGORIES = [
-    { code: 'A', name: 'Animation', cat: 'Motion studies', href: 'animation/' },
-    { code: 'C', name: 'Components', cat: 'UI patterns', href: '?cat=components#collection' },
-    { code: 'L', name: 'Loaders', cat: 'Loading states', href: '?cat=loaders#collection' },
-    { code: 'S', name: 'Core Sites', cat: 'Full site studies', href: '?cat=core#collection' },
+    { code: 'A', name: 'Animation', icon: 'animation', cat: 'Motion studies', href: 'animation/' },
+    { code: 'C', name: 'Components', icon: 'components', cat: 'UI patterns', href: '?cat=components#collection' },
+    { code: 'L', name: 'Loaders', icon: 'loaders', cat: 'Loading states', href: '?cat=loaders#collection' },
+    { code: 'S', name: 'Core Sites', icon: 'core', cat: 'Full site studies', href: '?cat=core#collection' },
   ];
 
   const cmdDialog = document.querySelector('#cmd-dialog');
@@ -425,8 +443,8 @@
     a.href = rootPrefix + item.href;
     a.setAttribute('role', 'option');
     const code = document.createElement('span');
-    code.className = 'cmd-code micro';
-    code.textContent = item.code;
+    code.className = 'cmd-icon';
+    code.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (CMD_ICONS[item.icon] || CMD_ICONS.core) + '</svg><span class="cmd-code micro">' + item.code + '</span>';
     const name = document.createElement('span');
     name.className = 'cmd-name';
     name.textContent = item.name;

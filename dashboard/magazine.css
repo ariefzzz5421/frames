@@ -371,6 +371,8 @@ html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction
 .cmd-section{margin:10px 8px 6px;color:var(--color-muted)}
 .cmd-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-radius:10px;color:var(--color-ink)}
 .cmd-item.is-active{background:var(--color-paper);outline:1px solid var(--color-rule-strong)}
+.cmd-icon{flex:none;display:flex;align-items:center;gap:7px}
+.cmd-icon svg{width:34px;height:34px;padding:7px;border:1px solid var(--color-rule-strong);border-radius:10px;fill:none;stroke:var(--color-accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .cmd-code{flex:none;width:2.2ch;color:var(--color-accent)}
 .cmd-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
 .cmd-cat{flex:none;color:var(--color-muted)}
