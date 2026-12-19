@@ -747,9 +747,10 @@ html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ea
 @media(min-width:900px){.vf-dims{display:block}}
 .vf-bay{position:relative;display:grid;place-items:center;aspect-ratio:16/10;max-height:360px;overflow:hidden;border:1px solid var(--vf-line);background-image:radial-gradient(var(--vf-dot) 1px,transparent 1px);background-size:14px 14px;background-color:var(--color-sheet)}
 .vf-stage{position:relative;width:100%;height:100%;overflow:hidden;border:1px solid var(--vf-line);border-radius:2px;background:var(--color-sheet);transition:width .38s cubic-bezier(.65,0,.25,1),height .38s cubic-bezier(.65,0,.25,1),border-radius .38s,box-shadow .38s}
-.vf-shell[data-vp="tablet"] .vf-stage{width:68%;max-width:480px;height:88%;border-radius:12px;border:6px solid #14161c;box-shadow:0 18px 40px var(--color-shadow)}
-.vf-shell[data-vp="phone"] .vf-stage{width:44%;min-width:138px;max-width:205px;height:92%;border-radius:22px;border:7px solid #14161c;box-shadow:0 18px 40px var(--color-shadow)}
-.vf-stage>*:not(.vf-island):not(.vf-homebar):not(.vf-status):not(.vf-cam){width:100%;height:100%;aspect-ratio:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
+.vf-shell[data-vp="tablet"] .vf-stage{width:62%;max-width:480px;height:86%;border-radius:12px;border:6px solid #14161c;box-shadow:0 18px 40px var(--color-shadow)}
+.vf-shell[data-vp="phone"] .vf-stage{width:38%;min-width:124px;max-width:190px;height:94%;border-radius:22px;border:7px solid #14161c;box-shadow:0 18px 40px var(--color-shadow)}
+.vf-scale{position:absolute;left:50%;top:50%;transform-origin:center center;transition:transform .38s cubic-bezier(.65,0,.25,1)}
+.vf-scale>*{width:100%!important;height:100%!important;aspect-ratio:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
 .vf-island,.vf-homebar,.vf-status,.vf-cam{position:absolute;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s}
 .vf-island{top:6px;left:50%;transform:translateX(-50%);width:44px;height:11px;border-radius:999px;background:#14161c}
 .vf-homebar{bottom:5px;left:50%;transform:translateX(-50%);width:48px;height:3px;border-radius:999px;background:rgba(140,140,150,.85)}
@@ -757,18 +758,12 @@ html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ea
 .vf-cam{top:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#2a2e38}
 .vf-shell[data-vp="phone"] .vf-island,.vf-shell[data-vp="phone"] .vf-homebar,.vf-shell[data-vp="phone"] .vf-status{opacity:1}
 .vf-shell[data-vp="tablet"] .vf-cam{opacity:1}
-.vf-shell[data-vp="phone"] .story-media img,.vf-shell[data-vp="tablet"] .story-media img{object-fit:cover}
-.vf-shell[data-vp="phone"] .tp-brand b{display:none}
-.vf-shell[data-vp="phone"] .tp-toggle{transform:scale(.8);transform-origin:top right}
-.vf-shell[data-vp="phone"] .lp-counter-art strong{font-size:38px}
+.vf-shell .story-media img{object-fit:contain}
 .vf-foot{height:34px;padding:0 8px 0 12px;border-top:0;border-radius:0 0 4px 4px;font-size:.64rem;color:var(--color-muted)}
 .vf-cmd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .vf-cmd .vf-cmd-full{display:none}
 @media(min-width:640px){.vf-cmd .vf-cmd-full{display:inline}}
-.vf-replay{margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 10px;border:1px solid var(--vf-line);border-radius:999px;background:transparent;color:var(--color-ink);font:700 .62rem var(--font-mono);letter-spacing:.08em;cursor:pointer;touch-action:manipulation;user-select:none;flex:none;transition:background .2s,color .2s}
-.vf-replay:hover{background:var(--color-ink);color:var(--color-paper)}
-.vf-replay svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:reduce){.vf-stage,.vf-mark,.vf-switch button{transition:none}}
+@media(prefers-reduced-motion:reduce){.vf-stage,.vf-scale,.vf-mark,.vf-switch button{transition:none}}
 
 /* ————— Lower card anatomy · metadata row, left-rule summary, pill actions ————— */
 .story{padding-bottom:24px;border-bottom:1px solid var(--color-rule)}

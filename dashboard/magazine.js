@@ -1044,10 +1044,24 @@
       '<span class="vf-island" aria-hidden="true"></span><span class="vf-status" aria-hidden="true">09:41</span>'+
       '<span class="vf-cam" aria-hidden="true"></span><span class="vf-homebar" aria-hidden="true"></span>'+
       '</div></div>'+
-      '<div class="vf-foot"><span class="vf-cmd"><span class="vf-cmd-full">$ ff view '+slug+' </span><span data-vf-cmd>--mode=desktop</span> · 60 FPS · <span data-vf-scale>100%</span></span>'+
-      '<button class="vf-replay" type="button" aria-label="Replay '+title+' preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v4h-4"/></svg>REPLAY</button></div>';
+      '<div class="vf-foot"><span class="vf-cmd"><span class="vf-cmd-full">$ ff view '+slug+' </span><span data-vf-cmd>--mode=desktop</span> · 60 FPS · <span data-vf-scale>100%</span></span></div>';
     preview.replaceWith(shell);
-    shell.querySelector('.vf-stage').append(preview);
+    var bay=shell.querySelector('.vf-bay'),stage=shell.querySelector('.vf-stage');
+    var scaler=document.createElement('div');scaler.className='vf-scale';
+    scaler.append(preview);stage.append(scaler);
+    /* Scale-to-fit: the preview keeps its full desktop canvas and is
+       scaled down whole into the tablet/phone chassis — zero crop. */
+    function fit(){
+      var bw=bay.clientWidth-2,bh=bay.clientHeight-2;if(bw<10||bh<10)return;
+      scaler.style.width=bw+'px';scaler.style.height=bh+'px';
+      var m=shell.dataset.vp,tw,th;
+      if(m==='tablet'){tw=Math.min(bw*.62,480)-12;th=bh*.86-12;}
+      else if(m==='phone'){tw=Math.max(124,Math.min(bw*.38,190))-14;th=bh*.94-14;}
+      else{tw=bw;th=bh;}
+      var sc=Math.min(tw/bw,th/bh);
+      scaler.style.transform='translate(-50%,-50%) scale('+sc+')';
+      scale.textContent=Math.round(sc*100)+'%';
+    }
     var ruler=shell.querySelector('[data-vf-ruler]'),dims=shell.querySelector('[data-vf-dims]'),
         cmd=shell.querySelector('[data-vf-cmd]'),scale=shell.querySelector('[data-vf-scale]');
     shell.querySelectorAll('[data-vf-mode]').forEach(function(btn){
@@ -1057,14 +1071,11 @@
         shell.dataset.vp=m;
         shell.querySelectorAll('[data-vf-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
         ruler.textContent=MODES[m].ruler;dims.textContent=MODES[m].dims;
-        cmd.textContent='--mode='+MODES[m].cmd;scale.textContent=MODES[m].scale;
+        cmd.textContent='--mode='+MODES[m].cmd;fit();
       });
     });
-    shell.querySelector('.vf-replay').addEventListener('click',function(e){
-      e.preventDefault();e.stopPropagation();
-      preview.getAnimations({subtree:true}).forEach(function(a){try{a.cancel();a.play();}catch(err){}});
-      var img=preview.querySelector('img');
-      if(img){img.style.transition='none';img.style.transform='scale(1.06)';requestAnimationFrame(function(){img.style.transition='';img.style.transform='';});}
-    });
+    requestAnimationFrame(fit);
+    if(window.ResizeObserver)new ResizeObserver(fit).observe(bay);
+    else addEventListener('resize',fit);
   });
 })();
