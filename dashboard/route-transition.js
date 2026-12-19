@@ -13,9 +13,12 @@
   const style = document.createElement('style');
   style.textContent = `
     html[data-ff-route-enter]::before{content:"";position:fixed;inset:0;z-index:2147483001;background:#0b0d12}
-    .ff-route-dots{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;background:#0b0d12;color:#f4f3ee;opacity:1;transition:opacity .28s ease}
-    .ff-route-dots.is-leaving{opacity:0;pointer-events:none}
-    .ff-route-dots__dots{display:flex;align-items:flex-end;gap:14px;height:56px}
+    .ff-route-dots{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;background:radial-gradient(420px 300px at 50% 50%,#12151c 0%,#0b0d12 70%);color:#f4f3ee;opacity:0;transition:opacity .24s cubic-bezier(.4,0,.2,1)}
+    .ff-route-dots.is-visible{opacity:1}
+    .ff-route-dots.is-leaving{opacity:0;pointer-events:none;transition:opacity .36s cubic-bezier(.4,0,.2,1)}
+    .ff-route-dots.is-leaving .ff-route-dots__dots{transform:translateY(8px) scale(.96);opacity:0}
+    .ff-route-dots__dots{display:flex;align-items:flex-end;gap:14px;height:56px;opacity:0;transform:translateY(10px) scale(.94);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+    .ff-route-dots.is-visible .ff-route-dots__dots{opacity:1;transform:translateY(0) scale(1)}
     .ff-route-dots__dots i{position:relative;width:15px;height:15px;border-radius:50%;background:#7da6ff;transform-origin:50% 100%;animation:ff-route-dot-bounce .9s cubic-bezier(.45,0,.35,1) infinite;will-change:transform,opacity}
     .ff-route-dots__dots i:nth-child(2){background:#a3e635;animation-delay:.14s}
     .ff-route-dots__dots i:nth-child(3){background:#f472b6;animation-delay:.28s}
@@ -40,6 +43,7 @@
     overlay.innerHTML = '<span class="ff-route-dots__dots" aria-hidden="true">' +
       '<i></i><i></i><i></i></span>';
     (document.body || document.documentElement).append(overlay);
+    requestAnimationFrame(() => requestAnimationFrame(() => overlay?.classList.add('is-visible')));
     return overlay;
   }
 
@@ -49,7 +53,7 @@
     const el = overlay;
     overlay = null;
     el.classList.add('is-leaving');
-    setTimeout(() => el.remove(), 320);
+    setTimeout(() => el.remove(), 400);
   }
 
   /* Arrival: cover first paint (html::before), show the dots briefly,
@@ -63,7 +67,7 @@
     document.documentElement.dataset.ffRouteEnter = '1';
     const arrive = () => {
       show();
-      setTimeout(hide, 420);
+      setTimeout(hide, 460);
     };
     if (document.body) arrive();
     else document.addEventListener('DOMContentLoaded', arrive, { once: true });
@@ -87,7 +91,7 @@
     navigating = true;
     try { sessionStorage.setItem(KEY, String(Date.now())); } catch {}
     show();
-    setTimeout(() => { location.assign(url.href); }, 520);
+    setTimeout(() => { location.assign(url.href); }, 580);
   }, true);
 
   /* Back/forward cache restore must never keep a stale overlay. */
