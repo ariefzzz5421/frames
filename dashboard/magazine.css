@@ -160,7 +160,8 @@ main.shell{flex:1}
 .colophon h2{font-size:clamp(2.4rem,3.8vw,4.4rem);line-height:.98;margin:0}
 .colophon p{max-width:52ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.45;color:var(--color-muted);margin:0}
 .colophon a{color:var(--color-accent);text-decoration:underline;text-underline-offset:4px}
-.foot{border-top:1px solid var(--color-rule-strong);padding:22px 0 40px;display:flex;justify-content:space-between;gap:20px;color:var(--color-muted)}
+.foot{border-top:1px solid var(--color-rule-strong);padding:20px 0 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;line-height:1.7;color:var(--color-muted)}
+.foot>span:last-child{text-align:right}
 .foot a{text-decoration:underline;text-underline-offset:3px;color:var(--color-ink)}
 
 /* ————— Prompt dialog ————— */
@@ -202,7 +203,8 @@ main.shell{flex:1}
   .filters .filter-label{width:100%;margin-bottom:4px}
   .story h3,.story--lead h3,.story--wide h3{font-size:clamp(2.5rem,9vw,4.2rem)}
   .colophon{grid-template-columns:minmax(0,1fr);gap:22px}
-  .foot{flex-direction:column}
+  .foot{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:28px}
+  .foot>span:last-child{text-align:left}
   .prompt-foot{align-items:stretch;flex-direction:column}
   .copy-btn{width:100%}
 }
@@ -373,7 +375,6 @@ html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction
 .cmd-item.is-active{background:var(--color-paper);outline:1px solid var(--color-rule-strong)}
 .cmd-icon{flex:none;display:flex;align-items:center;gap:7px}
 .cmd-icon svg{width:34px;height:34px;padding:7px;border:1px solid var(--color-rule-strong);border-radius:10px;fill:none;stroke:var(--color-accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.cmd-code{flex:none;width:2.2ch;color:var(--color-accent)}
 .cmd-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
 .cmd-cat{flex:none;color:var(--color-muted)}
 .cmd-empty{margin:16px 10px;color:var(--color-muted)}

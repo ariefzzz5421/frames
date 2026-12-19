@@ -444,7 +444,7 @@
     a.setAttribute('role', 'option');
     const code = document.createElement('span');
     code.className = 'cmd-icon';
-    code.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (CMD_ICONS[item.icon] || CMD_ICONS.core) + '</svg><span class="cmd-code micro">' + item.code + '</span>';
+    code.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (CMD_ICONS[item.icon] || CMD_ICONS.core) + '</svg>';
     const name = document.createElement('span');
     name.className = 'cmd-name';
     name.textContent = item.name;
