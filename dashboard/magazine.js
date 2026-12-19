@@ -592,3 +592,22 @@
   });
 
 })();
+
+/* Broken-media safety net: never show a broken-image icon / alt-text box.
+   A failed card image becomes a quiet editorial placeholder. */
+(function(){
+  function guard(img){
+    if(img.dataset.mediaGuard)return; img.dataset.mediaGuard='1';
+    img.addEventListener('error',function(){
+      var box=document.createElement('div');
+      box.className='media-fallback';
+      box.setAttribute('role','img');
+      box.setAttribute('aria-label',img.alt||'Preview unavailable');
+      box.textContent=(img.alt||'Preview').replace(/ study$/,'');
+      img.replaceWith(box);
+    });
+    if(img.complete&&img.naturalWidth===0&&img.src)img.dispatchEvent(new Event('error'));
+  }
+  function scan(){document.querySelectorAll('.story-media img,.anim-media img').forEach(guard);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
+})();
