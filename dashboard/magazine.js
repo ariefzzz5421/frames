@@ -675,23 +675,21 @@
     flash:['aperture','HALF-CIRCLE','◐']
   };
   const miniSite = mode => `<div class="tp-site tp-site--${mode}" aria-hidden="true">
-    <div class="tp-nav"><span class="tp-brand"><svg viewBox="0 0 36 36"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tp-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg><b>Frontend Frames</b></span><span class="tp-links">Collection&nbsp;&nbsp;Themes</span></div>
-    <div class="tp-hero"><small>INTERFACE MAGAZINE</small><strong>Frontend<br>Frames.</strong><span>Interface studies, ready to recreate.</span></div>
-    <div class="tp-cards"><span><i></i><b>Animation</b></span><span><i></i><b>Themes</b></span></div>
+    <div class="tp-nav"><span class="tp-brand"><svg viewBox="0 0 36 36"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tp-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg><b>Frontend Frames</b></span></div>
   </div>`;
   document.querySelectorAll('.theme-preview').forEach(preview => {
     const fx = [...preview.classList].find(c => c.startsWith('tp-'))?.slice(3);
     const [variant,label,content] = themeToggles[fx] || themeToggles.sweep;
     preview.removeAttribute('role'); preview.removeAttribute('aria-label');
     preview.innerHTML = miniSite('light') + miniSite('dark') +
-      `<span class="tp-state">DARK</span><button class="tp-toggle tp-toggle--${variant}" type="button" aria-pressed="true" aria-label="Toggle miniature preview theme">${content}</button>`;
+      `<button class="tp-toggle tp-toggle--${variant}" type="button" aria-pressed="true" aria-label="Toggle miniature preview theme">${content}</button>`;
     const meta=document.createElement('p'); meta.className='theme-button-meta micro'; meta.textContent='Button: '+label;
     preview.after(meta);
-    const state=preview.querySelector('.tp-state'), btn=preview.querySelector('.tp-toggle');
+    const btn=preview.querySelector('.tp-toggle');
     btn.addEventListener('click', e => {
       e.stopPropagation();
       const light=preview.classList.toggle('is-light');
-      state.textContent=light?'LIGHT':'DARK'; btn.setAttribute('aria-pressed',String(!light));
+      btn.setAttribute('aria-pressed',String(!light));
       if(variant==='text') btn.textContent=light?'☾ Dark':'☀ Light';
       if(variant==='tactical') btn.textContent=light?'NIGHT':'DAY';
       if(['circle','orbital','corner'].includes(variant)) btn.textContent=light?'☾':'☀';
