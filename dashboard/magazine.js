@@ -316,7 +316,7 @@
     });
     if (shown) shown.textContent = String(count).padStart(2, '0');
     const empty = document.querySelector('#collection-empty');
-    if (empty) empty.hidden = count !== 0;
+    if (empty) { empty.hidden = count !== 0; empty.textContent = activeCat === 'loaders' ? 'Loaders is empty for now — new studies will be added here.' : 'No frames match — clear the search or pick another category.'; }
   }
   function setCat(value) {
     activeCat = value;
@@ -452,9 +452,9 @@
     { code: '06', name: 'Leon Vasari', icon: 'leon', cat: 'Core Sites', badge: 'CORE', href: 'designs/leon-vasari/' },
     { code: '07', name: 'Nature Portfolio', icon: 'nature', cat: 'Core Sites', badge: 'CORE', href: 'designs/nature-portfolio/' },
     { code: '08', name: 'AI Runtime', icon: 'ai', cat: 'Core Sites', badge: 'CORE', href: 'designs/ai-runtime/' },
-    { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a1' },
+    { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', badge: 'SHIPPED', href: 'animation/#a1' },
     { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', badge: 'SHIPPED', href: 'animation/#a2' },
-    { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a3' },
+    { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', badge: 'SHIPPED', href: 'animation/#a3' },
   ];
   const CATEGORIES = [
     { code: 'A', name: 'Animation', icon: 'animation', cat: 'Motion studies', href: 'animation/' },
@@ -623,6 +623,45 @@
     }).catch(() => { pre.textContent = 'Prompt could not load.'; });
   });
 
+
+
+  /* Themes: realistic miniature site + distinct toggle per study */
+  const themeToggles = {
+    sweep:['pill','PILL SWITCH','<span class="tt-thumb">☀</span>'],
+    circle:['circle','CIRCULAR ICON','☀'],
+    fade:['text','TEXT LINK','☀ Light'],
+    slide:['rocker','VERTICAL ROCKER','☀<i></i>☾'],
+    shutter:['segmented','SEGMENTED','<b>Light</b><b>Dark</b>'],
+    diagonal:['tactical','DAY / NIGHT','DAY / NIGHT'],
+    zoom:['glass','GLASS 3-STATE','Auto · Light · Dark'],
+    split:['chevron','DUAL CHEVRON','⇄ Theme'],
+    ripple:['orbital','ORBITAL RING','☀'],
+    curtain:['corner','FLOATING CORNER','☾'],
+    pixel:['keycap','KEYCAP ⌘J','⌘J ☀'],
+    flash:['aperture','HALF-CIRCLE','◐']
+  };
+  const miniSite = mode => `<div class="tp-site tp-site--${mode}" aria-hidden="true">
+    <div class="tp-nav"><span class="tp-brand"><svg viewBox="0 0 36 36"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tp-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg><b>Frontend Frames</b></span><span class="tp-links">Collection&nbsp;&nbsp;Themes</span></div>
+    <div class="tp-hero"><small>INTERFACE MAGAZINE</small><strong>Frontend<br>Frames.</strong><span>Interface studies, ready to recreate.</span></div>
+    <div class="tp-cards"><span><i></i><b>Animation</b></span><span><i></i><b>Themes</b></span></div>
+  </div>`;
+  document.querySelectorAll('.theme-preview').forEach(preview => {
+    const fx = [...preview.classList].find(c => c.startsWith('tp-'))?.slice(3);
+    const [variant,label,content] = themeToggles[fx] || themeToggles.sweep;
+    preview.removeAttribute('role'); preview.removeAttribute('aria-label');
+    preview.innerHTML = miniSite('light') + miniSite('dark') +
+      `<span class="tp-state">DARK</span><button class="tp-toggle tp-toggle--${variant}" type="button" aria-pressed="true" aria-label="Toggle miniature preview theme">${content}</button>`;
+    const meta=document.createElement('p'); meta.className='theme-button-meta micro'; meta.textContent='Button: '+label;
+    preview.after(meta);
+    const state=preview.querySelector('.tp-state'), btn=preview.querySelector('.tp-toggle');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const light=preview.classList.toggle('is-light');
+      state.textContent=light?'LIGHT':'DARK'; btn.setAttribute('aria-pressed',String(!light));
+      if(variant==='text') btn.textContent=light?'☾ Dark':'☀ Light';
+      if(variant==='tactical') btn.textContent=light?'NIGHT':'DAY';
+    });
+  });
 
   /* Themes: Try on site — run the card's transition on this page */
   document.querySelectorAll('[data-theme-try]').forEach(btn => {

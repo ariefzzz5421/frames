@@ -1,11 +1,48 @@
-Recreate the Invert Flash light/dark theme transition.
+# Invert Flash — Light / Dark Theme Transition
 
-Goal: A quick invert pulse masks the exact moment of the switch.
+### Project Config (Customize for Your Site)
+- **Brand / Site Name:** `[YOUR_SITE_NAME]`
+- **Logo / Wordmark:** `[YOUR_LOGO_COMPONENT_OR_TEXT]`
+- **Toggle / Trigger Style:** `[YOUR_TOGGLE_STYLE]` (demo shown uses Half-Circle Aperture)
+- **Placement:** `[e.g., Navbar top-right / Settings panel / Floating control]`
+- **Color Tokens:** Light (`[LIGHT_BG]`, `[LIGHT_SURFACE]`, `[LIGHT_TEXT]`, `[ACCENT]`) · Dark (`[DARK_BG]`, `[DARK_SURFACE]`, `[DARK_TEXT]`, `[ACCENT]`)
+- **Typography:** `[YOUR_DISPLAY_FONT]` + `[YOUR_UI_FONT]` + `[YOUR_MONO_FONT]`
 
-How to use: Filter invert(1) for 120ms at midpoint; bold, use sparingly.
+Use only the configured brand, logo, colors, typography, and toggle style. Do not copy any demo brand or require demo-specific assets.
 
-Implementation:
-- One toggle button; store the choice in localStorage; respect prefers-reduced-motion (switch instantly).
-- Use the View Transitions API when available: document.startViewTransition(() => applyTheme(next)), animate ::view-transition-new(root) with the Invert Flash keyframes, ::view-transition-old(root) static beneath.
-- Fallback: a fixed overlay veil in the incoming theme color animated the same way, swap the theme at the midpoint, then remove the veil.
-- Keep it GPU-only (clip-path, transform, opacity), 350-700ms, and lock re-entry while a transition runs.
+## Goal
+Implement the Invert Flash transition for switching between the configured light and dark themes. The toggle may be any configured style; keep its accessible name, pressed/selected state, keyboard behavior, and focus ring intact.
+
+## Implementation
+Apply a brief invert pulse at the midpoint, then settle to the new theme; keep it under about 200ms and disable it for reduced motion.
+
+Use the View Transitions API when available:
+
+```js
+async function toggleThemeWithTransition(nextTheme, origin) {
+  const apply = () => {
+    document.documentElement.dataset.theme = nextTheme;
+    // Persist the choice and update toggle state here.
+  };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    apply();
+    return;
+  }
+  if (origin) {
+    document.documentElement.style.setProperty('--tt-x', origin.x + 'px');
+    document.documentElement.style.setProperty('--tt-y', origin.y + 'px');
+  }
+  await document.startViewTransition(apply).finished;
+}
+```
+
+Define the effect on `::view-transition-new(root)` and keep `::view-transition-old(root)` beneath it without its own competing animation. Use semantic CSS variables for both themes so the snapshot changes cleanly. In React, wrap the state update in `flushSync` inside the transition callback when needed.
+
+## Scoped preview fallback
+For a card or settings preview, render the same miniature interface twice in perfectly aligned layers, one per theme, and animate only the incoming layer with clip-path, mask, transform, opacity, or filter. Stop toggle clicks from triggering parent-card navigation. Show a small Light/Dark status label.
+
+## Safety and verification
+- Respect `prefers-reduced-motion`: switch instantly.
+- Fall back to an instant toggle or short color fade without View Transitions.
+- Keep icons at explicit width/height with `flex: none`.
+- Verify keyboard use, focus visibility, no horizontal overflow at mobile widths, and no flicker or layout shift.
