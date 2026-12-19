@@ -1044,21 +1044,30 @@
       '<span class="vf-island" aria-hidden="true"></span><span class="vf-status" aria-hidden="true">09:41</span>'+
       '<span class="vf-cam" aria-hidden="true"></span><span class="vf-homebar" aria-hidden="true"></span>'+
       '</div></div>'+
-      '<div class="vf-foot"><span class="vf-cmd"><span class="vf-cmd-full">$ ff view '+slug+' </span><span data-vf-cmd>--mode=desktop</span> · 60 FPS · <span data-vf-scale>100%</span></span></div>';
+      '<div class="vf-foot"><span class="vf-cmd"><span class="vf-cmd-full">$ ff view '+slug+' </span><span data-vf-cmd>--mode=desktop</span> · 60 FPS</span><span data-vf-scale>100%</span></div>';
     preview.replaceWith(shell);
     var bay=shell.querySelector('.vf-bay'),stage=shell.querySelector('.vf-stage');
     var scaler=document.createElement('div');scaler.className='vf-scale';
     scaler.append(preview);stage.append(scaler);
-    /* Scale-to-fit: the preview keeps its full desktop canvas and is
-       scaled down whole into the tablet/phone chassis — zero crop. */
+    /* True logical scaling: inner canvas is laid out at the real device
+       size (1280x800 / 768x1024 / 390x844) and transform-scaled to fit
+       the chassis, so each mode shows its genuine responsive layout. */
+    var LOGICAL={desktop:[1280,800],tablet:[768,1024],phone:[390,844]};
     function fit(){
       var bw=bay.clientWidth,bh=bay.clientHeight;if(bw<10||bh<10)return;
-      var m=shell.dataset.vp,tw,th,logical;
-      if(m==='tablet'){var pad=bw<420?18:24;th=Math.min(bh-pad*2,(bw-pad*2)/.75);tw=th*.75;logical=768;}
-      else if(m==='phone'){var pp=16;th=Math.min(bh-pp*2,(bw-pp*2)/.4615);tw=th*.4615;logical=390;}
-      else{tw=bw;th=bh;logical=1280;}
-      stage.style.width=Math.round(tw)+'px';stage.style.height=Math.round(th)+'px';
-      scale.textContent=Math.round(tw/logical*100)+'%';
+      var m=shell.dataset.vp,tw,th;
+      if(m==='tablet'){var pad=bw<420?18:24;th=Math.min(bh-pad*2,(bw-pad*2)/.75);tw=th*.75;}
+      else if(m==='phone'){var pp=16;th=Math.min(bh-pp*2,(bw-pp*2)/.4615);tw=th*.4615;}
+      else{tw=bw;th=bh;}
+      tw=Math.round(tw);th=Math.round(th);
+      stage.style.width=tw+'px';stage.style.height=th+'px';
+      var lw=LOGICAL[m][0],lh=LOGICAL[m][1];
+      var s=Math.min(tw/lw,th/lh);
+      scaler.style.width=lw+'px';scaler.style.height=lh+'px';
+      scaler.style.left=Math.round((tw-lw*s)/2)+'px';
+      scaler.style.top=Math.round((th-lh*s)/2)+'px';
+      scaler.style.transform='scale('+s+')';
+      scale.textContent=Math.round(s*100)+'%';
     }
     var ruler=shell.querySelector('[data-vf-ruler]'),dims=shell.querySelector('[data-vf-dims]'),
         cmd=shell.querySelector('[data-vf-cmd]'),scale=shell.querySelector('[data-vf-scale]');
