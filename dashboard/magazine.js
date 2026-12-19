@@ -124,7 +124,7 @@
   });
 
   /* Extend: add your own frame (localStorage) */
-  const CAT_NAME = { A: 'animation', C: 'components', L: 'loaders', S: 'core' };
+  const CAT_NAME = { A: 'animation', C: 'components', L: 'loaders', S: 'core', T: 'themes', I: 'intros' };
   function renderCustom() {
     setBadge('extend', String(custom.length));
     if (customList) {
@@ -314,7 +314,8 @@
     document.querySelectorAll('#stories .story').forEach(story => {
       const cats = (story.dataset.cat || '').split(' ');
       const tags = (story.dataset.tags || '').split(' ');
-      const visible = !cats.includes('animation') && (activeCat === 'all' || cats.includes(activeCat))
+      const introOk = !cats.includes('intros') || ((!window.__introFilter || window.__introFilter === 'all' || story.dataset.introCat === window.__introFilter) && (!window.__introTrigger || window.__introTrigger === 'all' || story.dataset.introTrigger === window.__introTrigger));
+      const visible = introOk && !cats.includes('animation') && (activeCat === 'all' || cats.includes(activeCat))
         && (activeTag === 'all' || tags.includes(activeTag))
         && (!q || story.textContent.toLowerCase().includes(q));
       story.hidden = !visible;
@@ -329,6 +330,8 @@
     activeCat = value;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.catfilter === value)));
     catDropdown.set(value);
+    const introTools = document.querySelector('#intro-tools');
+    if (introTools) introTools.hidden = value !== 'intros';
     applyCollectionFilter();
   }
   chips.forEach(chip => chip.addEventListener('click', () => setCat(chip.dataset.catfilter)));
@@ -462,6 +465,8 @@
     animation: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
     components: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
     loaders: '<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/>',
+    intros: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+    themes: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>',
     core: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
     saltwake: '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13a7 7 0 0 0 14 0M3 13h4M17 13h4"/>',
     lumora: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
@@ -487,12 +492,15 @@
     { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', href: 'animation/#a1' },
     { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', href: 'animation/#a2' },
     { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', href: 'animation/#a3' },
+    ...(window.INTRO_CATALOG || []),
   ];
   const CATEGORIES = [
     { code: 'A', name: 'Animation', icon: 'animation', cat: 'Motion studies', href: 'animation/' },
     { code: 'C', name: 'Components', icon: 'components', cat: 'UI patterns', href: '?cat=components#collection' },
     { code: 'L', name: 'Loaders', icon: 'loaders', cat: 'Loading states', href: '?cat=loaders#collection' },
     { code: 'S', name: 'Core Sites', icon: 'core', cat: 'Full site studies', href: '?cat=core#collection' },
+    { code: 'I', name: 'Intro', icon: 'intros', cat: '50 intro studies', href: '?cat=intros#collection' },
+    { code: 'T', name: 'Themes', icon: 'themes', cat: 'Theme transitions', href: '?cat=themes#collection' },
   ];
 
   const cmdDialog = document.querySelector('#cmd-dialog');
@@ -588,12 +596,13 @@
       btn.title = on ? 'Saved' : 'Bookmark';
     });
   }
-  document.querySelectorAll('.story .prompt-action[data-prompt], .anim-card .prompt-action[data-prompt]').forEach(action => {
-    const slug = (action.dataset.prompt || '').split('/').pop().replace(/\.txt$/, '');
+  document.querySelectorAll('.story .prompt-action, .anim-card .prompt-action[data-prompt]').forEach(action => {
+    const card0 = action.closest('.story, .anim-card');
+    const slug = card0?.dataset.saveSlug || (action.dataset.prompt || '').split('/').pop().replace(/\.txt$/, '');
     if (!slug) return;
-    const card = action.closest('.story, .anim-card');
+    const card = card0;
     const explore = card.querySelector('.story-actions a');
-    const href = explore ? explore.getAttribute('href') : './#' + card.id;
+    const href = card.dataset.saveHref || (explore ? explore.getAttribute('href') : './#' + card.id);
     const btn = document.createElement('button');
     btn.className = 'bookmark-btn';
     btn.type = 'button';
@@ -801,9 +810,11 @@
     copy.addEventListener('click', async () => {
       const label = copy.querySelector('span');
       try {
-        const text = view?.dataset.prompt
-          ? await fetchPrompt(view.dataset.prompt)
-          : (card.dataset.brief || '');
+        const text = card.dataset.brief
+          ? card.dataset.brief
+          : view?.dataset.prompt
+            ? await fetchPrompt(view.dataset.prompt)
+            : '';
         if (!text) throw new Error('Brief unavailable');
         await copyBriefText(text);
         copy.classList.add('is-copied');
@@ -823,7 +834,7 @@
     let tertiary = view;
     if (secondary) {
       secondary.classList.add('card-action', 'card-action--secondary');
-      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try');
+      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-intro-try');
       const raw = secondary.textContent.replace(/\s*↗\s*$/, '').trim();
       const label = isTry ? 'Try on site'
         : /^explore/i.test(raw) || /^open study/i.test(raw) ? 'Explore'
@@ -838,6 +849,18 @@
       tertiary.innerHTML = ACTION_ICONS.arrow;
       tertiary.setAttribute('aria-label', 'Open study and view full brief for ' + title);
       tertiary.title = 'View full brief';
+      if (!tertiary.dataset.prompt) tertiary.addEventListener('click', () => {
+        returnFocus = document.activeElement;
+        currentPrompt = card.dataset.brief || '';
+        promptTitle.textContent = title;
+        promptNumber.textContent = 'RECREATION BRIEF / ' + (view?.dataset.number || 'INTRO');
+        promptText.textContent = currentPrompt;
+        promptStatus.textContent = 'The recreation brief is ready to copy.';
+        copyButton.disabled = !currentPrompt;
+        copyButton.textContent = 'Copy brief';
+        promptDialog.showModal();
+        closeButton.focus();
+      });
     } else {
       /* Custom frame: tertiary opens the same brief viewer with stored text. */
       tertiary = document.createElement('button');
