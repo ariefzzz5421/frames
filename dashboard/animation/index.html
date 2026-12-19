@@ -14,7 +14,13 @@
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1d1d21' : '#eeece7';
       try {
-        if (!sessionStorage.getItem('frontend-frames.splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const introParam = new URLSearchParams(location.search).get('intro');
+        const introVariants = ['shutter','zoom','fade','sweep'];
+        let introVariant = introVariants.includes(introParam) ? introParam : localStorage.getItem('frontend-frames.intro');
+        if (!introVariants.includes(introVariant)) introVariant = 'shutter';
+        document.documentElement.dataset.introVariant = introVariant;
+        if (introParam) document.documentElement.classList.add('intro-featured');
+        if ((introParam || !sessionStorage.getItem('frontend-frames.splash')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('splash-on');
           sessionStorage.setItem('frontend-frames.splash', '1');
           setTimeout(() => document.documentElement.classList.remove('splash-on'), 1400);

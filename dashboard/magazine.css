@@ -571,3 +571,12 @@ html[data-theme="light"] .lp-loader{color:#111318;background:rgba(246,245,241,.6
 .loader-preview.is-paused *{animation-play-state:paused!important}
 .loader-try-overlay{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--color-paper);color:var(--color-ink);cursor:pointer}.loader-try-overlay .lp-loader{position:relative;inset:auto;width:min(520px,92vw);height:320px;border-radius:18px}.loader-try-overlay>small{position:absolute;bottom:24px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--color-muted)}
 @media(prefers-reduced-motion:reduce){.lp-loader *{animation:none!important}}
+
+/* Intro switcher */
+.intro-switcher{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 12px 8px}.intro-switcher button{min-height:36px;border:1px solid var(--color-rule-strong);border-radius:999px;background:transparent;color:var(--color-ink);font:700 .72rem var(--font-mono);cursor:pointer}.intro-switcher button[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.splash[data-variant="zoom"] .splash-center{animation:splash-zoom-center .72s var(--ease-out) both}.splash[data-variant="zoom"] .splash-panels span{animation-name:splash-fade-out}
+.splash[data-variant="fade"] .splash-panels span{animation-name:splash-fade-out}
+.splash[data-variant="sweep"] .splash-panels span{animation-name:splash-sweep-out}
+@keyframes splash-zoom-center{from{opacity:0;transform:scale(.82)}55%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.14)}}
+@keyframes splash-fade-out{to{opacity:0}}
+@keyframes splash-sweep-out{to{transform:translateX(101%)}}

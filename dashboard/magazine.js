@@ -738,7 +738,23 @@
    The once-per-session + reduced-motion gate is in the inline head script. */
 (function(){
   var splash=document.getElementById('splash');
-  if(!splash||!document.documentElement.classList.contains('splash-on'))return;
+  if(!splash)return;
+  var splashTemplate=splash.cloneNode(true);
+  function setVariant(v){document.documentElement.dataset.introVariant=v;try{localStorage.setItem('frontend-frames.intro',v);}catch(e){}
+    document.querySelectorAll('[data-intro-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.introVariant===v)));}
+  setVariant(document.documentElement.dataset.introVariant||'shutter');
+  document.querySelectorAll('[data-intro-variant]').forEach(b=>b.addEventListener('click',()=>setVariant(b.dataset.introVariant)));
+  window.replayIntro=function(variant){
+    if(variant)setVariant(variant);
+    document.getElementById('splash')?.remove();
+    splash=splashTemplate.cloneNode(true);splash.dataset.variant=document.documentElement.dataset.introVariant;
+    if(document.documentElement.classList.contains('intro-featured')){var sub=splash.querySelector('.splash-sub');if(sub)sub.textContent='Featured intro';}
+    document.body.prepend(splash);document.documentElement.classList.add('splash-on');done=false;bindSplash();
+    setTimeout(function(){finish(false);},1080);
+  };
+  document.getElementById('intro-replay')?.addEventListener('click',()=>window.replayIntro());
+  if(!document.documentElement.classList.contains('splash-on'))return;
+  splash.dataset.variant=document.documentElement.dataset.introVariant;
   var done=false;
   function finish(skip){
     if(done)return; done=true;
@@ -748,8 +764,9 @@
       document.documentElement.classList.remove('splash-on');
     },skip?420:40);
   }
+  function bindSplash(){splash.addEventListener('click',function(){finish(true);});}
+  bindSplash();
   setTimeout(function(){finish(false);},1080);
-  splash.addEventListener('click',function(){finish(true);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
 
 })();
