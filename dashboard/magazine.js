@@ -1033,7 +1033,7 @@
 /* Viewport Frame Shell: one terminal/architectural frame for every card preview */
 (function(){
   var MODES={
-    desktop:{ruler:'0 · 480 · 800 · 1280 · 1440 px',dims:'1440×900',scale:'100%',cmd:'desktop'},
+    desktop:{ruler:'0 · 320 · 640 · 960 · 1280 px',dims:'1280×800',scale:'100%',cmd:'desktop'},
     tablet:{ruler:'0 · 256 · 512 · 768 px',dims:'768×1024',scale:'68%',cmd:'tablet'},
     phone:{ruler:'0 · 130 · 260 · 390 px',dims:'390×844',scale:'42%',cmd:'mobile'}
   };
@@ -1095,7 +1095,7 @@
       stage.style.width=tw+'px';stage.style.height=th+'px';
       var statusH=m==='phone'?24:0;
       var bezel=m==='desktop'?2:10;var screenW=tw-bezel,screenH=th-bezel-statusH;
-      slot.style.width=screenW+'px';slot.style.height=screenH+'px';slot.style.left=(bezel/2)+'px';slot.style.top=(bezel/2+statusH)+'px';
+      slot.style.width=screenW+'px';slot.style.height=screenH+'px';slot.style.left='0px';slot.style.top='0px';slot.style.marginTop=(m==='phone'?0:bezel/2)+'px';
       var lw=LOGICAL[m][0],lh=LOGICAL[m][1];
       var s=Math.min(screenW/lw,screenH/lh);
       var rw=Math.floor(lw*s),rh=Math.floor(lh*s);
