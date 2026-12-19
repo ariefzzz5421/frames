@@ -1,7 +1,8 @@
-/* Frontend Frames · Cube Fold route transition.
-   Same-origin page navigations fold out under a Cube Fold loader and
-   unfold on arrival. Hash-only jumps, downloads, new tabs, modified
-   clicks, external links, and reduced-motion stay native. */
+/* Frontend Frames · Bouncing Dots route transition.
+   Same-origin page navigations bounce out under a Bouncing Dots loader
+   and settle on arrival. Hash-only jumps, downloads, new tabs, modified
+   clicks, external links, and reduced-motion stay native.
+   Indeterminate by design: no percentage is ever shown. */
 (() => {
   'use strict';
   if (window.__ffRouteTransition) return;
@@ -12,18 +13,18 @@
   const style = document.createElement('style');
   style.textContent = `
     html[data-ff-route-enter]::before{content:"";position:fixed;inset:0;z-index:2147483001;background:#0b0d12}
-    .ff-route-cube{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;background:#0b0d12;color:#f4f3ee;opacity:1;transition:opacity .28s ease;perspective:520px}
-    .ff-route-cube.is-leaving{opacity:0;pointer-events:none}
-    .ff-route-cube__cube{position:relative;width:56px;height:56px;transform-style:preserve-3d;animation:ff-route-cube-fold 1.15s cubic-bezier(.65,0,.25,1) infinite}
-    .ff-route-cube__cube i{position:absolute;inset:0;border:2px solid #7da6ff;background:rgba(125,166,255,.13);box-sizing:border-box}
-    .ff-route-cube__cube i:nth-child(1){transform:translateZ(28px)}
-    .ff-route-cube__cube i:nth-child(2){transform:rotateY(90deg) translateZ(28px);border-color:#a3e635;background:rgba(163,230,53,.10)}
-    .ff-route-cube__cube i:nth-child(3){transform:rotateY(180deg) translateZ(28px);border-color:#f472b6;background:rgba(244,114,182,.10)}
-    .ff-route-cube__cube i:nth-child(4){transform:rotateY(-90deg) translateZ(28px)}
-    .ff-route-cube__cube i:nth-child(5){transform:rotateX(90deg) translateZ(28px);border-color:#fbbf24;background:rgba(251,191,36,.10)}
-    .ff-route-cube__cube i:nth-child(6){transform:rotateX(-90deg) translateZ(28px)}
-    @keyframes ff-route-cube-fold{0%{transform:rotateX(-18deg) rotateY(0)}55%{transform:rotateX(-28deg) rotateY(190deg)}100%{transform:rotateX(-18deg) rotateY(360deg)}}
-    @media(prefers-reduced-motion:reduce){.ff-route-cube{display:none!important}html[data-ff-route-enter]::before{display:none}}
+    .ff-route-dots{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;background:#0b0d12;color:#f4f3ee;opacity:1;transition:opacity .28s ease}
+    .ff-route-dots.is-leaving{opacity:0;pointer-events:none}
+    .ff-route-dots__dots{display:flex;align-items:flex-end;gap:14px;height:56px}
+    .ff-route-dots__dots i{position:relative;width:15px;height:15px;border-radius:50%;background:#7da6ff;transform-origin:50% 100%;animation:ff-route-dot-bounce .9s cubic-bezier(.45,0,.35,1) infinite;will-change:transform,opacity}
+    .ff-route-dots__dots i:nth-child(2){background:#a3e635;animation-delay:.14s}
+    .ff-route-dots__dots i:nth-child(3){background:#f472b6;animation-delay:.28s}
+    .ff-route-dots__dots i::after{content:"";position:absolute;left:50%;bottom:-13px;width:18px;height:4px;border-radius:50%;background:rgba(244,243,238,.28);transform:translateX(-50%) scaleX(.55);opacity:.35;animation:ff-route-dot-shadow .9s cubic-bezier(.45,0,.35,1) infinite;will-change:transform,opacity}
+    .ff-route-dots__dots i:nth-child(2)::after{animation-delay:.14s}
+    .ff-route-dots__dots i:nth-child(3)::after{animation-delay:.28s}
+    @keyframes ff-route-dot-bounce{0%,100%{transform:translateY(0) scale(1.18,.72)}18%{transform:translateY(-6px) scale(.94,1.08)}45%{transform:translateY(-34px) scale(1,1)}72%{transform:translateY(-4px) scale(.96,1.05)}86%{transform:translateY(0) scale(1.22,.68)}}
+    @keyframes ff-route-dot-shadow{0%,86%,100%{transform:translateX(-50%) scaleX(1);opacity:.5}45%{transform:translateX(-50%) scaleX(.45);opacity:.16}}
+    @media(prefers-reduced-motion:reduce){.ff-route-dots{display:none!important}html[data-ff-route-enter]::before{display:none}}
   `;
   document.head.append(style);
 
@@ -33,11 +34,11 @@
   function show() {
     if (overlay || reduced.matches) return overlay;
     overlay = document.createElement('div');
-    overlay.className = 'ff-route-cube';
+    overlay.className = 'ff-route-dots';
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-label', 'Loading page');
-    overlay.innerHTML = '<span class="ff-route-cube__cube" aria-hidden="true">' +
-      '<i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    overlay.innerHTML = '<span class="ff-route-dots__dots" aria-hidden="true">' +
+      '<i></i><i></i><i></i></span>';
     (document.body || document.documentElement).append(overlay);
     return overlay;
   }
@@ -51,8 +52,8 @@
     setTimeout(() => el.remove(), 320);
   }
 
-  /* Arrival: cover first paint (html::before), show the cube briefly,
-     then unfold. The flag is one-shot and expires quickly. */
+  /* Arrival: cover first paint (html::before), show the dots briefly,
+     then settle. The flag is one-shot and expires quickly. */
   let enteredAt = 0;
   try {
     enteredAt = Number(sessionStorage.getItem(KEY)) || 0;
@@ -62,7 +63,7 @@
     document.documentElement.dataset.ffRouteEnter = '1';
     const arrive = () => {
       show();
-      setTimeout(hide, 300);
+      setTimeout(hide, 420);
     };
     if (document.body) arrive();
     else document.addEventListener('DOMContentLoaded', arrive, { once: true });
@@ -86,7 +87,7 @@
     navigating = true;
     try { sessionStorage.setItem(KEY, String(Date.now())); } catch {}
     show();
-    setTimeout(() => { location.assign(url.href); }, 430);
+    setTimeout(() => { location.assign(url.href); }, 520);
   }, true);
 
   /* Back/forward cache restore must never keep a stale overlay. */
