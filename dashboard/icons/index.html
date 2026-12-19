@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eeece7">
-<meta name="description" content="100-icon SVG library with live controls, inspector, collection tray, and sprite export.">
+<meta name="description" content="SVG icon library with live controls, inspector, collection tray, and sprite export.">
 <title>Icons — Frontend Frames</title>
 <script>(()=>{let t;try{t=localStorage.getItem('frontend-frames.theme')}catch{}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1d1d21':'#eeece7';})();</script>
 <link rel="icon" href="../favicon.ico">
@@ -26,15 +26,13 @@
   <section class="hero">
     <p class="micro accent">Discover / Icons</p>
     <h1>Icons<span>.</span></h1>
-    <p class="lede">100 stroke icons. Tune size, stroke, and color live, inspect any icon, collect a tray, then export a sprite.</p>
+    <p class="lede"><span data-icon-count>…</span> stroke icons. Inspect any icon to tune its size and stroke, collect a tray, then export a sprite.</p>
   </section>
 
   <section class="controls" aria-label="Icon controls">
-    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search 100 icons…" autocomplete="off"></label>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search icons…" autocomplete="off"></label>
     <div class="cats" id="cats" role="group" aria-label="Categories"></div>
     <div class="sliders">
-      <label>Size <output id="size-out">28px</output><input id="size" type="range" min="16" max="48" step="2" value="28"></label>
-      <label>Stroke <output id="stroke-out">1.8</output><input id="stroke" type="range" min="1" max="3" step="0.2" value="1.8"></label>
       <label class="color-label">Color <input id="color" type="color" value="#2f5bff"><button id="color-reset" type="button">Theme</button></label>
       <label class="bg-label">Preview
         <span class="seg" id="bg-seg"><button type="button" data-bg="sheet" aria-pressed="true">Sheet</button><button type="button" data-bg="paper" aria-pressed="false">Paper</button><button type="button" data-bg="ink" aria-pressed="false">Ink</button></span>
@@ -42,7 +40,7 @@
     </div>
   </section>
 
-  <p class="count micro"><span id="shown">100</span> / 100 icons</p>
+  <p class="count micro"><span id="shown">…</span> / <span id="total">…</span> icons</p>
   <section class="grid" id="grid" aria-label="Icon library"></section>
   <p class="empty" id="empty" hidden>No icons match. <button type="button" id="reset-filters">Reset filters</button></p>
 
@@ -55,6 +53,10 @@
   <h2 id="insp-name">home</h2>
   <div class="insp-stage" id="insp-stage"></div>
   <div class="insp-sizes" id="insp-sizes" aria-label="Size preview"></div>
+  <div class="insp-controls sliders">
+    <label>Size <output id="size-out">28px</output><input id="size" type="range" min="16" max="48" step="2" value="28"></label>
+    <label>Stroke <output id="stroke-out">1.8</output><input id="stroke" type="range" min="1" max="3" step="0.2" value="1.8"></label>
+  </div>
   <label class="code-label">SVG<textarea id="insp-code" readonly rows="5" spellcheck="false"></textarea></label>
   <div class="insp-actions">
     <button type="button" id="copy-svg">Copy SVG</button>

@@ -336,6 +336,18 @@
   if (catParam && chips.some(c => c.dataset.catfilter === catParam)) setCat(catParam);
   else applyCollectionFilter();
 
+  /* Icons badge count adapts to the library size (single source: icons.js) */
+  (() => {
+    const badges = document.querySelectorAll('[data-icon-count]');
+    if (!badges.length) return;
+    const link = document.querySelector('a[href$="icons/"]');
+    const src = (link ? link.getAttribute('href') : './icons/') + 'icons.js';
+    fetch(src).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+      const n = (text.match(/"name":"/g) || []).length;
+      if (n) badges.forEach(b => { b.textContent = n; });
+    }).catch(() => badges.forEach(b => { b.hidden = true; }));
+  })();
+
   /* Summary in a boxed collapsible: click the Summary header for details */
   function boxifySummary(story) {
     const summary = story.querySelector('.story-summary');
