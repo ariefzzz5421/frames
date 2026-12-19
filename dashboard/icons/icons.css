@@ -83,3 +83,8 @@ main{width:min(1200px,100%);margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .cat svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .insp-controls{grid-template-columns:1fr 1fr;padding:16px 0 4px}
+
+/* Breathing room: inspector/tray buttons + footer */
+.insp-actions,.tray-actions{gap:14px;margin-top:22px}
+.insp-actions button,.tray-actions button{min-height:50px;padding:0 16px}
+.foot{gap:14px 28px;margin-top:64px;padding:28px 0 calc(48px + env(safe-area-inset-bottom))}

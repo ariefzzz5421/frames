@@ -609,3 +609,15 @@ html[data-theme="light"] .lp-loader{color:#111318;background:rgba(246,245,241,.6
 .theme-default:hover{border-color:var(--color-accent);color:var(--color-accent)}
 .theme-default.is-default{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
 .tp-toggle--corner{top:12px;bottom:auto}
+
+/* ————— Breathing room: card buttons + footer ————— */
+.story-actions{gap:14px;padding-top:26px;padding-bottom:6px}
+.story-actions a,.story-actions button{min-height:48px;padding:0 22px}
+.anim-actions{gap:14px;margin-top:6px}
+.story{padding-bottom:10px}
+.foot{margin-top:56px;padding:32px 0 calc(56px + env(safe-area-inset-bottom));gap:14px 28px}
+@media(max-width:640px){
+  .story-actions{gap:12px;padding-top:22px}
+  .story-actions a,.story-actions button{padding:0 18px}
+  .foot{margin-top:44px;padding:28px 0 calc(48px + env(safe-area-inset-bottom))}
+}
