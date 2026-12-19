@@ -260,12 +260,47 @@
     });
   });
 
-  const filters = [...document.querySelectorAll('.filter')];
   const chips = [...document.querySelectorAll('[data-catfilter]')];
   const searchInput = document.querySelector('#collection-search');
   const shown = document.querySelector('#shown-count');
-  const catSelect = document.querySelector('#cat-select');
-  const tagSelect = document.querySelector('#tag-select');
+  /* Custom icon dropdowns (native <select> cannot render option icons) */
+  function setupDropdown(id, onPick) {
+    const root = document.querySelector('#' + id);
+    if (!root) return { set() {} };
+    const btn = root.querySelector('.dd-btn');
+    const menu = root.querySelector('.dd-menu');
+    const current = root.querySelector('.dd-current');
+    const options = [...menu.querySelectorAll('[role="option"]')];
+    function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function set(value) {
+      const opt = options.find(o => o.dataset.value === value) || options[0];
+      root.dataset.value = opt.dataset.value;
+      options.forEach(o => o.setAttribute('aria-selected', String(o === opt)));
+      current.innerHTML = opt.innerHTML;
+    }
+    btn.addEventListener('click', () => {
+      const open = menu.hidden;
+      document.querySelectorAll('.dd-menu').forEach(m => { m.hidden = true; });
+      document.querySelectorAll('.dd-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) options.find(o => o.dataset.value === root.dataset.value)?.focus();
+    });
+    options.forEach(opt => {
+      opt.addEventListener('click', () => { close(); btn.focus(); onPick(opt.dataset.value); });
+      opt.addEventListener('keydown', e => {
+        const i = options.indexOf(opt);
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); btn.focus(); onPick(opt.dataset.value); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); options[Math.min(i + 1, options.length - 1)].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); options[Math.max(i - 1, 0)].focus(); }
+        else if (e.key === 'Escape') { close(); btn.focus(); }
+      });
+    });
+    document.addEventListener('click', e => { if (!root.contains(e.target)) close(); });
+    return { set };
+  }
+  const catDropdown = setupDropdown('cat-select', v => setCat(v));
+  const tagDropdown = setupDropdown('tag-select', v => setTag(v));
   let activeTag = 'all', activeCat = 'all';
   function applyCollectionFilter() {
     const q = (searchInput?.value || '').trim().toLowerCase();
@@ -286,18 +321,15 @@
   function setCat(value) {
     activeCat = value;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.catfilter === value)));
-    if (catSelect) catSelect.value = value;
+    catDropdown.set(value);
     applyCollectionFilter();
   }
   chips.forEach(chip => chip.addEventListener('click', () => setCat(chip.dataset.catfilter)));
-  catSelect?.addEventListener('change', () => setCat(catSelect.value));
   function setTag(value) {
     activeTag = value;
-    filters.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.filter === value)));
-    if (tagSelect) tagSelect.value = value;
+    tagDropdown.set(value);
     applyCollectionFilter();
   }
-  tagSelect?.addEventListener('change', () => setTag(tagSelect.value));
   searchInput?.addEventListener('input', applyCollectionFilter);
   const catParam = new URLSearchParams(location.search).get('cat');
   if (catParam && chips.some(c => c.dataset.catfilter === catParam)) setCat(catParam);
@@ -330,8 +362,6 @@
   const closeButton = document.querySelector('#close-prompt');
   const requests = new Map();
   let currentPrompt = '', promptVersion = 0, returnFocus = null;
-
-  filters.forEach(button => button.addEventListener('click', () => setTag(button.dataset.filter)));
 
   async function fetchPrompt(path) {
     if (!requests.has(path)) {
