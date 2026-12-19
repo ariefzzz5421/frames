@@ -20,9 +20,9 @@ function applyVars(){
   $('#size-out').textContent=state.size+'px';
   $('#stroke-out').textContent=state.stroke.toFixed(1);
 }
-const CAT_ICON={All:'layers',Interface:'sliders-horizontal',Media:'play',Files:'folder',Commerce:'shopping-bag',Social:'message-circle',Sidebar:'panel-left',Themes:'sun-moon'};
+const CAT_ICON={All:'layers',Interface:'sliders-horizontal',Media:'play',Files:'folder',Commerce:'shopping-bag',Social:'message-circle',Sidebar:'panel-left',Themes:'sun-moon','Theme Buttons':'contrast'};
 function renderCats(){
-  const cats=['All',...new Set(ICONS.map(i=>i.cat))];
+  const cats=['All',...new Set(ICONS.map(i=>i.cat)),'Theme Buttons'];
   $('#cats').innerHTML=cats.map(c=>{const icon=byName(CAT_ICON[c]);return `<button class="cat" type="button" data-cat="${c}" aria-pressed="${state.cat===c}">${icon?svg(icon,15,2,'currentColor'):''}<span>${c}</span></button>`;}).join('');
   document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{state.cat=b.dataset.cat;renderCats();renderGrid();}));
 }
@@ -31,6 +31,14 @@ function filtered(){
   return ICONS.filter(i=>(state.cat==='All'||i.cat===state.cat)&&(!q||i.name.includes(q)||i.cat.toLowerCase().includes(q)));
 }
 function renderGrid(){
+  const themeButtons=state.cat==='Theme Buttons';
+  document.body.classList.toggle('is-theme-buttons',themeButtons);
+  $('#theme-buttons').hidden=!themeButtons;
+  document.querySelector('.search').hidden=themeButtons;
+  document.querySelector('.sliders').hidden=themeButtons;
+  document.querySelector('.count').hidden=themeButtons;
+  $('#grid').hidden=themeButtons;
+  if(themeButtons){$('#empty').hidden=true;return;}
   const list=filtered();
   $('#shown').textContent=list.length;
   $('#empty').hidden=list.length>0;
@@ -110,6 +118,35 @@ $('#scrim').addEventListener('click',()=>{closeInspector();closeTray();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeInspector();closeTray();}});
 $('#copy-svg').addEventListener('click',()=>copy($('#insp-code').value,$('#insp-status'),'SVG'));
 $('#copy-jsx').addEventListener('click',()=>copy(jsx(byName(state.selected)),$('#insp-status'),'JSX'));
+$('#copy-prompt').addEventListener('click',()=>{
+  const icon=byName(state.selected);if(!icon)return;
+  const prompt=`Add a reusable "${icon.name}" icon to my existing project. Do not paste a standalone SVG snippet into a random file; implement it properly inside my codebase and adapt it to my design system.
+
+### Project Config (customize first)
+- Site / brand: [YOUR_SITE_NAME]
+- Framework / stack: [YOUR_FRAMEWORK — inspect the repo and follow its conventions]
+- Icon system: [YOUR_EXISTING_ICON_LIBRARY_OR_COMPONENT_PATH — reuse it if one exists]
+- Placement / usage: [WHERE_THIS_ICON_WILL_BE_USED]
+- Size: [YOUR_SIZE_PX, e.g. 20]
+- Stroke width: [YOUR_STROKE_WIDTH, e.g. 1.8]
+- Color: [YOUR_COLOR_TOKEN_OR_currentColor]
+- Light / dark tokens: [YOUR_LIGHT_TEXT] / [YOUR_DARK_TEXT]
+
+### Icon to recreate
+"${icon.name}" (${icon.cat} category): a clean geometric stroke icon on a 24x24 grid, fill none, round line caps and joins, optically balanced with about 2px padding, legible down to 16px. Redraw the geometry faithfully in my stack's native format (inline SVG component, icon font glyph, or my existing icon library's equivalent if it already ships this icon — prefer the library version for consistency).
+
+### Requirements
+- Explicit width/height and flex:none / shrink-0 so global CSS never stretches it.
+- Color inherits via currentColor unless a token is specified above; works in both light and dark mode.
+- Accessible: aria-hidden when decorative, or role="img" with a clear aria-label when it conveys meaning alone; never the only label on an interactive control without an accessible name.
+- If used inside a button or link, keep a comfortable tap target (at least 40px) and touch-action: manipulation.
+- No external icon CDN or runtime fetch; bundle it locally with the project.
+
+### Verify before finishing
+- Render at 16px, 20px, and 32px in light and dark mode: crisp, unclipped, correctly aligned with adjacent text.
+- Confirm no layout shift and no horizontal overflow on a 390px viewport.`;
+  copy(prompt,$('#insp-status'),'Prompt');
+});
 $('#download-svg').addEventListener('click',()=>{download(state.selected+'.svg',$('#insp-code').value,'image/svg+xml');$('#insp-status').textContent='Downloaded '+state.selected+'.svg';});
 $('#insp-tray').addEventListener('click',()=>toggleTray(state.selected));
 document.querySelector('.tray-open').addEventListener('click',openTray);
@@ -134,6 +171,7 @@ $('#q').placeholder='Search '+ICONS.length+' icons…';
 renderCats();applyVars();renderGrid();renderTray();
 /* Theme Buttons: 30 interactive light/dark toggle designs */
 const TB=[['Pill Switch','pill'],['Circular Morph','circle'],['Segmented','segmented'],['Text Link','text'],['Day Night','daynight'],['Glass Capsule','glass'],['Keycap','keycap'],['Orbital Ring','orbital'],['Half Circle','half'],['Dual Chevron','chevron'],['Vertical Rocker','rocker'],['Floating Corner','corner'],['Neon Glow','neon'],['Sunset Gradient','sunset'],['Moon Phase','phase'],['Eclipse','eclipse'],['Minimal Dot','dot'],['Outline Ring','ring'],['Solid Square','square'],['Soft Shadow','soft'],['Brutalist','brutal'],['Editorial Serif','serif'],['Mono Terminal','terminal'],['Aurora','aurora'],['Candy','candy'],['Frosted','frosted'],['Gold Luxe','gold'],['Ocean','ocean'],['Forest','forest'],['Ink Stamp','stamp']];
+const TB_DESC={pill:'a pill switch with a sliding sun/moon thumb and a Light/Dark label',circle:'a circular button whose sun/moon glyph morphs on toggle',segmented:'a segmented Light | Dark capsule with a sliding active segment',text:'a minimal editorial text link with sun/moon glyph and hairline underline',daynight:'a fixed-width DAY / NIGHT rocker with a sliding highlight block',glass:'a frosted-glass three-state Auto / Light / Dark capsule with moving active pill',keycap:'a tactile keyboard keycap labeled with a shortcut and sun/moon glyph',orbital:'a circular button surrounded by a thin orbital ring',half:'a half-split contrast disc that rotates 180 degrees',chevron:'a compact swap pill with rotating dual chevrons and label',rocker:'a vertical rocker switch with a thumb sliding between sun and moon',corner:'a rounded-square floating corner button with sun/moon glyph',neon:'a neon-outline glow button that shifts hue between modes',sunset:'a sunset-gradient pill with sun/moon glyph',phase:'a moon-phase disc button with a crescent cutout',eclipse:'a solar-eclipse ring button with a dark core',dot:'an ultra-minimal solid dot toggle',ring:'a thin outline-ring circular button',square:'a solid square button with inverted sun/moon glyph',soft:'a soft-shadow neumorphic pill',brutal:'a brutalist hard-shadow bordered button',serif:'an editorial serif italic text toggle',terminal:'a monospace terminal-style command toggle',aurora:'an aurora-gradient pill',candy:'a candy pink gradient pill',frosted:'a frosted-glass rounded button',gold:'a gold-gradient luxe pill',ocean:'an ocean-blue gradient pill',forest:'a forest-green gradient pill',stamp:'a dashed ink-stamp button, slightly rotated'};
 const tbSun=svg(byName('sun'),16,2,'currentColor'),tbMoon=svg(byName('moon'),16,2,'currentColor');
 function tbInner(name,slug,light){
   const icon=light?tbSun:tbMoon,label=light?'Light':'Dark';
@@ -152,13 +190,10 @@ function renderThemeButtons(){
   $('#tb-grid').innerHTML=TB.map(([name,slug],i)=>`
     <article class="tb-card" data-tb="${slug}">
       <div class="tb-stage" data-mode="dark">
-        <div class="tb-nav"><i></i><i></i><i></i><span></span></div>
         <button class="tb-btn tb--${slug}" type="button" aria-pressed="false" aria-label="Toggle ${name} preview">${tbInner(name,slug,false)}</button>
-        <div class="tb-lines"><i></i><i></i></div>
-        <span class="tb-state">DARK</span>
       </div>
       <div class="tb-meta"><span class="tb-code">TB${String(i+1).padStart(2,'0')}</span><strong>${name}</strong>
-      <button class="tb-copy" type="button" data-copy-tb="${slug}">Copy CSS</button></div>
+      <button class="tb-copy" type="button" data-copy-tb="${slug}">Copy Brief</button></div>
     </article>`).join('');
   document.querySelectorAll('.tb-card').forEach(card=>{
     const slug=card.dataset.tb,name=TB.find(t=>t[1]===slug)[0],stage=card.querySelector('.tb-stage'),btn=card.querySelector('.tb-btn');
@@ -167,16 +202,42 @@ function renderThemeButtons(){
       stage.dataset.mode=light?'light':'dark';
       btn.setAttribute('aria-pressed',String(light));
       btn.innerHTML=tbInner(name,slug,light);
-      card.querySelector('.tb-state').textContent=light?'LIGHT':'DARK';
     });
   });
   document.querySelectorAll('[data-copy-tb]').forEach(b=>b.addEventListener('click',()=>{
     const slug=b.dataset.copyTb,name=TB.find(t=>t[1]===slug)[0];
-    const css=`/* ${name} theme toggle — customize tokens */\n.theme-toggle{--bg:#0b0d12;--surface:#12151c;--ink:#f5f5f7;--accent:#7da6ff;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;background:var(--surface);color:var(--ink);font:600 13px system-ui;cursor:pointer;touch-action:manipulation;transition:background .35s,color .35s,transform .15s}\n.theme-toggle:active{transform:scale(.96)}\n[data-theme="light"] .theme-toggle{--bg:#f6f5f1;--surface:#fff;--ink:#111318;--accent:#2f5bff}\n@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}`;
-    copy(css,b,name+' CSS');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy CSS',1400);
+    const brief=`Implement a reusable Light / Dark theme toggle button — "${name}" design — in my existing project. Do not paste a standalone SVG or CSS snippet; build it properly inside my codebase and redesign it to match my site.
+
+### Project Config (customize first)
+- Site / brand: [YOUR_SITE_NAME]
+- Placement: [YOUR_NAVBAR_OR_HEADER_SLOT]
+- Framework / stack: [YOUR_FRAMEWORK — inspect the repo and follow its conventions]
+- Light tokens: background [YOUR_LIGHT_BG], surface [YOUR_LIGHT_SURFACE], text [YOUR_LIGHT_TEXT], accent [YOUR_LIGHT_ACCENT]
+- Dark tokens: background [YOUR_DARK_BG], surface [YOUR_DARK_SURFACE], text [YOUR_DARK_TEXT], accent [YOUR_DARK_ACCENT]
+- Font: [YOUR_FONT]
+- Storage key: [your_site_theme]
+- Default: [system preference / light / dark]
+
+### Design to recreate
+${name}: ${TB_DESC[slug]}. Keep the button fully visible inside its container at every viewport — never clipped by card borders, shadows, rings, or overflow. Size it responsively (compact on 360-430px phones, comfortable tap target of at least 40px) and let long labels shrink or wrap gracefully instead of overflowing.
+
+### Behavior
+- One click flips Light <-> Dark for the whole site, with a smooth transition that respects prefers-reduced-motion.
+- The button's own visual state (icon, label, active segment, thumb position) always stays in sync with the active theme, including after reload.
+- Persist the choice in localStorage under the storage key above; on first visit follow the system preference.
+- Apply the saved theme before first paint (inline head script or framework equivalent) so there is zero flash of the wrong theme.
+- Accessible: real <button type="button">, aria-pressed or aria-label announcing the target mode, visible focus ring, keyboard operable, touch-action: manipulation so rapid taps never zoom on iOS.
+- Use my existing design tokens and icon set; if no sun/moon icon exists, draw a clean inline SVG glyph at explicit size with flex:none so it never stretches.
+
+### Verify before finishing
+- Toggle rapidly on a 390px viewport: no zoom, no layout jump, no clipped button.
+- Reload in both modes: correct theme and button state from first paint.
+- Check contrast of icon and label in both modes.`;
+    navigator.clipboard.writeText(brief).catch(()=>{});b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy Brief',1400);
   }));
 }
 $('#tb-flip-all').addEventListener('click',()=>document.querySelectorAll('.tb-btn').forEach(b=>b.click()));
 renderThemeButtons();
+if(location.hash==='#theme-buttons'){state.cat='Theme Buttons';renderCats();renderGrid();}
 
 })();

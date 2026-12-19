@@ -170,3 +170,28 @@ main{width:min(1200px,100%);margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px}
 .tb--stamp:active{transform:rotate(2deg) scale(.95)}
 @media(max-width:560px){.tb-grid{grid-template-columns:1fr 1fr}.tb-meta{flex-wrap:wrap}.tb-copy{width:100%}}
 @media(prefers-reduced-motion:reduce){.tb-stage,.tb-btn,.tb-thumb{transition:none}}
+
+/* Theme Buttons as its own category: clean stage, button only, full view */
+.tb-section{margin-top:8px;padding-top:28px;border-top:0}
+body.is-theme-buttons .controls{border-bottom:1px solid var(--color-rule)}
+.tb-stage{min-height:148px;padding:26px 14px;overflow:visible}
+.tb-btn{max-width:100%;min-width:0;flex:none}
+.tb-btn>span{min-width:0}
+.tb--corner{position:static}
+.tb--segmented span,.tb--daynight span,.tb--glass span{white-space:nowrap}
+@media(max-width:560px){
+  .tb-stage{min-height:138px;padding:22px 8px}
+  .tb-btn{font-size:12px;padding:0 12px;gap:6px}
+  .tb--segmented,.tb--daynight,.tb--glass{padding:3px}
+  .tb--segmented span,.tb--daynight span,.tb--glass span{padding:7px 9px}
+  .tb--terminal{font-size:11px}
+  .tb--circle,.tb--orbital,.tb--half,.tb--ring,.tb--eclipse,.tb--phase{width:50px;height:50px;padding:0}
+}
+[hidden]{display:none!important}
+.tb-card{min-width:0}
+.tb-stage{width:100%}
+@media(max-width:560px){
+  .tb--glass{font-size:11px}
+  .tb--glass span{padding:7px 7px}
+  .tb--daynight span{padding:7px 8px}
+}
