@@ -13,6 +13,13 @@
       if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1d1d21' : '#eeece7';
+      try {
+        if (!sessionStorage.getItem('frontend-frames.splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('splash-on');
+          sessionStorage.setItem('frontend-frames.splash', '1');
+          setTimeout(() => document.documentElement.classList.remove('splash-on'), 2600);
+        }
+      } catch {}
     })();
   </script>
   <link rel="icon" href="./favicon.ico">
@@ -25,6 +32,15 @@
   <script src="./customize.js" defer></script>
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-panels"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="splash-center">
+      <svg class="splash-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
+      <p class="splash-title"><span>Frontend</span><span class="splash-title-accent">Frames.</span></p>
+      <p class="splash-sub">Interface magazine</p>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
   <div class="app">
     <aside class="sidebar" id="sidebar" aria-label="Site navigation">
       <a class="sidebar-brand" href="./" aria-label="Frontend Frames — home">

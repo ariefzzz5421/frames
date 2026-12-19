@@ -612,3 +612,22 @@
   function scan(){document.querySelectorAll('.story-media img,.anim-media img').forEach(guard);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 })();
+
+/* Intro splash dismissal: auto after the shutter exit, click/Escape to skip.
+   The once-per-session + reduced-motion gate is in the inline head script. */
+(function(){
+  var splash=document.getElementById('splash');
+  if(!splash||!document.documentElement.classList.contains('splash-on'))return;
+  var done=false;
+  function finish(skip){
+    if(done)return; done=true;
+    if(skip)splash.classList.add('is-done');
+    setTimeout(function(){
+      splash.remove();
+      document.documentElement.classList.remove('splash-on');
+    },skip?850:150);
+  }
+  setTimeout(function(){finish(false);},2350);
+  splash.addEventListener('click',function(){finish(true);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
+})();
