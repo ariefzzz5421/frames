@@ -19,12 +19,11 @@
   }
   applyTheme(document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light'));
 
-  /* Global theme transition: navbar toggle runs the stored default fx
-     (set from any Themes card); Try on site previews without saving. */
+  /* Global theme transition: navbar toggle runs the stored fx;
+     Try on site on a Themes card previews that fx without saving. */
   const fxKey = 'frontend-frames.theme-transition';
   const FX_LIST = ['sweep','circle','fade','slide','shutter','diagonal','zoom','split','ripple','curtain','pixel','flash'];
   const getFx = () => { try { const v = localStorage.getItem(fxKey); return FX_LIST.includes(v) ? v : 'sweep'; } catch { return 'sweep'; } };
-  const setFx = fx => { try { localStorage.setItem(fxKey, fx); } catch {} syncDefaultButtons(); };
   let themeBusy = false;
   function runThemeFx(fx, originEl) {
     if (themeBusy) return;
@@ -690,6 +689,9 @@
     });
   });
 
+
+  document.querySelectorAll('[data-theme-try]').forEach(btn =>
+    btn.addEventListener('click', () => runThemeFx(btn.dataset.themeTry, btn)));
 
   /* Loaders: realistic inline previews, play/pause toggle, capture, Try on site */
   const loaderArt = slug => ({

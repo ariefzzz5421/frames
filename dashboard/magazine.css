@@ -673,3 +673,13 @@ html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ea
 .lp-check-art circle{stroke-dasharray:145;stroke-dashoffset:145;animation:lp-draw 2s ease forwards infinite}
 .lp-check-art path{stroke-dasharray:42;stroke-dashoffset:42;animation:lp-check 2s ease forwards infinite}
 @keyframes lp-check{0%,38%{stroke-dashoffset:42}62%,100%{stroke-dashoffset:0}}
+
+/* Themes card actions: Try on site + View & copy brief only, one tidy row */
+.story-actions--themes{display:grid;grid-template-columns:auto 1fr;align-items:stretch}
+.story-actions--themes .theme-try,.story-actions--themes .prompt-action{width:100%}
+@media(max-width:420px){
+  .story-actions--themes{gap:10px}
+  .story-actions--themes button{padding:0 14px}
+}
+/* Floating-corner toggle: fit inside the mini header, clear of its border */
+.tp-toggle--corner{width:30px;height:30px;min-height:30px;top:9px;right:12px;padding:0;font-size:13px;box-sizing:border-box}
