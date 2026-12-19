@@ -44,8 +44,13 @@
     .ff-prompt pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;
       font:12.5px/1.65 "JetBrains Mono",monospace;color:#c9d2e4}
     @media(max-width:560px){.ff-detail-bar .ff-name{display:none}.ff-detail-bar{border-radius:999px;width:max-content;max-width:96vw;flex-wrap:nowrap;gap:5px;padding:5px 6px 5px 10px}.ff-detail-bar button{min-height:30px;padding:0 9px;font-size:10px;letter-spacing:.04em}}
-    .ff-detail-bar .ff-full{display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;touch-action:manipulation}
-    .ff-detail-bar .ff-full svg,.ff-restore svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .ff-detail-bar .ff-icon{display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;touch-action:manipulation;text-decoration:none}
+    .ff-detail-bar a.ff-icon{flex:none;border:1px solid rgba(255,255,255,.24);color:#f4f2ec}
+    .ff-detail-bar a.ff-icon:hover{border-color:#7aa2f7;color:#7aa2f7}
+    .ff-detail-bar .ff-prompt-toggle{display:inline-flex;align-items:center;gap:6px;touch-action:manipulation}
+    .ff-detail-bar .ff-icon svg,.ff-detail-bar .ff-prompt-toggle svg,.ff-restore svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .ff-detail-bar .ff-bookmark[aria-pressed="true"] svg{fill:currentColor}
+    @media(max-width:560px){.ff-detail-bar .ff-icon{width:30px;height:30px;min-height:30px}}
     .ff-restore{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:2147483000;display:none;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(17,20,26,.85);color:#f4f2ec;cursor:pointer;touch-action:manipulation}
     body.ff-fullview .ff-restore{display:grid;place-items:center}
     body.ff-fullview .ff-detail-bar,body.ff-fullview .ff-prompt{display:none!important}
@@ -56,11 +61,12 @@
   bar.className = 'ff-detail-bar';
   bar.setAttribute('aria-label', code + ' ' + name + ' — frame actions');
   bar.innerHTML =
+    '<a class="ff-icon ff-back" href="../../" aria-label="Back to Frontend Frames" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></a>' +
     '<span class="ff-code">' + code + '</span>' +
     '<span class="ff-name"></span>' +
-    '<button type="button" class="ff-bookmark" aria-pressed="false">Bookmark</button>' +
-    '<button type="button" class="ff-prompt-toggle" aria-expanded="false">Recreation Prompt</button>' +
-    '<button type="button" class="ff-full" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>';
+    '<button type="button" class="ff-icon ff-bookmark" aria-pressed="false" aria-label="Bookmark" title="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>' +
+    '<button type="button" class="ff-prompt-toggle" aria-expanded="false" aria-label="Recreation Prompt" title="Recreation Prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg><span>Prompt</span></button>' +
+    '<button type="button" class="ff-icon ff-full" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m9 21-6-6"/><path d="M3 15v6h6"/></svg></button>';
   bar.querySelector('.ff-name').textContent = name;
   document.body.append(bar);
 
@@ -78,7 +84,8 @@
   const sync = () => {
     const on = readSaved().some(f => f.slug === slug);
     bookmark.setAttribute('aria-pressed', String(on));
-    bookmark.textContent = on ? 'Saved' : 'Bookmark';
+    bookmark.setAttribute('aria-label', on ? 'Saved — remove bookmark' : 'Bookmark');
+    bookmark.title = on ? 'Saved' : 'Bookmark';
   };
   bookmark.addEventListener('click', () => {
     let saved = readSaved();
