@@ -316,7 +316,7 @@
     });
     if (shown) shown.textContent = String(count).padStart(2, '0');
     const empty = document.querySelector('#collection-empty');
-    if (empty) { empty.hidden = count !== 0; empty.textContent = activeCat === 'loaders' ? 'Loaders is empty for now — new studies will be added here.' : 'No frames match — clear the search or pick another category.'; }
+    if (empty) { empty.hidden = count !== 0; empty.textContent = 'No frames match — clear the search or pick another category.'; }
   }
   function setCat(value) {
     activeCat = value;
@@ -663,6 +663,43 @@
     });
   });
 
+
+  /* Loaders: realistic inline previews, play/pause toggle, capture, Try on site */
+  const loaderArt = slug => ({
+    segmented:'<div class="lp-loader lp-segmented-art"><span class="lp-logo">◐</span><b>Uploading…</b><strong>89%</strong><div class="lp-track"><i></i><em></em></div><small>Refreshing library</small></div>',
+    matrix:'<div class="lp-loader lp-matrix-art">'+'<i></i>'.repeat(9)+'</div>',
+    skeleton:'<div class="lp-loader lp-skeleton-art"><i></i><i></i><i></i></div>',
+    orbital:'<div class="lp-loader lp-orbital-art"><span class="lp-orbit"></span><span class="lp-logo">◐</span></div>',
+    shutter:'<div class="lp-loader lp-shutter-art"><i></i><i></i><i></i><i></i><i></i><span class="lp-logo">◐</span></div>',
+    counter:'<div class="lp-loader lp-counter-art"><strong>72%</strong><div class="lp-track"><i></i></div><small>Loading</small></div>'
+  })[slug] || '';
+  document.querySelectorAll('.loader-preview').forEach(preview => {
+    const slug=preview.dataset.loader;
+    preview.innerHTML = miniSite(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark') + loaderArt(slug) +
+      '<span class="tp-state">LIVE</span><button class="lp-toggle" type="button" aria-pressed="true" aria-label="Pause loader preview">❚❚</button><button class="lp-capture" type="button">Capture</button>';
+    const toggle=preview.querySelector('.lp-toggle');
+    toggle.addEventListener('click',e=>{e.stopPropagation();const paused=preview.classList.toggle('is-paused');toggle.textContent=paused?'▶':'❚❚';toggle.setAttribute('aria-pressed',String(!paused));toggle.setAttribute('aria-label',(paused?'Play':'Pause')+' loader preview');preview.querySelector('.tp-state').textContent=paused?'PAUSED':'LIVE';});
+    preview.querySelector('.lp-capture').addEventListener('click',e=>{
+      e.stopPropagation();
+      const c=document.createElement('canvas');c.width=960;c.height=600;const x=c.getContext('2d');
+      const dark=document.documentElement.dataset.theme!=='light';
+      x.fillStyle=dark?'#0b0d12':'#f6f5f1';x.fillRect(0,0,960,600);
+      x.fillStyle=dark?'#f5f5f7':'#111318';x.font='700 54px Georgia';x.fillText('Frontend Frames.',64,150);
+      x.font='600 22px monospace';x.fillStyle='#7da6ff';x.fillText('LOADER / '+slug.toUpperCase(),64,96);
+      x.fillRect(64,430,700,14);x.fillStyle=dark?'#2a2f3a':'#dddcd6';x.fillRect(764,430,132,14);
+      x.beginPath();x.arc(764,437,18,0,7);x.fillStyle='#fff';x.fill();
+      const a=document.createElement('a');a.download='loader-'+slug+'.png';a.href=c.toDataURL('image/png');a.click();
+    });
+  });
+  document.querySelectorAll('[data-loader-try]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelector('.loader-try-overlay')?.remove();
+    const overlay=document.createElement('div');overlay.className='loader-try-overlay';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Loader preview running. Click to skip.');
+    overlay.innerHTML=loaderArt(btn.dataset.loaderTry)+'<small>Click to skip</small>';
+    document.body.append(overlay);
+    const done=()=>overlay.remove();overlay.addEventListener('click',done);
+    setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 1250);
+  }));
+
   /* Themes: Try on site — run the card's transition on this page */
   document.querySelectorAll('[data-theme-try]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -709,9 +746,9 @@
     setTimeout(function(){
       splash.remove();
       document.documentElement.classList.remove('splash-on');
-    },skip?850:150);
+    },skip?420:40);
   }
-  setTimeout(function(){finish(false);},2350);
+  setTimeout(function(){finish(false);},1080);
   splash.addEventListener('click',function(){finish(true);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
 

@@ -1,0 +1,23 @@
+# Orbital Ring — Inline Loader Study
+
+### Project Config (Customize for Your Site)
+- **Brand / Site Name:** `[YOUR_SITE_NAME]`
+- **Logo / Wordmark:** `[YOUR_LOGO_COMPONENT_OR_TEXT]`
+- **Toggle / Trigger Style:** `[YOUR_TOGGLE_STYLE]` (demo shown uses Play / Pause preview toggle)
+- **Placement:** `[e.g., Navbar top-right / Settings panel / Floating control]`
+- **Color Tokens:** Light (`[LIGHT_BG]`, `[LIGHT_SURFACE]`, `[LIGHT_TEXT]`, `[ACCENT]`) · Dark (`[DARK_BG]`, `[DARK_SURFACE]`, `[DARK_TEXT]`, `[ACCENT]`)
+- **Typography:** `[YOUR_DISPLAY_FONT]` + `[YOUR_UI_FONT]` + `[YOUR_MONO_FONT]`
+
+Use only the configured brand, logo, colors, typography, and toggle style. Do not copy any demo brand or require demo-specific assets.
+
+## Goal
+A thin orbital ring circles the mark with a soft accent glow.
+
+## Implementation
+- Render a realistic miniature of the configured site behind the loader so scale and contrast are obvious.
+- Keep rotation slow and pause it for reduced motion.
+- Provide a play/pause preview toggle that pauses animation without changing page state.
+- Provide a Try on Site action that runs the loader as a full-viewport overlay for about 1.25 seconds, with click/Escape skip.
+- Provide a Capture action that downloads a PNG frame of the preview state.
+- Use semantic light/dark tokens, explicit icon sizes, transform/opacity animation, and reduced-motion fallback.
+- Verify mobile widths, keyboard access, focus visibility, and zero horizontal overflow.

@@ -17,7 +17,7 @@
         if (!sessionStorage.getItem('frontend-frames.splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('splash-on');
           sessionStorage.setItem('frontend-frames.splash', '1');
-          setTimeout(() => document.documentElement.classList.remove('splash-on'), 2600);
+          setTimeout(() => document.documentElement.classList.remove('splash-on'), 1400);
         }
       } catch {}
     })();
@@ -207,6 +207,36 @@
           </article>
           <p class="collection-empty" id="collection-empty" hidden>No frames match — clear the search or pick another category.</p>
         
+          <article class="story" data-cat="loaders" data-tags="interactive">
+            <div class="story-top micro"><span>L1 / Loader study</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Loader</span></div>
+            <div class="loader-preview lp-segmented" data-loader="segmented"></div>
+            <div class="story-body"><p class="story-kicker micro">Loaders / Inline</p><h3>Segmented Progress</h3><p class="story-summary">A staged progress bar with a glowing head dot and honest stage labels.</p><div class="story-insight"><p>Use real stage completion for the percentage; never fake progress.</p></div><div class="story-actions"><button class="theme-try" type="button" data-loader-try="segmented">Try on site</button><button class="prompt-action" type="button" data-prompt="./prompts/loader-segmented.txt" data-title="Segmented Progress" data-number="L1">View &amp; copy brief ↗</button></div></div>
+          </article>
+          <article class="story" data-cat="loaders" data-tags="interactive">
+            <div class="story-top micro"><span>L2 / Loader study</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Loader</span></div>
+            <div class="loader-preview lp-matrix" data-loader="matrix"></div>
+            <div class="story-body"><p class="story-kicker micro">Loaders / Inline</p><h3>Logo Matrix</h3><p class="story-summary">The brand mark resolves through a 3×3 diagonal tile wave.</p><div class="story-insight"><p>Slice the official logo into tiles; keep the whole mark readable at rest.</p></div><div class="story-actions"><button class="theme-try" type="button" data-loader-try="matrix">Try on site</button><button class="prompt-action" type="button" data-prompt="./prompts/loader-matrix.txt" data-title="Logo Matrix" data-number="L2">View &amp; copy brief ↗</button></div></div>
+          </article>
+          <article class="story" data-cat="loaders" data-tags="interactive">
+            <div class="story-top micro"><span>L3 / Loader study</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Loader</span></div>
+            <div class="loader-preview lp-skeleton" data-loader="skeleton"></div>
+            <div class="story-body"><p class="story-kicker micro">Loaders / Inline</p><h3>Skeleton Shimmer</h3><p class="story-summary">Layout-matched skeleton cards hold space while content loads.</p><div class="story-insight"><p>Match the final layout dimensions to avoid layout shift.</p></div><div class="story-actions"><button class="theme-try" type="button" data-loader-try="skeleton">Try on site</button><button class="prompt-action" type="button" data-prompt="./prompts/loader-skeleton.txt" data-title="Skeleton Shimmer" data-number="L3">View &amp; copy brief ↗</button></div></div>
+          </article>
+          <article class="story" data-cat="loaders" data-tags="interactive">
+            <div class="story-top micro"><span>L4 / Loader study</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Loader</span></div>
+            <div class="loader-preview lp-orbital" data-loader="orbital"></div>
+            <div class="story-body"><p class="story-kicker micro">Loaders / Inline</p><h3>Orbital Ring</h3><p class="story-summary">A thin orbital ring circles the mark with a soft accent glow.</p><div class="story-insight"><p>Keep rotation slow and pause it for reduced motion.</p></div><div class="story-actions"><button class="theme-try" type="button" data-loader-try="orbital">Try on site</button><button class="prompt-action" type="button" data-prompt="./prompts/loader-orbital.txt" data-title="Orbital Ring" data-number="L4">View &amp; copy brief ↗</button></div></div>
+          </article>
+          <article class="story" data-cat="loaders" data-tags="interactive">
+            <div class="story-top micro"><span>L5 / Loader study</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Loader</span></div>
+            <div class="loader-preview lp-shutter" data-loader="shutter"></div>
+            <div class="story-body"><p class="story-kicker micro">Loaders / Inline</p><h3>Shutter Reveal</h3><p class="story-summary">Five panels hold the brand, then stagger away to reveal content.</p><div class="story-insight"><p>Render content underneath first; allow click or Escape to skip.</p></div><div class="story-actions"><button class="theme-try" type="button" data-loader-try="shutter">Try on site</button><button class="prompt-action" type="button" data-prompt="./prompts/loader-shutter.txt" data-title="Shutter Reveal" data-number="L5">View &amp; copy brief ↗</button></div></div>
+          </article>
+          <article class="story" data-cat="loaders" data-tags="interactive">
+            <div class="story-top micro"><span>L6 / Loader study</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Loader</span></div>
+            <div class="loader-preview lp-counter" data-loader="counter"></div>
+            <div class="story-body"><p class="story-kicker micro">Loaders / Inline</p><h3>Percentage Counter</h3><p class="story-summary">A large tabular percentage counts with a hairline progress track.</p><div class="story-insight"><p>Drive the number from real work or label it indeterminate instead.</p></div><div class="story-actions"><button class="theme-try" type="button" data-loader-try="counter">Try on site</button><button class="prompt-action" type="button" data-prompt="./prompts/loader-counter.txt" data-title="Percentage Counter" data-number="L6">View &amp; copy brief ↗</button></div></div>
+          </article>
           <article class="story" data-cat="themes" data-tags="interactive">
             <div class="story-top micro"><span>T1 / Theme transition</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><span>Light / Dark</span></div>
             <div class="theme-preview tp-sweep" role="img" aria-label="Preview of the Sweep Wipe theme transition"><div class="tp-mock tp-light"><span class="tp-bar"></span><span class="tp-line"></span><span class="tp-line tp-short"></span><span class="tp-dot"></span></div><div class="tp-mock tp-dark"><span class="tp-bar"></span><span class="tp-line"></span><span class="tp-line tp-short"></span><span class="tp-dot"></span></div></div>
