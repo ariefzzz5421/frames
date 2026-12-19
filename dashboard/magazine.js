@@ -184,11 +184,14 @@
       const tag = document.createElement('span');
       tag.className = 'origin-badge origin-badge--custom'; tag.textContent = 'CUSTOM';
       top.append(code, tag);
+      card.dataset.brief = frame.prompt || frame.description || frame.name;
       const body = document.createElement('div'); body.className = 'story-body';
+      const kicker = document.createElement('p'); kicker.className = 'story-kicker micro';
+      kicker.textContent = (CAT_NAME[frame.category] || 'Custom') + ' · Your frame';
       const h = document.createElement('h3'); h.textContent = frame.name;
       const sum = document.createElement('p'); sum.className = 'story-summary';
       sum.textContent = frame.description || 'A frame you added on this device.';
-      body.append(h, sum);
+      body.append(kicker, h, sum);
       if (frame.prompt) {
         const insight = document.createElement('div'); insight.className = 'story-insight';
         const pp = document.createElement('p');
@@ -204,7 +207,7 @@
         open.textContent = 'Open link ↗'; actions.append(open);
       }
       const edit = document.createElement('button');
-      edit.type = 'button'; edit.className = 'prompt-action'; edit.textContent = 'Edit frame';
+      edit.type = 'button'; edit.className = 'custom-edit'; edit.textContent = 'Edit frame';
       edit.addEventListener('click', () => openFrameDialog(index));
       actions.append(edit); body.append(actions);
       card.append(top, body);
@@ -212,7 +215,6 @@
       try { boxifySummary(card); } catch {}
     });
     try { applyCollectionFilter(); } catch {}
-    document.querySelectorAll('#stories .story--custom .story-insight').forEach(i => { i.hidden = true; });
   }
   const frameDialog = document.querySelector('#frame-dialog');
   const frameForm = document.querySelector('#frame-form');
@@ -352,30 +354,33 @@
     }).catch(() => badges.forEach(b => { b.hidden = true; }));
   })();
 
-  /* Summary in a boxed collapsible: click the Summary header for details */
+  /* Lower card anatomy: summary is editorial prose with a cobalt left rule.
+     The only toggle is Details, and only when hidden insight exists. */
   function boxifySummary(story) {
     const summary = story.querySelector('.story-summary');
-    if (!summary || story.querySelector('.story-summary-box')) return;
-    const insight = story.querySelector('.story-insight');
-    const box = document.createElement('div');
-    box.className = 'story-summary-box';
-    summary.before(box);
-    if (insight) {
-      insight.hidden = true;
-      const head = document.createElement('button');
-      head.type = 'button'; head.className = 'summary-head micro';
-      head.setAttribute('aria-expanded', 'false');
-      head.innerHTML = '<span>Summary</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-      head.addEventListener('click', () => {
-        const open = insight.hidden;
-        insight.hidden = !open;
-        box.classList.toggle('is-open', open);
-        head.setAttribute('aria-expanded', String(open));
-      });
-      box.append(head);
+    if (!summary || story.querySelector('.story-details-toggle')) return;
+    const kicker = story.querySelector('.story-kicker');
+    if (kicker && !kicker.dataset.anatomy) {
+      kicker.dataset.anatomy = '1';
+      kicker.textContent = kicker.textContent.replace(/\s*\/\s*/g, ' · ');
     }
-    box.append(summary);
-    if (insight) box.append(insight);
+    const insight = story.querySelector('.story-insight');
+    if (!insight || !insight.textContent.trim()) return;
+    insight.hidden = true;
+    insight.classList.add('story-details');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'story-details-toggle micro';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span>How to use</span><b aria-hidden="true">+</b>';
+    toggle.addEventListener('click', () => {
+      const open = insight.hidden;
+      insight.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('b').textContent = open ? '−' : '+';
+    });
+    summary.after(toggle);
+    toggle.after(insight);
   }
   document.querySelectorAll('#stories .story').forEach(boxifySummary);
   const promptDialog = document.querySelector('#prompt-dialog');
@@ -398,7 +403,7 @@
     return requests.get(path);
   }
 
-  document.querySelectorAll('.prompt-action').forEach(button => button.addEventListener('click', async () => {
+  async function openPromptBrief(button) {
     const version = ++promptVersion;
     returnFocus = document.activeElement;
     currentPrompt = '';
@@ -422,7 +427,9 @@
       promptText.textContent = 'This brief could not load. Close and try again.';
       promptStatus.textContent = 'Could not load brief.';
     }
-  }));
+  }
+  document.querySelectorAll('.prompt-action[data-prompt]').forEach(button =>
+    button.addEventListener('click', () => openPromptBrief(button)));
 
   closeButton.addEventListener('click', () => promptDialog.close());
   promptDialog.addEventListener('click', event => { if (event.target === promptDialog) promptDialog.close(); });
@@ -581,7 +588,7 @@
       btn.title = on ? 'Saved' : 'Bookmark';
     });
   }
-  document.querySelectorAll('.story .prompt-action, .anim-card .prompt-action').forEach(action => {
+  document.querySelectorAll('.story .prompt-action[data-prompt], .anim-card .prompt-action[data-prompt]').forEach(action => {
     const slug = (action.dataset.prompt || '').split('/').pop().replace(/\.txt$/, '');
     if (!slug) return;
     const card = action.closest('.story, .anim-card');
@@ -668,8 +675,8 @@
     preview.removeAttribute('role'); preview.removeAttribute('aria-label');
     preview.innerHTML = miniSite('light') + miniSite('dark') +
       `<button class="tp-toggle tp-toggle--${variant}" type="button" aria-pressed="true" aria-label="Toggle miniature preview theme">${content}</button>`;
-    const meta=document.createElement('p'); meta.className='theme-button-meta micro'; meta.textContent='Button: '+label;
-    preview.after(meta);
+    const kicker=preview.closest('.story')?.querySelector('.story-kicker');
+    if(kicker) kicker.textContent='Themes · '+label.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
     const btn=preview.querySelector('.tp-toggle');
     btn.addEventListener('click', e => {
       e.stopPropagation();
@@ -755,6 +762,105 @@
     const done=()=>overlay.remove();overlay.addEventListener('click',done);
     setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 1250);
   }));
+
+
+  /* Unified lower action bar: Copy Brief (primary) · Try/Explore · View ↗.
+     Existing Try/Explore nodes and the brief-dialog node keep their handlers. */
+  const ACTION_ICONS = {
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5.5 11 6.5-11 6.5z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg>'
+  };
+  async function copyBriefText(text) {
+    if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return; }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.style.position = 'fixed'; helper.style.left = '-9999px';
+    document.body.append(helper); helper.select();
+    const ok = document.execCommand('copy');
+    helper.remove();
+    if (!ok) throw new Error('Copy failed');
+  }
+  document.querySelectorAll('#stories .story').forEach(card => {
+    const actions = card.querySelector('.story-actions');
+    if (!actions || actions.dataset.anatomy) return;
+    actions.dataset.anatomy = '1';
+    actions.classList.remove('story-actions--themes');
+    const view = actions.querySelector('.prompt-action[data-prompt]');
+    const secondary = [...actions.children].find(el => el !== view);
+    const title = card.querySelector('h3')?.textContent || 'study';
+
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'card-action card-action--copy';
+    copy.innerHTML = ACTION_ICONS.copy + '<span>Copy brief</span>';
+    copy.setAttribute('aria-label', 'Copy recreation brief for ' + title);
+    let copyTimer = 0;
+    copy.addEventListener('click', async () => {
+      const label = copy.querySelector('span');
+      try {
+        const text = view?.dataset.prompt
+          ? await fetchPrompt(view.dataset.prompt)
+          : (card.dataset.brief || '');
+        if (!text) throw new Error('Brief unavailable');
+        await copyBriefText(text);
+        copy.classList.add('is-copied');
+        copy.firstElementChild.outerHTML = ACTION_ICONS.check;
+        label.textContent = 'Copied ✓';
+      } catch {
+        label.textContent = 'Copy blocked';
+      }
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copy.classList.remove('is-copied');
+        copy.firstElementChild.outerHTML = ACTION_ICONS.copy;
+        label.textContent = 'Copy brief';
+      }, 2000);
+    });
+
+    let tertiary = view;
+    if (secondary) {
+      secondary.classList.add('card-action', 'card-action--secondary');
+      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try');
+      const raw = secondary.textContent.replace(/\s*↗\s*$/, '').trim();
+      const label = isTry ? 'Try on site'
+        : /^explore/i.test(raw) || /^open study/i.test(raw) ? 'Explore'
+        : raw;
+      secondary.innerHTML = (isTry ? ACTION_ICONS.play : ACTION_ICONS.globe) +
+        '<span></span>';
+      secondary.querySelector('span').textContent = label;
+      if (label === 'Explore') secondary.setAttribute('aria-label', 'Explore ' + title);
+    }
+    if (tertiary) {
+      tertiary.classList.add('card-action', 'card-action--view');
+      tertiary.innerHTML = ACTION_ICONS.arrow;
+      tertiary.setAttribute('aria-label', 'Open study and view full brief for ' + title);
+      tertiary.title = 'View full brief';
+    } else {
+      /* Custom frame: tertiary opens the same brief viewer with stored text. */
+      tertiary = document.createElement('button');
+      tertiary.type = 'button';
+      tertiary.className = 'card-action card-action--view';
+      tertiary.innerHTML = ACTION_ICONS.arrow;
+      tertiary.setAttribute('aria-label', 'View full brief for ' + title);
+      tertiary.title = 'View full brief';
+      tertiary.addEventListener('click', () => {
+        returnFocus = document.activeElement;
+        currentPrompt = card.dataset.brief || '';
+        promptTitle.textContent = title;
+        promptNumber.textContent = 'RECREATION BRIEF / CUSTOM';
+        promptText.textContent = currentPrompt;
+        promptStatus.textContent = 'The recreation brief is ready to copy.';
+        copyButton.disabled = !currentPrompt;
+        copyButton.textContent = 'Copy brief';
+        promptDialog.showModal();
+        closeButton.focus();
+      });
+    }
+    actions.replaceChildren(copy, ...(secondary ? [secondary] : []), tertiary);
+  });
 
   syncDefaultButtons();
 })();
