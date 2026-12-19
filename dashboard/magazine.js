@@ -391,4 +391,186 @@
       promptStatus.textContent = 'Copy was blocked. Select the text above and copy it manually.';
     }
   });
+
+  /* ————— Fix round: Search ⌘K, card bookmarks, inline recreation prompt ————— */
+  const rootPrefix = location.pathname.includes('/animation/') ? '../' : './';
+  const CATALOG = [
+    { code: '01', name: 'Saltwake', cat: 'Core Sites', badge: 'CORE', href: 'designs/saltwake/' },
+    { code: '02', name: 'Lumora', cat: 'Core Sites', badge: 'CORE', href: 'designs/lumora/' },
+    { code: '03', name: 'Phoenix Ignis', cat: 'Core Sites', badge: 'CORE', href: 'designs/phoenix-ignis/' },
+    { code: '04', name: '3D Portfolio', cat: 'Core Sites', badge: 'CORE', href: 'designs/3d-portfolio/' },
+    { code: '05', name: 'Orvante', cat: 'Core Sites', badge: 'CORE', href: 'designs/orvante/' },
+    { code: '06', name: 'Leon Vasari', cat: 'Core Sites', badge: 'CORE', href: 'designs/leon-vasari/' },
+    { code: '07', name: 'Nature Portfolio', cat: 'Core Sites', badge: 'CORE', href: 'designs/nature-portfolio/' },
+    { code: '08', name: 'AI Runtime', cat: 'Core Sites', badge: 'CORE', href: 'designs/ai-runtime/' },
+    { code: 'A1', name: 'Unmask Shutter', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a1' },
+    { code: 'A2', name: 'Book-Open Transition', cat: 'Animation · Components', badge: 'SHIPPED', href: 'animation/#a2' },
+    { code: 'A3', name: 'Splash Intro', cat: 'Animation · Loaders', badge: 'SHIPPED', href: 'animation/#a3' },
+  ];
+  const CATEGORIES = [
+    { code: 'A', name: 'Animation', cat: 'Motion studies', href: 'animation/' },
+    { code: 'C', name: 'Components', cat: 'UI patterns', href: '?cat=components#collection' },
+    { code: 'L', name: 'Loaders', cat: 'Loading states', href: '?cat=loaders#collection' },
+    { code: 'S', name: 'Core Sites', cat: 'Full site studies', href: '?cat=core#collection' },
+  ];
+
+  const cmdDialog = document.querySelector('#cmd-dialog');
+  const cmdInput = document.querySelector('#cmd-input');
+  const cmdResults = document.querySelector('#cmd-results');
+  let cmdItems = [], cmdIndex = 0;
+
+  function cmdRow(item) {
+    const a = document.createElement('a');
+    a.className = 'cmd-item';
+    a.href = rootPrefix + item.href;
+    a.setAttribute('role', 'option');
+    const code = document.createElement('span');
+    code.className = 'cmd-code micro';
+    code.textContent = item.code;
+    const name = document.createElement('span');
+    name.className = 'cmd-name';
+    name.textContent = item.name;
+    const cat = document.createElement('span');
+    cat.className = 'cmd-cat micro';
+    cat.textContent = item.cat;
+    a.append(code, name, cat);
+    if (item.badge) {
+      const b = document.createElement('span');
+      b.className = 'origin-badge ' + (item.badge === 'CORE' ? 'origin-badge--core' : 'origin-badge--shipped');
+      b.textContent = item.badge;
+      a.append(b);
+    }
+    return a;
+  }
+  function cmdRender(query) {
+    if (!cmdResults) return;
+    const q = query.trim().toLowerCase();
+    cmdResults.textContent = '';
+    const section = label => {
+      const p = document.createElement('p');
+      p.className = 'cmd-section micro';
+      p.textContent = label;
+      cmdResults.append(p);
+    };
+    if (!q) {
+      section('Categories');
+      CATEGORIES.forEach(c => cmdResults.append(cmdRow(c)));
+      section('Popular');
+      CATALOG.slice(0, 5).forEach(c => cmdResults.append(cmdRow(c)));
+    } else {
+      const hits = CATALOG.filter(c => (c.code + ' ' + c.name + ' ' + c.cat).toLowerCase().includes(q));
+      if (!hits.length) {
+        const p = document.createElement('p');
+        p.className = 'cmd-empty';
+        p.textContent = 'No frames match “' + query.trim() + '”.';
+        cmdResults.append(p);
+      }
+      hits.forEach(c => cmdResults.append(cmdRow(c)));
+    }
+    cmdItems = [...cmdResults.querySelectorAll('.cmd-item')];
+    cmdIndex = 0;
+    cmdHighlight();
+  }
+  function cmdHighlight() {
+    cmdItems.forEach((el, i) => {
+      el.classList.toggle('is-active', i === cmdIndex);
+      el.setAttribute('aria-selected', String(i === cmdIndex));
+    });
+    cmdItems[cmdIndex]?.scrollIntoView({ block: 'nearest' });
+  }
+  function cmdOpen() {
+    if (!cmdDialog || cmdDialog.open) return;
+    cmdRender('');
+    if (cmdInput) cmdInput.value = '';
+    cmdDialog.showModal();
+    cmdInput?.focus();
+  }
+  document.querySelectorAll('[data-cmd-open]').forEach(b => b.addEventListener('click', cmdOpen));
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      cmdOpen();
+    }
+  });
+  cmdInput?.addEventListener('input', () => cmdRender(cmdInput.value));
+  cmdInput?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      cmdIndex = Math.min(cmdItems.length - 1, Math.max(0, cmdIndex + (event.key === 'ArrowDown' ? 1 : -1)));
+      cmdHighlight();
+    } else if (event.key === 'Enter' && cmdItems[cmdIndex]) {
+      event.preventDefault();
+      cmdItems[cmdIndex].click();
+    }
+  });
+  cmdDialog?.addEventListener('click', event => { if (event.target === cmdDialog) cmdDialog.close(); });
+
+  /* Bookmark button on every card (syncs with sidebar Saved) */
+  function syncBookmarks() {
+    document.querySelectorAll('.bookmark-btn').forEach(btn => {
+      const on = saved.some(f => f.slug === btn.dataset.save);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.bookmark-label').textContent = on ? 'Saved' : 'Bookmark';
+    });
+  }
+  document.querySelectorAll('.story .prompt-action, .anim-card .prompt-action').forEach(action => {
+    const slug = (action.dataset.prompt || '').split('/').pop().replace(/\.txt$/, '');
+    if (!slug) return;
+    const card = action.closest('.story, .anim-card');
+    const explore = card.querySelector('.story-actions a');
+    const href = explore ? explore.getAttribute('href') : './#' + card.id;
+    const btn = document.createElement('button');
+    btn.className = 'bookmark-btn';
+    btn.type = 'button';
+    btn.dataset.save = slug;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Bookmark ' + (action.dataset.title || slug));
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span class="bookmark-label">Bookmark</span>';
+    btn.addEventListener('click', () => {
+      saved = saved.some(f => f.slug === slug)
+        ? saved.filter(f => f.slug !== slug)
+        : [...saved, { slug, name: action.dataset.title || slug, href }];
+      writeList(savedKey, saved);
+      renderSaved();
+      syncBookmarks();
+    });
+    action.parentElement.append(btn);
+  });
+  syncBookmarks();
+
+  /* Inline Recreation Prompt block inside each animation breakdown */
+  document.querySelectorAll('.anim-card .prompt-action').forEach(action => {
+    const wrap = action.closest('.anim-full-inner');
+    if (!wrap || wrap.querySelector('.recreation')) return;
+    const block = document.createElement('div');
+    block.className = 'recreation';
+    const head = document.createElement('div');
+    head.className = 'recreation-head';
+    const label = document.createElement('span');
+    label.className = 'insight-label micro';
+    label.textContent = 'Recreation Prompt';
+    const copy = document.createElement('button');
+    copy.className = 'recreation-copy micro';
+    copy.type = 'button';
+    copy.textContent = 'Copy Prompt';
+    copy.disabled = true;
+    const pre = document.createElement('pre');
+    pre.className = 'recreation-text';
+    pre.textContent = 'Loading prompt…';
+    head.append(label, copy);
+    block.append(head, pre);
+    wrap.insertBefore(block, action.parentElement);
+    fetchPrompt(action.dataset.prompt).then(text => {
+      pre.textContent = text;
+      copy.disabled = false;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          copy.textContent = 'Copied';
+          setTimeout(() => { copy.textContent = 'Copy Prompt'; }, 2000);
+        } catch { copy.textContent = 'Copy blocked'; }
+      });
+    }).catch(() => { pre.textContent = 'Prompt could not load.'; });
+  });
+
 })();

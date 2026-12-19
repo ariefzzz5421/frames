@@ -1,0 +1,118 @@
+/* Frontend Frames · detail header bar for Core Site pages
+   Code + title + CORE badge + Bookmark + Recreation Prompt (Copy Prompt).
+   Self-contained: no dependency on the design page's own styles. */
+(() => {
+  'use strict';
+  const SITES = {
+    'saltwake': ['01', 'Saltwake'],
+    'lumora': ['02', 'Lumora'],
+    'phoenix-ignis': ['03', 'Phoenix Ignis'],
+    '3d-portfolio': ['04', '3D Portfolio'],
+    'orvante': ['05', 'Orvante'],
+    'leon-vasari': ['06', 'Leon Vasari'],
+    'nature-portfolio': ['07', 'Nature Portfolio'],
+    'ai-runtime': ['08', 'AI Runtime'],
+  };
+  const slug = location.pathname.split('/').filter(Boolean).pop();
+  const site = SITES[slug];
+  if (!site) return;
+  const [code, name] = site;
+  const savedKey = 'frontend-frames.saved';
+  const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(savedKey)); return Array.isArray(v) ? v : []; } catch { return []; } };
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .ff-detail-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;
+      display:flex;align-items:center;gap:10px;max-width:min(94vw,640px);padding:8px 10px 8px 14px;
+      background:rgba(17,20,26,.92);color:#f4f2ec;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+      font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(10px)}
+    .ff-detail-bar .ff-code{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;color:#7aa2f7}
+    .ff-detail-bar .ff-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ff-detail-bar .ff-badge{flex:none;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.14em;
+      padding:2px 7px;border:1px solid #7aa2f7;border-radius:999px;color:#7aa2f7}
+    .ff-detail-bar button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+      background:transparent;color:#f4f2ec;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .ff-detail-bar button:hover{border-color:#7aa2f7;color:#7aa2f7}
+    .ff-detail-bar button[aria-pressed="true"]{background:#7aa2f7;border-color:#7aa2f7;color:#0b0d10}
+    .ff-prompt{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:2147483000;
+      width:min(94vw,640px);max-height:52dvh;display:none;flex-direction:column;overflow:hidden;
+      background:#11141a;color:#f4f2ec;border:1px solid rgba(255,255,255,.16);border-radius:16px;
+      box-shadow:0 24px 64px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+    .ff-prompt[data-open="true"]{display:flex}
+    .ff-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .ff-prompt-head span{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .ff-prompt-head button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #7aa2f7;background:transparent;
+      color:#7aa2f7;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .ff-prompt pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+      font:12.5px/1.65 "JetBrains Mono",monospace;color:#c9d2e4}
+    @media(max-width:560px){.ff-detail-bar .ff-name{display:none}}
+  `;
+  document.head.append(style);
+
+  const bar = document.createElement('div');
+  bar.className = 'ff-detail-bar';
+  bar.setAttribute('aria-label', code + ' ' + name + ' — frame actions');
+  bar.innerHTML =
+    '<span class="ff-code">' + code + '</span>' +
+    '<span class="ff-name"></span>' +
+    '<span class="ff-badge">CORE</span>' +
+    '<button type="button" class="ff-bookmark" aria-pressed="false">Bookmark</button>' +
+    '<button type="button" class="ff-prompt-toggle" aria-expanded="false">Recreation Prompt</button>';
+  bar.querySelector('.ff-name').textContent = name;
+  document.body.append(bar);
+
+  const panel = document.createElement('section');
+  panel.className = 'ff-prompt';
+  panel.dataset.open = 'false';
+  panel.setAttribute('aria-label', 'Recreation Prompt for ' + name);
+  panel.innerHTML =
+    '<div class="ff-prompt-head"><span>Recreation Prompt · ' + code + '</span>' +
+    '<button type="button" class="ff-copy" disabled>Copy Prompt</button></div>' +
+    '<pre>Loading prompt…</pre>';
+  document.body.append(panel);
+
+  const bookmark = bar.querySelector('.ff-bookmark');
+  const sync = () => {
+    const on = readSaved().some(f => f.slug === slug);
+    bookmark.setAttribute('aria-pressed', String(on));
+    bookmark.textContent = on ? 'Saved' : 'Bookmark';
+  };
+  bookmark.addEventListener('click', () => {
+    let saved = readSaved();
+    saved = saved.some(f => f.slug === slug)
+      ? saved.filter(f => f.slug !== slug)
+      : [...saved, { slug, name, href: './designs/' + slug + '/' }];
+    try { localStorage.setItem(savedKey, JSON.stringify(saved)); } catch {}
+    sync();
+  });
+  sync();
+
+  const toggle = bar.querySelector('.ff-prompt-toggle');
+  const copy = panel.querySelector('.ff-copy');
+  const pre = panel.querySelector('pre');
+  let loaded = false;
+  toggle.addEventListener('click', async () => {
+    const open = panel.dataset.open !== 'true';
+    panel.dataset.open = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open && !loaded) {
+      loaded = true;
+      try {
+        const res = await fetch('../../prompts/' + slug + '.txt');
+        if (!res.ok) throw new Error('unavailable');
+        const text = await res.text();
+        pre.textContent = text;
+        copy.disabled = false;
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            copy.textContent = 'Copied';
+            setTimeout(() => { copy.textContent = 'Copy Prompt'; }, 2000);
+          } catch { copy.textContent = 'Copy blocked'; }
+        });
+      } catch {
+        pre.textContent = 'Prompt could not load.';
+      }
+    }
+  });
+})();

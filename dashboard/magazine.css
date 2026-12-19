@@ -353,3 +353,39 @@ html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction
 .frame-fields input,.frame-fields select,.frame-fields textarea{width:100%;box-sizing:border-box;border:1px solid var(--color-rule-strong);border-radius:var(--radius-small);background:var(--color-sheet);color:var(--color-ink);font:inherit;font-size:16px;padding:11px 12px;text-transform:none;letter-spacing:normal}
 .frame-dialog{width:min(520px,calc(100vw - 24px))}
 @media(prefers-reduced-motion:reduce){.theme-toggle svg,.theme-veil{transition:none}.theme-toggle.is-spinning .theme-toggle-track{animation:none}html[data-theme-sweep]::view-transition-new(root){animation:none}}
+
+/* ————— Fix round: Search ⌘K, bookmarks, recreation prompt ————— */
+.cmd-search-open{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid var(--color-rule-strong);border-radius:999px;background:transparent;color:var(--color-muted);font-size:.85rem;font-weight:500;white-space:nowrap}
+.cmd-search-open svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cmd-search-open kbd{font-family:var(--font-mono);font-size:.62rem;font-weight:700;padding:2px 6px;border:1px solid var(--color-rule-strong);border-radius:5px;color:var(--color-muted)}
+.cmd-search-open:hover{color:var(--color-accent);border-color:var(--color-accent)}
+.topbar .cmd-search-open{margin-left:auto}
+.topbar .cmd-search-open span{display:none}
+.cmd-dialog{width:min(92vw,560px);max-height:82dvh;padding:0;border:1px solid var(--color-rule-strong);border-radius:16px;background:var(--color-sheet);color:var(--color-ink);box-shadow:0 32px 80px var(--color-shadow)}
+.cmd-dialog::backdrop{background:var(--color-scrim)}
+.cmd-inner{display:flex;flex-direction:column;min-height:0}
+.cmd-field{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--color-rule)}
+.cmd-field svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--color-muted);stroke-width:2;stroke-linecap:round}
+.cmd-field input{flex:1;min-width:0;border:0;background:transparent;color:var(--color-ink);font-size:16px;outline:none}
+.cmd-results{overflow-y:auto;padding:8px;min-height:0}
+.cmd-section{margin:10px 8px 6px;color:var(--color-muted)}
+.cmd-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-radius:10px;color:var(--color-ink)}
+.cmd-item.is-active{background:var(--color-paper);outline:1px solid var(--color-rule-strong)}
+.cmd-code{flex:none;width:2.2ch;color:var(--color-accent)}
+.cmd-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.cmd-cat{flex:none;color:var(--color-muted)}
+.cmd-empty{margin:16px 10px;color:var(--color-muted)}
+.cmd-hint{margin:0;padding:10px 16px;border-top:1px solid var(--color-rule);color:var(--color-muted)}
+.bookmark-btn{display:inline-flex;align-items:center;gap:7px}
+.bookmark-btn svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.bookmark-btn[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.bookmark-btn[aria-pressed="true"] svg{fill:currentColor}
+.anim-actions{display:flex;flex-wrap:wrap;gap:10px}
+.anim-actions .bookmark-btn{min-height:44px;padding:0 18px;border:1.5px solid var(--color-rule-strong);background:transparent;color:var(--color-ink);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.anim-actions .bookmark-btn[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.recreation{margin-top:18px;border:1px solid var(--color-rule-strong);border-radius:12px;overflow:hidden}
+.recreation-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--color-rule)}
+.recreation-copy{min-height:36px;padding:0 14px;border:1px solid var(--color-accent);border-radius:999px;background:transparent;color:var(--color-accent);cursor:pointer}
+.recreation-copy:disabled{opacity:.45;cursor:default}
+.recreation-text{margin:0;padding:14px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:.78rem;line-height:1.65;color:var(--color-muted)}
+@media(max-width:560px){.cmd-cat{display:none}.utility .cmd-search-open span{display:none}}
