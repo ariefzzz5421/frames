@@ -20,6 +20,149 @@
   themeButtons.forEach(button => button.addEventListener('click', () => applyTheme(button.dataset.themeChoice, true)));
   systemTheme.addEventListener?.('change', event => { if (!themeOverride) applyTheme(event.matches ? 'dark' : 'light'); });
 
+  document.querySelectorAll('.nav-frames').forEach(group => {
+    const toggle = group.querySelector('.frames-toggle');
+    const label = group.querySelector('.frames-toggle-label');
+    const count = group.querySelector('[data-badge="frames"]');
+    toggle?.addEventListener('click', () => {
+      const expanded = group.dataset.expanded !== 'true';
+      group.dataset.expanded = String(expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      if (label) label.textContent = expanded ? 'Show fewer frames' : 'Show all 8 frames';
+      if (count) count.textContent = expanded ? '08 / 08' : '03 / 08';
+    });
+  });
+
+
+  /* Sidebar sections */
+  document.querySelectorAll('.nav-section').forEach(section => {
+    const head = section.querySelector('.nav-section-head');
+    head?.addEventListener('click', () => {
+      const open = section.dataset.open !== 'true';
+      section.dataset.open = String(open);
+      head.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* Saved frames (localStorage) */
+  const savedKey = 'frontend-frames.saved';
+  const customKey = 'frontend-frames.custom-frames';
+  const readList = key => { try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const writeList = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
+  let saved = readList(savedKey);
+  let custom = readList(customKey);
+  const savedList = document.querySelector('.saved-list');
+  const customList = document.querySelector('.custom-list');
+  const setBadge = (name, text) => document.querySelectorAll(`[data-badge="${name}"]`).forEach(b => { b.textContent = text; });
+
+  function renderSaved() {
+    setBadge('saved', String(saved.length));
+    document.querySelectorAll('.save-btn').forEach(btn =>
+      btn.setAttribute('aria-pressed', String(saved.some(f => f.slug === btn.dataset.save))));
+    if (!savedList) return;
+    savedList.textContent = '';
+    if (!saved.length) {
+      const empty = document.createElement('p');
+      empty.className = 'nav-empty';
+      empty.textContent = 'Nothing saved yet — tap the star on a frame.';
+      savedList.append(empty);
+      return;
+    }
+    saved.forEach(frame => {
+      const a = document.createElement('a');
+      a.className = 'nav-item';
+      a.href = frame.href;
+      const name = document.createElement('span');
+      name.className = 'nav-name';
+      name.textContent = frame.name;
+      a.append(name);
+      savedList.append(a);
+    });
+  }
+  document.querySelectorAll('.save-btn').forEach(btn => btn.addEventListener('click', () => {
+    const slug = btn.dataset.save;
+    saved = saved.some(f => f.slug === slug)
+      ? saved.filter(f => f.slug !== slug)
+      : [...saved, { slug, name: btn.dataset.name, href: btn.dataset.href }];
+    writeList(savedKey, saved);
+    renderSaved();
+  }));
+  const savedToggle = document.querySelector('.saved-toggle');
+  const savedMore = document.querySelector('.saved-more');
+  savedToggle?.addEventListener('click', () => {
+    const open = savedMore.dataset.open !== 'true';
+    savedMore.dataset.open = String(open);
+    savedToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  /* Extend: add your own frame (localStorage) */
+  function renderCustom() {
+    setBadge('extend', String(custom.length));
+    if (!customList) return;
+    customList.textContent = '';
+    custom.forEach((frame, index) => {
+      const row = document.createElement('div');
+      row.className = 'nav-row';
+      const a = document.createElement('a');
+      a.className = 'nav-item';
+      a.href = frame.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const badge = document.createElement('span');
+      badge.className = 'nav-badge nav-badge--letter';
+      badge.style.marginLeft = '0';
+      badge.textContent = frame.category;
+      const name = document.createElement('span');
+      name.className = 'nav-name';
+      name.textContent = frame.name;
+      a.append(badge, name);
+      const del = document.createElement('button');
+      del.className = 'custom-del';
+      del.type = 'button';
+      del.textContent = '×';
+      del.setAttribute('aria-label', 'Remove ' + frame.name);
+      del.addEventListener('click', () => {
+        if (del.dataset.confirm !== 'true') {
+          del.dataset.confirm = 'true';
+          del.textContent = 'Sure?';
+          setTimeout(() => { del.dataset.confirm = 'false'; del.textContent = '×'; }, 2600);
+          return;
+        }
+        custom = custom.filter((_, i) => i !== index);
+        writeList(customKey, custom);
+        renderCustom();
+      });
+      row.append(a, del);
+      customList.append(row);
+    });
+  }
+  document.querySelector('#add-frame')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const name = form.querySelector('#add-frame-name').value.trim();
+    let url = form.querySelector('#add-frame-url').value.trim();
+    if (!name || !url) return;
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    custom = [...custom, { name, url, category: form.querySelector('#add-frame-cat').value }];
+    writeList(customKey, custom);
+    form.reset();
+    renderCustom();
+  });
+  renderSaved();
+  renderCustom();
+
+  /* Frontend cards: summary preview, expand full breakdown */
+  document.querySelectorAll('.anim-card').forEach(card => {
+    const toggle = card.querySelector('.anim-expand');
+    const label = card.querySelector('.anim-expand-label');
+    toggle?.addEventListener('click', () => {
+      const expanded = card.dataset.expanded !== 'true';
+      card.dataset.expanded = String(expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      if (label) label.textContent = expanded ? 'Show less' : 'Read full breakdown';
+    });
+  });
+
   const stories = [...document.querySelectorAll('.story')];
   const filters = [...document.querySelectorAll('.filter')];
   const shown = document.querySelector('#shown-count');
