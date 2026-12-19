@@ -695,12 +695,12 @@
 
   /* Loaders: realistic inline previews, play/pause toggle, capture, Try on site */
   const loaderArt = slug => ({
-    segmented:'<div class="lp-loader lp-segmented-art"><span class="lp-logo">◐</span><b>Uploading…</b><strong>89%</strong><div class="lp-track"><i></i><em></em></div><small>Refreshing library</small></div>',
+    segmented:'<div class="lp-loader lp-segmented-art" data-seg><div class="lp-seg-head"><span class="lp-seg-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><rect x="8" y="3" width="13" height="13" rx="2"/><circle cx="17.5" cy="6.5" r="1.6" class="lp-seg-dot"/></svg></span><b>Uploading…</b><strong data-seg-pct>0%</strong></div><div class="lp-seg-track"><i data-seg-fill></i><em data-seg-head></em></div><small data-seg-stage>Reading files</small></div>',
     matrix:'<div class="lp-loader lp-matrix-art">'+'<i></i>'.repeat(9)+'</div>',
     skeleton:'<div class="lp-loader lp-skeleton-art"><i></i><i></i><i></i></div>',
     orbital:'<div class="lp-loader lp-orbital-art"><span class="lp-orbit"></span><span class="lp-logo">◐</span></div>',
     shutter:'<div class="lp-loader lp-shutter-art"><i></i><i></i><i></i><i></i><i></i><span class="lp-logo">◐</span></div>',
-    counter:'<div class="lp-loader lp-counter-art"><strong>72%</strong><div class="lp-track"><i></i></div><small>Loading</small></div>',
+    counter:'<div class="lp-loader lp-counter-art" data-count><strong data-count-pct>0%</strong><div class="lp-track lp-count-track"><i data-count-fill></i></div><small>Loading</small></div>',
     ring:'<div class="lp-loader lp-ring-art"><i></i></div>',
     dots:'<div class="lp-loader lp-dots-art"><i></i><i></i><i></i></div>',
     bars:'<div class="lp-loader lp-bars-art"><i></i><i></i><i></i><i></i><i></i></div>',
@@ -727,10 +727,35 @@
     check:'<div class="lp-loader lp-check-art"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-16"/></svg></div>'
   })[slug] || '';
   document.querySelectorAll('.loader-preview').forEach(preview => { preview.innerHTML = loaderArt(preview.dataset.loader); });
+  /* Segmented + Counter: percent number, fill and head dot share one eased value */
+  const segStages=[[25,'Reading files'],[55,'Compressing media'],[85,'Uploading to library'],[100,'Refreshing library'],[101,'Complete']];
+  function runProgress(root){
+    if(root._raf) return;
+    const pct=root.querySelector('[data-seg-pct],[data-count-pct]');
+    const fill=root.querySelector('[data-seg-fill],[data-count-fill]');
+    const head=root.querySelector('[data-seg-head]');
+    const stage=root.querySelector('[data-seg-stage]');
+    if(!pct||!fill) return;
+    const set=v=>{ pct.textContent=Math.round(v)+'%'; fill.style.width=v+'%'; if(head) head.style.left=v+'%';
+      if(stage) stage.textContent=segStages.find(([lim])=>v<lim)[1]; };
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ set(root.hasAttribute('data-seg')?89:72); return; }
+    const DUR=2800,HOLD=750,CYCLE=DUR+HOLD; let t0=null;
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const tick=ts=>{ if(!root.isConnected){root._raf=null;return;}
+      if(t0===null)t0=ts; const el=(ts-t0)%CYCLE;
+      set(el>=DUR?100:ease(el/DUR)*100);
+      root._raf=requestAnimationFrame(tick); };
+    root._raf=requestAnimationFrame(tick);
+  }
+  function stopProgress(root){ if(root._raf){cancelAnimationFrame(root._raf);root._raf=null;} }
+  const progressIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?runProgress(e.target):stopProgress(e.target)),{threshold:.25}):null;
+  function watchProgress(scope){ scope.querySelectorAll('[data-seg],[data-count]').forEach(el=>progressIO?progressIO.observe(el):runProgress(el)); }
+  watchProgress(document);
   document.querySelectorAll('[data-loader-try]').forEach(btn=>btn.addEventListener('click',()=>{
     document.querySelector('.loader-try-overlay')?.remove();
     const overlay=document.createElement('div');overlay.className='loader-try-overlay';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Loader preview running. Click to skip.');
     overlay.innerHTML=loaderArt(btn.dataset.loaderTry)+'<small>Click to skip</small>';
+    watchProgress(overlay);
     document.body.append(overlay);
     const done=()=>overlay.remove();overlay.addEventListener('click',done);
     setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 1250);
