@@ -306,3 +306,50 @@ body[data-customize="open"] .customize-panel{transform:none}
 .custom-del[data-confirm="true"]{color:#fff;background:#b3261e;padding:0 8px;font-family:var(--font-mono);font-size:.64rem;font-weight:700}
 .nav-label--sub{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.nav-section-body,.nav-section-inner,.saved-more,.saved-more-inner,.nav-section-head svg{transition:none}}
+
+/* ————— One-button theme toggle + sweep ————— */
+.theme-toggle{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--color-rule-strong);border-radius:50%;background:var(--color-sheet);color:var(--color-ink);cursor:pointer;overflow:hidden}
+.theme-toggle:hover{color:var(--color-accent);border-color:var(--color-accent)}
+.theme-toggle-track{position:relative;width:18px;height:18px;display:block}
+.theme-toggle svg{position:absolute;inset:0;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
+.theme-toggle .icon-moon{transform:rotate(90deg) scale(.4);opacity:0}
+html[data-theme="dark"] .theme-toggle .icon-sun{transform:rotate(-90deg) scale(.4);opacity:0}
+html[data-theme="dark"] .theme-toggle .icon-moon{transform:none;opacity:1}
+.theme-toggle.is-spinning .theme-toggle-track{animation:theme-spin .55s cubic-bezier(.22,1,.36,1)}
+@keyframes theme-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-theme-sweep]::view-transition-new(root){animation:theme-sweep .6s cubic-bezier(.65,0,.25,1) both}
+html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction:reverse}
+@keyframes theme-sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.theme-veil{position:fixed;inset:0;z-index:200;pointer-events:none;transform:translateX(-101%);transition:transform .62s cubic-bezier(.65,0,.25,1)}
+.theme-veil--dark{background:#1d1d21}.theme-veil--light{background:#eeece7}
+.theme-veil.is-sweeping{transform:translateX(101%)}
+
+/* ————— Origin badges ————— */
+.origin-badge{flex:none;font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:.14em;padding:2px 7px;border:1px solid var(--color-rule-strong);border-radius:999px;color:var(--color-muted);white-space:nowrap}
+.origin-badge--core{color:var(--color-accent);border-color:var(--color-accent)}
+.origin-badge--shipped{color:var(--color-ink)}
+.origin-badge--custom{color:var(--color-on-accent,#fff);background:var(--color-accent);border-color:var(--color-accent)}
+.nav-item .origin-badge{margin-left:auto;font-size:.52rem;padding:1px 5px}
+.anim-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ————— Collection search + category chips ————— */
+.collection-tools{display:grid;gap:12px;margin:18px 0 4px}
+.collection-search{display:flex;align-items:center;gap:10px;border:1px solid var(--color-rule-strong);border-radius:999px;padding:0 16px;background:var(--color-sheet);min-height:46px}
+.collection-search svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--color-muted);stroke-width:1.8;stroke-linecap:round}
+.collection-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--color-ink);font:inherit;font-size:16px;outline:none}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 14px;border:1px solid var(--color-rule-strong);border-radius:999px;background:transparent;color:var(--color-muted);font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;cursor:pointer}
+.chip:hover{color:var(--color-accent);border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
+.collection-empty{grid-column:1/-1;color:var(--color-muted);padding:28px 0;text-align:center}
+.insight-toggle{align-self:flex-start;background:none;border:0;padding:6px 0;color:var(--color-accent);cursor:pointer;font-weight:700}
+.story-body{display:flex;flex-direction:column}
+.story[hidden]{display:none}
+
+/* ————— Add Frame modal ————— */
+.frame-fields{display:grid;gap:14px;padding:20px;overflow:auto}
+.frame-fields label{display:grid;gap:6px;font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-muted)}
+.frame-fields input,.frame-fields select,.frame-fields textarea{width:100%;box-sizing:border-box;border:1px solid var(--color-rule-strong);border-radius:var(--radius-small);background:var(--color-sheet);color:var(--color-ink);font:inherit;font-size:16px;padding:11px 12px;text-transform:none;letter-spacing:normal}
+.frame-dialog{width:min(520px,calc(100vw - 24px))}
+@media(prefers-reduced-motion:reduce){.theme-toggle svg,.theme-veil{transition:none}.theme-toggle.is-spinning .theme-toggle-track{animation:none}html[data-theme-sweep]::view-transition-new(root){animation:none}}

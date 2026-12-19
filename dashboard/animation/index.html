@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#eeece7">
   <meta name="description" content="Frontend studies from the author's own shipped projects — an unmask shutter splash, a book-open page transition, and a video splash intro — each with steps and a copyable recreation brief.">
-  <title>Frontend — Frontend Frames</title>
+  <title>Animation — Frontend Frames</title>
   <script>
     (() => {
       let theme;
@@ -37,13 +37,11 @@
           <button class="nav-section-head micro" type="button" aria-expanded="true"><span>Discover</span><span class="nav-badge" data-badge="discover"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="nav-section-body"><div class="nav-section-inner">
             <a class="nav-item" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="nav-name">Collection</span></a>
-            <a class="nav-item is-active" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.2 9.4v5.2L14.8 12z"/></svg><span class="nav-name">Frontend</span><span class="nav-badge nav-badge--letter">A</span></a>
-            <button class="nav-item saved-toggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span class="nav-name">Saved</span><span class="nav-badge" data-badge="saved">0</span></button>
-            <div class="saved-more"><div class="saved-more-inner"><div class="saved-list"><p class="nav-empty">Nothing saved yet — tap the star on a frame.</p></div></div></div>
+            <a class="nav-item is-active" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.2 9.4v5.2L14.8 12z"/></svg><span class="nav-name">Animation</span><span class="nav-badge nav-badge--letter">A</span></a></div>
           </div></div>
         </div>
         <div class="nav-group nav-section nav-frames" data-open="true" data-expanded="false">
-          <button class="nav-section-head micro" type="button" aria-expanded="true"><span>Frames</span><span class="nav-badge" data-badge="frames">03 / 08</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="nav-section-head micro" type="button" aria-expanded="true"><span>Core Sites</span><span class="nav-badge" data-badge="frames">03 / 08</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="nav-section-body"><div class="nav-section-inner">
             <div class="nav-row"><a class="nav-item" href="../designs/saltwake/"><span class="nav-index">01</span><span class="nav-name">Saltwake</span></a><button class="save-btn" type="button" data-save="saltwake" data-name="Saltwake" data-href="../designs/saltwake/" aria-pressed="false" aria-label="Save Saltwake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
             <div class="nav-row"><a class="nav-item" href="../designs/lumora/"><span class="nav-index">02</span><span class="nav-name">Lumora</span></a><button class="save-btn" type="button" data-save="lumora" data-name="Lumora" data-href="../designs/lumora/" aria-pressed="false" aria-label="Save Lumora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
@@ -55,28 +53,16 @@
             <div class="nav-row"><a class="nav-item" href="../designs/nature-portfolio/"><span class="nav-index">07</span><span class="nav-name">Nature Portfolio</span></a><button class="save-btn" type="button" data-save="nature-portfolio" data-name="Nature Portfolio" data-href="../designs/nature-portfolio/" aria-pressed="false" aria-label="Save Nature Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
             <div class="nav-row"><a class="nav-item" href="../designs/ai-runtime/"><span class="nav-index">08</span><span class="nav-name">AI Runtime</span></a><button class="save-btn" type="button" data-save="ai-runtime" data-name="AI Runtime" data-href="../designs/ai-runtime/" aria-pressed="false" aria-label="Save AI Runtime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
             </div></div>
-            <button class="frames-toggle micro" type="button" aria-expanded="false" aria-controls="frames-more"><span class="frames-toggle-label">Show all 8 frames</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button class="frames-toggle micro" type="button" aria-expanded="false" aria-controls="frames-more"><span class="frames-toggle-label">Show all 8 sites</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           </div></div>
         </div>
         <div class="nav-group nav-section" data-open="false">
           <button class="nav-section-head micro" type="button" aria-expanded="false"><span>Extend</span><span class="nav-badge" data-badge="extend">0</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="nav-section-body"><div class="nav-section-inner">
             <div class="cat-legend micro" aria-label="Frame categories"><span><b>A</b> Animation</span><span><b>C</b> Components</span><span><b>L</b> Loaders</span><span><b>S</b> Core Sites</span></div>
-            <form class="add-frame" id="add-frame">
-              <label class="micro" for="add-frame-name">Add frame</label>
-              <input id="add-frame-name" name="name" type="text" placeholder="Frame name" maxlength="48" required>
-              <input id="add-frame-url" name="url" type="text" inputmode="url" placeholder="https://…" required>
-              <div class="add-frame-row">
-                <select id="add-frame-cat" name="category" aria-label="Category">
-                  <option value="A">A · Animation</option>
-                  <option value="C">C · Components</option>
-                  <option value="L">L · Loaders</option>
-                  <option value="S">S · Core Sites</option>
-                </select>
-                <button type="submit">Add +</button>
-              </div>
-              <p class="add-frame-note">Saved on this device only.</p>
-            </form>
+            <button class="nav-item add-frame-open" type="button" id="add-frame-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-name">Add Frame</span></button>
+            <button class="nav-item saved-toggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span class="nav-name">Saved</span><span class="nav-badge" data-badge="saved">0</span></button>
+            <div class="saved-more"><div class="saved-more-inner"><div class="saved-list"><p class="nav-empty">Nothing saved yet — tap the star on a frame.</p></div></div>
             <div class="custom-list"></div>
           </div></div>
         </div>
@@ -99,7 +85,7 @@
         </div>
       </nav>
       <div class="sidebar-foot">
-        <div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" aria-label="Light mode" title="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button type="button" data-theme-choice="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg></button></div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme"><span class="theme-toggle-track"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg></span></button>
         <span class="issue-mark micro">FF / 001</span>
       </div>
     </aside>
@@ -128,10 +114,10 @@
         </div>
 
         <section class="anim-grid" aria-label="Frontend studies">
-          <article class="anim-card">
+          <article class="anim-card" id="a1">
             <div class="anim-media"><video autoplay muted loop playsinline preload="metadata" poster="../media/animation/unmask-shutter-poster.jpg" aria-label="Recording of the Unmask Shutter splash opening on the Godhong Teles storefront"><source src="../media/animation/unmask-shutter.mov" type="video/quicktime"></video></div>
             <div class="anim-body">
-              <div class="anim-head"><span class="anim-no micro">A1</span><h2>Unmask Shutter</h2></div>
+              <div class="anim-head"><span class="anim-no micro">A1</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><h2>Unmask Shutter</h2></div>
               <p class="anim-source micro">Source · <a href="https://godhongg-teles.vercel.app" target="_blank" rel="noopener noreferrer">Godhong Teles ↗</a></p>
               <p class="anim-summary"><span class="insight-label micro">Summary</span>A five-panel shutter covers the page on load, holds the brand, then unmasks in stagger — a static boot twin kills the first-paint flash, and a session flag shows it once.</p>
               <button class="anim-expand micro" type="button" aria-expanded="false"><span class="anim-expand-label">Read full breakdown</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -150,10 +136,10 @@
             </div>
           </article>
 
-          <article class="anim-card">
+          <article class="anim-card" id="a2">
             <div class="anim-media"><video autoplay muted loop playsinline preload="metadata" poster="../media/animation/book-open-poster.jpg" aria-label="Recording of the Book-Open page transition on Bound Ledger"><source src="../media/animation/book-open.mov" type="video/quicktime"></video></div>
             <div class="anim-body">
-              <div class="anim-head"><span class="anim-no micro">A2</span><h2>Book-Open Transition</h2></div>
+              <div class="anim-head"><span class="anim-no micro">A2</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><h2>Book-Open Transition</h2></div>
               <p class="anim-source micro">Source · <a href="https://bound-ledger.vercel.app" target="_blank" rel="noopener noreferrer">Bound Ledger ↗</a></p>
               <p class="anim-summary"><span class="insight-label micro">Summary</span>A poster cover swings open in 3D, navigation fires mid-swing, and the next page's cover settles from the same angle — two pages read as one physical book.</p>
               <button class="anim-expand micro" type="button" aria-expanded="false"><span class="anim-expand-label">Read full breakdown</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -172,10 +158,10 @@
             </div>
           </article>
 
-          <article class="anim-card">
+          <article class="anim-card" id="a3">
             <div class="anim-media"><video autoplay muted loop playsinline preload="metadata" poster="../media/animation/splash-intro-poster.jpg" aria-label="Recording of the video splash intro on ariefz.xyz"><source src="../media/animation/splash-intro.mov" type="video/quicktime"></video></div>
             <div class="anim-body">
-              <div class="anim-head"><span class="anim-no micro">A3</span><h2>Splash Intro</h2></div>
+              <div class="anim-head"><span class="anim-no micro">A3</span><span class="origin-badge origin-badge--shipped">SHIPPED</span><h2>Splash Intro</h2></div>
               <p class="anim-source micro">Source · <a href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer">ariefz.xyz ↗</a></p>
               <p class="anim-summary"><span class="insight-label micro">Summary</span>A two-second brand video plays full-screen as the site opens, then fades into the homepage — skippable, and shown once per session.</p>
               <button class="anim-expand micro" type="button" aria-expanded="false"><span class="anim-expand-label">Read full breakdown</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -200,6 +186,20 @@
     </div>
   </div>
 
+  <dialog class="prompt-dialog frame-dialog" id="frame-dialog" aria-labelledby="frame-dialog-title">
+    <form class="prompt-inner" id="frame-form" method="dialog">
+      <div class="prompt-head"><div><span class="micro">EXTEND / CUSTOM</span><h2 id="frame-dialog-title">Add Frame</h2></div><button class="prompt-close" type="button" id="frame-close" aria-label="Close">×</button></div>
+      <div class="frame-fields">
+        <label>Title<input id="frame-title" required maxlength="60" placeholder="Frame title"></label>
+        <label>Category<select id="frame-cat"><option value="A">A · Animation</option><option value="C">C · Components</option><option value="L">L · Loaders</option><option value="S">S · Core Sites</option></select></label>
+        <label>Description<textarea id="frame-desc" rows="2" maxlength="240" placeholder="What is this frame?"></textarea></label>
+        <label>Recreation Prompt<textarea id="frame-prompt" rows="4" placeholder="Paste the recreation prompt…"></textarea></label>
+        <label>Link (optional)<input id="frame-url" inputmode="url" placeholder="https://…"></label>
+        <p class="add-frame-note">Saved on this device only, with a CUSTOM badge.</p>
+      </div>
+      <div class="prompt-foot"><p class="prompt-status" role="status"></p><button class="copy-btn" type="submit" id="frame-save">Save frame</button></div>
+    </form>
+  </dialog>
   <dialog class="prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-title">
     <div class="prompt-inner"><div class="prompt-head"><div><span class="micro" id="prompt-number">RECREATION BRIEF / A1</span><h2 id="prompt-title">Unmask Shutter</h2></div><button class="prompt-close" type="button" id="close-prompt" aria-label="Close brief">×</button></div><div class="prompt-body"><pre id="prompt-text">Loading brief…</pre></div><div class="prompt-foot"><p class="prompt-status" id="prompt-status" role="status">The recreation brief is shown above.</p><button class="copy-btn" type="button" id="copy-prompt" disabled>Copy brief</button></div></div>
   </dialog>
