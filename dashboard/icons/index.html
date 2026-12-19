@@ -33,11 +33,22 @@
   <section class="controls" aria-label="Icon controls">
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search icons…" autocomplete="off"></label>
     <div class="cats" id="cats" role="group" aria-label="Categories"></div>
-    <div class="sliders">
-      <label class="color-label">Color <input id="color" type="color" value="#2f5bff"><button id="color-reset" type="button">Theme</button></label>
-      <label class="bg-label">Preview
-        <span class="seg" id="bg-seg"><button type="button" data-bg="sheet" aria-pressed="true">Sheet</button><button type="button" data-bg="paper" aria-pressed="false">Paper</button><button type="button" data-bg="ink" aria-pressed="false">Ink</button></span>
-      </label>
+    <div class="config-wrap">
+      <button class="config-btn" id="config-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="config-pop">
+        <span class="config-title">Configure</span>
+        <span class="config-summary"><span class="config-swatch" id="config-swatch" aria-hidden="true"></span><span id="config-color-label">Theme color</span><span class="config-dot" aria-hidden="true">·</span><span id="config-bg-label">Preview Sheet</span></span>
+        <span class="config-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="config-pop" id="config-pop" hidden>
+        <div class="config-row">
+          <span class="config-label" id="config-color-name">Color</span>
+          <span class="config-color-ctl"><input id="color" type="color" value="#2f5bff" aria-labelledby="config-color-name"><button id="color-reset" type="button">Theme</button></span>
+        </div>
+        <div class="config-row">
+          <span class="config-label">Preview</span>
+          <span class="seg" id="bg-seg"><button type="button" data-bg="sheet" aria-pressed="true">Sheet</button><button type="button" data-bg="paper" aria-pressed="false">Paper</button><button type="button" data-bg="ink" aria-pressed="false">Ink</button></span>
+        </div>
+      </div>
     </div>
   </section>
 

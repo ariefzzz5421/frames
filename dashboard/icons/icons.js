@@ -105,17 +105,29 @@ async function copy(text,statusEl,label){
 $('#q').addEventListener('input',e=>{state.q=e.target.value;renderGrid();});
 $('#size').addEventListener('input',e=>{state.size=+e.target.value;refresh();});
 $('#stroke').addEventListener('input',e=>{state.stroke=+e.target.value;refresh();});
-$('#color').addEventListener('input',e=>{state.color=e.target.value;refresh();});
-$('#color-reset').addEventListener('click',()=>{state.color=null;refresh();});
+function syncConfigSummary(){
+  $('#config-swatch').style.background=state.color||'var(--color-accent)';
+  $('#config-color-label').textContent=state.color?state.color.toUpperCase():'Theme color';
+  $('#config-bg-label').textContent='Preview '+state.bg[0].toUpperCase()+state.bg.slice(1);
+}
+function setConfigOpen(open){
+  $('#config-pop').hidden=!open;
+  $('#config-btn').setAttribute('aria-expanded',String(open));
+}
+$('#config-btn').addEventListener('click',()=>setConfigOpen($('#config-pop').hidden));
+document.addEventListener('click',e=>{if(!e.target.closest('.config-wrap'))setConfigOpen(false);});
+$('#color').addEventListener('input',e=>{state.color=e.target.value;syncConfigSummary();refresh();});
+$('#color-reset').addEventListener('click',()=>{state.color=null;syncConfigSummary();refresh();});
 document.querySelectorAll('#bg-seg button').forEach(b=>b.addEventListener('click',()=>{
   state.bg=b.dataset.bg;
   document.querySelectorAll('#bg-seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  refresh();
+  syncConfigSummary();refresh();
 }));
+syncConfigSummary();
 $('#reset-filters').addEventListener('click',()=>{state.q='';state.cat='All';$('#q').value='';renderCats();renderGrid();});
 document.querySelector('.inspector-close').addEventListener('click',closeInspector);
 $('#scrim').addEventListener('click',()=>{closeInspector();closeTray();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeInspector();closeTray();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeInspector();closeTray();setConfigOpen(false);}});
 $('#copy-svg').addEventListener('click',()=>copy($('#insp-code').value,$('#insp-status'),'SVG'));
 $('#copy-jsx').addEventListener('click',()=>copy(jsx(byName(state.selected)),$('#insp-status'),'JSX'));
 $('#copy-prompt').addEventListener('click',()=>{
