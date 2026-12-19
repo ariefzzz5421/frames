@@ -900,3 +900,65 @@
   });
   syncButton();
 })();
+
+/* Viewport Frame Shell: one terminal/architectural frame for every card preview */
+(function(){
+  var MODES={
+    desktop:{ruler:'0 · 480 · 800 · 1280 · 1440 px',dims:'1440×900',scale:'100%',cmd:'desktop'},
+    tablet:{ruler:'0 · 256 · 512 · 768 px',dims:'768×1024',scale:'68%',cmd:'tablet'},
+    phone:{ruler:'0 · 130 · 260 · 390 px',dims:'390×844',scale:'42%',cmd:'mobile'}
+  };
+  var ICONS={
+    desktop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>',
+    tablet:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>'
+  };
+  document.querySelectorAll('#stories .story').forEach(function(card){
+    var preview=card.querySelector(':scope > .story-media, :scope > .theme-preview, :scope > .loader-preview');
+    if(!preview||preview.closest('.vf-shell'))return;
+    var title=(card.querySelector('h3')||{}).textContent||'frame';
+    var slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    var code=((card.querySelector('.story-top span')||{}).textContent||'').split('/')[0].trim();
+    var shell=document.createElement('div');
+    shell.className='vf-shell';shell.dataset.vp='desktop';shell.dataset.viewportFrame=slug;
+    shell.innerHTML=
+      '<span class="vf-mark vf-mark--tl"></span><span class="vf-mark vf-mark--tr"></span>'+
+      '<span class="vf-mark vf-mark--bl"></span><span class="vf-mark vf-mark--br"></span>'+
+      '<span class="vf-side vf-side--l" aria-hidden="true">||</span><span class="vf-side vf-side--r" aria-hidden="true">||</span>'+
+      '<div class="vf-ruler" aria-hidden="true"><span data-vf-ruler>'+MODES.desktop.ruler+'</span><span>px</span></div>'+
+      '<div class="vf-chrome"><span class="vf-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+
+      '<span class="vf-path">~/frames/'+slug+'</span>'+
+      '<span class="vf-addr">stage://'+code.toLowerCase()+'</span>'+
+      '<span class="vf-dims"><b>●</b> LIVE · <span data-vf-dims>'+MODES.desktop.dims+'</span></span>'+
+      '<div class="vf-switch" role="group" aria-label="Preview viewport for '+title+'">'+
+      ['desktop','tablet','phone'].map(function(m){
+        return '<button type="button" data-vf-mode="'+m+'" aria-pressed="'+(m==='desktop')+'" aria-label="'+m+' viewport">'+ICONS[m]+'<span>'+m[0].toUpperCase()+m.slice(1)+'</span></button>';
+      }).join('')+'</div></div>'+
+      '<div class="vf-bay"><div class="vf-stage">'+
+      '<span class="vf-island" aria-hidden="true"></span><span class="vf-status" aria-hidden="true">09:41</span>'+
+      '<span class="vf-cam" aria-hidden="true"></span><span class="vf-homebar" aria-hidden="true"></span>'+
+      '</div></div>'+
+      '<div class="vf-foot"><span class="vf-cmd"><span class="vf-cmd-full">$ ff view '+slug+' </span><span data-vf-cmd>--mode=desktop</span> · 60 FPS · <span data-vf-scale>100%</span></span>'+
+      '<button class="vf-replay" type="button" aria-label="Replay '+title+' preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v4h-4"/></svg>REPLAY</button></div>';
+    preview.replaceWith(shell);
+    shell.querySelector('.vf-stage').append(preview);
+    var ruler=shell.querySelector('[data-vf-ruler]'),dims=shell.querySelector('[data-vf-dims]'),
+        cmd=shell.querySelector('[data-vf-cmd]'),scale=shell.querySelector('[data-vf-scale]');
+    shell.querySelectorAll('[data-vf-mode]').forEach(function(btn){
+      btn.addEventListener('click',function(e){
+        e.preventDefault();e.stopPropagation();
+        var m=btn.dataset.vfMode;
+        shell.dataset.vp=m;
+        shell.querySelectorAll('[data-vf-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
+        ruler.textContent=MODES[m].ruler;dims.textContent=MODES[m].dims;
+        cmd.textContent='--mode='+MODES[m].cmd;scale.textContent=MODES[m].scale;
+      });
+    });
+    shell.querySelector('.vf-replay').addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      preview.getAnimations({subtree:true}).forEach(function(a){try{a.cancel();a.play();}catch(err){}});
+      var img=preview.querySelector('img');
+      if(img){img.style.transition='none';img.style.transform='scale(1.06)';requestAnimationFrame(function(){img.style.transition='';img.style.transform='';});}
+    });
+  });
+})();
