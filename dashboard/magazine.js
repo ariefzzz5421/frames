@@ -452,9 +452,9 @@
     { code: '06', name: 'Leon Vasari', icon: 'leon', cat: 'Core Sites', badge: 'CORE', href: 'designs/leon-vasari/' },
     { code: '07', name: 'Nature Portfolio', icon: 'nature', cat: 'Core Sites', badge: 'CORE', href: 'designs/nature-portfolio/' },
     { code: '08', name: 'AI Runtime', icon: 'ai', cat: 'Core Sites', badge: 'CORE', href: 'designs/ai-runtime/' },
-    { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', badge: 'SHIPPED', href: 'animation/#a1' },
-    { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', badge: 'SHIPPED', href: 'animation/#a2' },
-    { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', badge: 'SHIPPED', href: 'animation/#a3' },
+    { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', href: 'animation/#a1' },
+    { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', href: 'animation/#a2' },
+    { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', href: 'animation/#a3' },
   ];
   const CATEGORIES = [
     { code: 'A', name: 'Animation', icon: 'animation', cat: 'Motion studies', href: 'animation/' },
@@ -485,7 +485,7 @@
     a.append(code, name, cat);
     if (item.badge) {
       const b = document.createElement('span');
-      b.className = 'origin-badge ' + (item.badge === 'CORE' ? 'origin-badge--core' : 'origin-badge--shipped');
+      b.className = 'origin-badge origin-badge--core';
       b.textContent = item.badge;
       a.append(b);
     }
@@ -795,7 +795,7 @@
   document.body.append(dialog);
 
   function flagImg(lang,cls){
-    return '<img class="'+cls+'" src="https://flagcdn.com/w80/'+lang.flag+'.png" alt="" width="28" height="21" loading="lazy" onerror="this.style.display='none'">';
+    return '<img class="'+cls+'" src="https://flagcdn.com/w80/'+lang.flag+'.png" alt="" width="28" height="21" loading="lazy" onerror="this.style.display=\'none\'">';
   }
   function syncButton(){
     var lang=LANGS.find(function(l){return l.code===current;})||LANGS[0];
