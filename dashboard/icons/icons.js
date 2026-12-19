@@ -56,7 +56,11 @@ function fillInspector(icon){
   if(!icon)return;
   $('#insp-cat').textContent=icon.cat;
   $('#insp-name').textContent=icon.name;
-  $('#insp-stage').innerHTML=svg(icon,96,state.stroke,currentColor());
+  const stage=$('#insp-stage'),stageSvg=stage.querySelector('svg');
+  if(stageSvg&&stage.dataset.name===icon.name){
+    stageSvg.setAttribute('width',state.size);stageSvg.setAttribute('height',state.size);
+    stageSvg.setAttribute('stroke-width',state.stroke);stageSvg.setAttribute('stroke',currentColor());
+  }else{stage.innerHTML=svg(icon,state.size,state.stroke,currentColor());stage.dataset.name=icon.name;}
   $('#insp-sizes').innerHTML=[16,24,32,48].map(s=>`<figure>${svg(icon,s,state.stroke,currentColor())}<figcaption>${s}px</figcaption></figure>`).join('');
   $('#insp-code').value=svg(icon,state.size,state.stroke,state.color||'#000000');
   $('#insp-tray').textContent=tray.includes(icon.name)?'Remove from tray':'Add to tray';
