@@ -770,3 +770,89 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
 
 })();
+
+/* Language: one sidebar button -> popup list (names only) ->
+   confirmation popup before switching. Choice persists per device. */
+(function(){
+  'use strict';
+  var openBtn=document.querySelector('.lang-open');
+  if(!openBtn)return;
+  var LANGS=[
+    {code:'en',name:'English',flag:'us'},
+    {code:'id',name:'Bahasa Indonesia',flag:'id'},
+    {code:'ja',name:'日本語',flag:'jp'},
+    {code:'ko',name:'한국어',flag:'kr'},
+    {code:'zh',name:'中文',flag:'cn'},
+    {code:'es',name:'Español',flag:'es'}
+  ];
+  var key='frontend-frames.lang';
+  var current='en';
+  try{var saved=localStorage.getItem(key);if(LANGS.some(function(l){return l.code===saved;}))current=saved;}catch(e){}
+  var pending=null;
+  var dialog=document.createElement('dialog');
+  dialog.className='lang-dialog';
+  dialog.setAttribute('aria-label','Choose language');
+  document.body.append(dialog);
+
+  function flagImg(lang,cls){
+    return '<img class="'+cls+'" src="https://flagcdn.com/w80/'+lang.flag+'.png" alt="" width="28" height="21" loading="lazy" onerror="this.style.display='none'">';
+  }
+  function syncButton(){
+    var lang=LANGS.find(function(l){return l.code===current;})||LANGS[0];
+    var img=openBtn.querySelector('.lang-current-flag');
+    var name=openBtn.querySelector('.lang-current-name');
+    if(img){img.src='https://flagcdn.com/w80/'+lang.flag+'.png';img.style.visibility='';}
+    if(name)name.textContent=lang.name;
+    openBtn.setAttribute('aria-label','Language: '+lang.name+'. Change language');
+    document.documentElement.lang=current;
+  }
+  function showList(){
+    pending=null;
+    dialog.innerHTML=
+      '<div class="lang-dialog-head"><h2>Language</h2>'+
+      '<button class="lang-dialog-close" type="button" aria-label="Close">&times;</button></div>'+
+      '<div class="lang-list" role="listbox" aria-label="Languages">'+
+      LANGS.map(function(lang){
+        var active=lang.code===current;
+        return '<button type="button" class="lang-item'+(active?' is-active':'')+'" data-lang="'+lang.code+'" role="option" aria-selected="'+active+'">'+
+          flagImg(lang,'lang-flag')+'<span class="lang-name">'+lang.name+'</span>'+
+          '<svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>';
+      }).join('')+'</div>';
+    dialog.querySelector('.lang-dialog-close').addEventListener('click',function(){dialog.close();});
+    dialog.querySelectorAll('.lang-item').forEach(function(item){
+      item.addEventListener('click',function(){
+        if(item.dataset.lang===current){dialog.close();return;}
+        showConfirm(LANGS.find(function(l){return l.code===item.dataset.lang;}));
+      });
+    });
+  }
+  function showConfirm(lang){
+    if(!lang)return;
+    pending=lang;
+    dialog.innerHTML=
+      '<div class="lang-confirm">'+flagImg(lang,'lang-flag')+
+      '<h2>Switch to '+lang.name+'?</h2>'+
+      '<p>The interface language will change to '+lang.name+'.</p>'+
+      '<div class="lang-confirm-actions">'+
+      '<button class="lang-cancel" type="button">Cancel</button>'+
+      '<button class="lang-switch" type="button">Switch</button></div></div>';
+    dialog.querySelector('.lang-cancel').addEventListener('click',showList);
+    dialog.querySelector('.lang-switch').addEventListener('click',function(){
+      current=pending.code;
+      try{localStorage.setItem(key,current);}catch(e){}
+      syncButton();
+      dialog.close();
+    });
+    dialog.querySelector('.lang-switch').focus();
+  }
+  openBtn.addEventListener('click',function(){
+    showList();
+    if(typeof dialog.showModal==='function')dialog.showModal();
+    else dialog.setAttribute('open','');
+  });
+  dialog.addEventListener('click',function(event){
+    var r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+  });
+  syncButton();
+})();

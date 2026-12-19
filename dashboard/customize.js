@@ -80,7 +80,7 @@
             <button class="customize-switch" type="button" role="switch" data-toggle="insights" aria-checked="true" aria-label="AI summaries"></button>
           </div>
           <div class="customize-toggle">
-            <span class="toggle-text"><span class="toggle-name">Languages</span><span class="toggle-hint">Language showcase in the sidebar</span></span>
+            <span class="toggle-text"><span class="toggle-name">Languages</span><span class="toggle-hint">Language button in the sidebar</span></span>
             <button class="customize-switch" type="button" role="switch" data-toggle="langs" aria-checked="true" aria-label="Languages"></button>
           </div>
           <div class="customize-toggle">
@@ -152,10 +152,7 @@
     if (key === 'insights') {
       document.querySelectorAll('.story-insight, .anim-insight').forEach(el => { el.style.display = state.insights ? '' : 'none'; });
     } else if (key === 'langs') {
-      document.querySelectorAll('.nav-group').forEach(group => {
-        const label = group.querySelector('.nav-label');
-        if (label && label.textContent.trim() === 'Languages') group.style.display = state.langs ? '' : 'none';
-      });
+      document.querySelectorAll('.lang-open').forEach(el => { el.style.display = state.langs ? '' : 'none'; });
     } else if (key === 'motion') {
       document.querySelectorAll('.anim-media video').forEach(video => {
         if (state.motion) {
