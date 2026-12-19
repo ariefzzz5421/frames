@@ -1052,15 +1052,13 @@
     /* Scale-to-fit: the preview keeps its full desktop canvas and is
        scaled down whole into the tablet/phone chassis — zero crop. */
     function fit(){
-      var bw=bay.clientWidth-2,bh=bay.clientHeight-2;if(bw<10||bh<10)return;
-      scaler.style.width=bw+'px';scaler.style.height=bh+'px';
-      var m=shell.dataset.vp,tw,th;
-      if(m==='tablet'){tw=Math.min(bw*.62,480)-12;th=bh*.86-12;}
-      else if(m==='phone'){tw=Math.max(124,Math.min(bw*.38,190))-14;th=bh*.94-14;}
-      else{tw=bw;th=bh;}
-      var sc=Math.min(tw/bw,th/bh);
-      scaler.style.transform='translate(-50%,-50%) scale('+sc+')';
-      scale.textContent=Math.round(sc*100)+'%';
+      var bw=bay.clientWidth,bh=bay.clientHeight;if(bw<10||bh<10)return;
+      var m=shell.dataset.vp,tw,th,logical;
+      if(m==='tablet'){var pad=bw<420?18:24;th=Math.min(bh-pad*2,(bw-pad*2)/.75);tw=th*.75;logical=768;}
+      else if(m==='phone'){var pp=16;th=Math.min(bh-pp*2,(bw-pp*2)/.4615);tw=th*.4615;logical=390;}
+      else{tw=bw;th=bh;logical=1280;}
+      stage.style.width=Math.round(tw)+'px';stage.style.height=Math.round(th)+'px';
+      scale.textContent=Math.round(tw/logical*100)+'%';
     }
     var ruler=shell.querySelector('[data-vf-ruler]'),dims=shell.querySelector('[data-vf-dims]'),
         cmd=shell.querySelector('[data-vf-cmd]'),scale=shell.querySelector('[data-vf-scale]');
@@ -1071,7 +1069,7 @@
         shell.dataset.vp=m;
         shell.querySelectorAll('[data-vf-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
         ruler.textContent=MODES[m].ruler;dims.textContent=MODES[m].dims;
-        cmd.textContent='--mode='+MODES[m].cmd;fit();
+        cmd.textContent='--mode='+MODES[m].cmd;fit();requestAnimationFrame(fit);setTimeout(fit,320);
       });
     });
     requestAnimationFrame(fit);
