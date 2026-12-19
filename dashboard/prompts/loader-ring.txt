@@ -1,0 +1,13 @@
+### Project Config (Customize for Your Site)
+- **Site / Brand Name:** [YOUR_SITE_NAME]
+- **Logo / Wordmark:** [YOUR_SVG_LOGO_OR_TEXT_MARK]
+- **Loader Scope:** [Full-screen intro / Route transition / Inline component]
+- **Theme Tokens:** Background [#YOUR_BG], Text [#YOUR_TEXT], Accent [#YOUR_ACCENT]
+
+# Ring Spinner Loader
+A single accent arc spins on a faint track — the universal wait signal.
+
+Build it with pure CSS keyframes (transform/opacity only, 60fps), centered on a
+plain background with nothing else competing for attention. Use for short indeterminate waits under three seconds.
+Respect prefers-reduced-motion by rendering the settled state, keep the loop
+under 2.4s, and never fake a percentage — indeterminate means indeterminate.

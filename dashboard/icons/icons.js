@@ -132,4 +132,51 @@ document.querySelectorAll('[data-icon-count]').forEach(el=>{el.textContent=ICONS
 $('#total').textContent=ICONS.length;
 $('#q').placeholder='Search '+ICONS.length+' icons…';
 renderCats();applyVars();renderGrid();renderTray();
+/* Theme Buttons: 30 interactive light/dark toggle designs */
+const TB=[['Pill Switch','pill'],['Circular Morph','circle'],['Segmented','segmented'],['Text Link','text'],['Day Night','daynight'],['Glass Capsule','glass'],['Keycap','keycap'],['Orbital Ring','orbital'],['Half Circle','half'],['Dual Chevron','chevron'],['Vertical Rocker','rocker'],['Floating Corner','corner'],['Neon Glow','neon'],['Sunset Gradient','sunset'],['Moon Phase','phase'],['Eclipse','eclipse'],['Minimal Dot','dot'],['Outline Ring','ring'],['Solid Square','square'],['Soft Shadow','soft'],['Brutalist','brutal'],['Editorial Serif','serif'],['Mono Terminal','terminal'],['Aurora','aurora'],['Candy','candy'],['Frosted','frosted'],['Gold Luxe','gold'],['Ocean','ocean'],['Forest','forest'],['Ink Stamp','stamp']];
+const tbSun=svg(byName('sun'),16,2,'currentColor'),tbMoon=svg(byName('moon'),16,2,'currentColor');
+function tbInner(name,slug,light){
+  const icon=light?tbSun:tbMoon,label=light?'Light':'Dark';
+  if(slug==='segmented')return `<span class="${light?'is-on':''}">Light</span><span class="${light?'':'is-on'}">Dark</span>`;
+  if(slug==='daynight')return `<span class="${light?'is-on':''}">DAY</span><span class="${light?'':'is-on'}">NIGHT</span>`;
+  if(slug==='glass')return `<span>Auto</span><span class="${light?'is-on':''}">Light</span><span class="${light?'':'is-on'}">Dark</span>`;
+  if(slug==='text'||slug==='serif')return `${icon}<span>${label}</span>`;
+  if(slug==='terminal')return `<span>${light?'$ theme --light':'$ theme --dark'}</span>`;
+  if(slug==='keycap')return `<span>⌘J</span>${icon}`;
+  if(slug==='chevron')return `<span class="tb-swap">⇄</span><span>${label}</span>`;
+  if(slug==='pill'||slug==='rocker')return `<span class="tb-track"><span class="tb-thumb">${icon}</span></span><span>${label}</span>`;
+  return `<span class="tb-ico">${icon}</span>`;
+}
+function renderThemeButtons(){
+  $('#tb-count').textContent=TB.length;
+  $('#tb-grid').innerHTML=TB.map(([name,slug],i)=>`
+    <article class="tb-card" data-tb="${slug}">
+      <div class="tb-stage" data-mode="dark">
+        <div class="tb-nav"><i></i><i></i><i></i><span></span></div>
+        <button class="tb-btn tb--${slug}" type="button" aria-pressed="false" aria-label="Toggle ${name} preview">${tbInner(name,slug,false)}</button>
+        <div class="tb-lines"><i></i><i></i></div>
+        <span class="tb-state">DARK</span>
+      </div>
+      <div class="tb-meta"><span class="tb-code">TB${String(i+1).padStart(2,'0')}</span><strong>${name}</strong>
+      <button class="tb-copy" type="button" data-copy-tb="${slug}">Copy CSS</button></div>
+    </article>`).join('');
+  document.querySelectorAll('.tb-card').forEach(card=>{
+    const slug=card.dataset.tb,name=TB.find(t=>t[1]===slug)[0],stage=card.querySelector('.tb-stage'),btn=card.querySelector('.tb-btn');
+    btn.addEventListener('click',()=>{
+      const light=stage.dataset.mode!=='light';
+      stage.dataset.mode=light?'light':'dark';
+      btn.setAttribute('aria-pressed',String(light));
+      btn.innerHTML=tbInner(name,slug,light);
+      card.querySelector('.tb-state').textContent=light?'LIGHT':'DARK';
+    });
+  });
+  document.querySelectorAll('[data-copy-tb]').forEach(b=>b.addEventListener('click',()=>{
+    const slug=b.dataset.copyTb,name=TB.find(t=>t[1]===slug)[0];
+    const css=`/* ${name} theme toggle — customize tokens */\n.theme-toggle{--bg:#0b0d12;--surface:#12151c;--ink:#f5f5f7;--accent:#7da6ff;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;background:var(--surface);color:var(--ink);font:600 13px system-ui;cursor:pointer;touch-action:manipulation;transition:background .35s,color .35s,transform .15s}\n.theme-toggle:active{transform:scale(.96)}\n[data-theme="light"] .theme-toggle{--bg:#f6f5f1;--surface:#fff;--ink:#111318;--accent:#2f5bff}\n@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}`;
+    copy(css,b,name+' CSS');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy CSS',1400);
+  }));
+}
+$('#tb-flip-all').addEventListener('click',()=>document.querySelectorAll('.tb-btn').forEach(b=>b.click()));
+renderThemeButtons();
+
 })();

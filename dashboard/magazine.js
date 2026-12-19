@@ -709,26 +709,33 @@
     skeleton:'<div class="lp-loader lp-skeleton-art"><i></i><i></i><i></i></div>',
     orbital:'<div class="lp-loader lp-orbital-art"><span class="lp-orbit"></span><span class="lp-logo">◐</span></div>',
     shutter:'<div class="lp-loader lp-shutter-art"><i></i><i></i><i></i><i></i><i></i><span class="lp-logo">◐</span></div>',
-    counter:'<div class="lp-loader lp-counter-art"><strong>72%</strong><div class="lp-track"><i></i></div><small>Loading</small></div>'
+    counter:'<div class="lp-loader lp-counter-art"><strong>72%</strong><div class="lp-track"><i></i></div><small>Loading</small></div>',
+    ring:'<div class="lp-loader lp-ring-art"><i></i></div>',
+    dots:'<div class="lp-loader lp-dots-art"><i></i><i></i><i></i></div>',
+    bars:'<div class="lp-loader lp-bars-art"><i></i><i></i><i></i><i></i><i></i></div>',
+    pulse:'<div class="lp-loader lp-pulse-art"><i></i><em></em><em></em></div>',
+    ripple:'<div class="lp-loader lp-ripple-art"><i></i><em></em><em></em><em></em></div>',
+    helix:'<div class="lp-loader lp-helix-art"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>',
+    cube:'<div class="lp-loader lp-cube-art"><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>',
+    flip:'<div class="lp-loader lp-flip-art"><i></i></div>',
+    blob:'<div class="lp-loader lp-blob-art"><i></i></div>',
+    typing:'<div class="lp-loader lp-typing-art"><span><i></i><i></i><i></i></span></div>',
+    radar:'<div class="lp-loader lp-radar-art"><i></i><em></em></div>',
+    hourglass:'<div class="lp-loader lp-hourglass-art"><span></span></div>',
+    pendulum:'<div class="lp-loader lp-pendulum-art"><span><i></i></span></div>',
+    gear:'<div class="lp-loader lp-gear-art"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>',
+    ecg:'<div class="lp-loader lp-ecg-art"><svg viewBox="0 0 120 40"><path d="M2 20h28l6-14 10 26 7-12h20l5-8 6 8h34"/></svg></div>',
+    infinity:'<div class="lp-loader lp-infinity-art"><svg viewBox="0 0 100 50"><path d="M25 25c0-10 12-14 25 0s25 10 25 0-12-14-25 0-25 10-25 0z"/></svg></div>',
+    triangle:'<div class="lp-loader lp-triangle-art"><svg viewBox="0 0 60 54"><path d="M30 4 56 50H4z"/></svg></div>',
+    hexagon:'<div class="lp-loader lp-hexagon-art"><span></span></div>',
+    sine:'<div class="lp-loader lp-sine-art"><svg viewBox="0 0 120 40"><path d="M0 20Q15 2 30 20T60 20T90 20T120 20"/></svg></div>',
+    domino:'<div class="lp-loader lp-domino-art"><i></i><i></i><i></i><i></i><i></i></div>',
+    stairs:'<div class="lp-loader lp-stairs-art"><i></i><i></i><i></i><i></i></div>',
+    atom:'<div class="lp-loader lp-atom-art"><i></i><em></em><em></em><em></em></div>',
+    tornado:'<div class="lp-loader lp-tornado-art"><i></i><i></i><i></i><i></i><i></i></div>',
+    check:'<div class="lp-loader lp-check-art"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-16"/></svg></div>'
   })[slug] || '';
-  document.querySelectorAll('.loader-preview').forEach(preview => {
-    const slug=preview.dataset.loader;
-    preview.innerHTML = miniSite(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark') + loaderArt(slug) +
-      '<span class="tp-state">LIVE</span><button class="lp-toggle" type="button" aria-pressed="true" aria-label="Pause loader preview">❚❚</button><button class="lp-capture" type="button">Capture</button>';
-    const toggle=preview.querySelector('.lp-toggle');
-    toggle.addEventListener('click',e=>{e.stopPropagation();const paused=preview.classList.toggle('is-paused');toggle.textContent=paused?'▶':'❚❚';toggle.setAttribute('aria-pressed',String(!paused));toggle.setAttribute('aria-label',(paused?'Play':'Pause')+' loader preview');preview.querySelector('.tp-state').textContent=paused?'PAUSED':'LIVE';});
-    preview.querySelector('.lp-capture').addEventListener('click',e=>{
-      e.stopPropagation();
-      const c=document.createElement('canvas');c.width=960;c.height=600;const x=c.getContext('2d');
-      const dark=document.documentElement.dataset.theme!=='light';
-      x.fillStyle=dark?'#0b0d12':'#f6f5f1';x.fillRect(0,0,960,600);
-      x.fillStyle=dark?'#f5f5f7':'#111318';x.font='700 54px Georgia';x.fillText('Frontend Frames.',64,150);
-      x.font='600 22px monospace';x.fillStyle='#7da6ff';x.fillText('LOADER / '+slug.toUpperCase(),64,96);
-      x.fillRect(64,430,700,14);x.fillStyle=dark?'#2a2f3a':'#dddcd6';x.fillRect(764,430,132,14);
-      x.beginPath();x.arc(764,437,18,0,7);x.fillStyle='#fff';x.fill();
-      const a=document.createElement('a');a.download='loader-'+slug+'.png';a.href=c.toDataURL('image/png');a.click();
-    });
-  });
+  document.querySelectorAll('.loader-preview').forEach(preview => { preview.innerHTML = loaderArt(preview.dataset.loader); });
   document.querySelectorAll('[data-loader-try]').forEach(btn=>btn.addEventListener('click',()=>{
     document.querySelector('.loader-try-overlay')?.remove();
     const overlay=document.createElement('div');overlay.className='loader-try-overlay';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Loader preview running. Click to skip.');

@@ -1,0 +1,13 @@
+### Project Config (Customize for Your Site)
+- **Site / Brand Name:** [YOUR_SITE_NAME]
+- **Logo / Wordmark:** [YOUR_SVG_LOGO_OR_TEXT_MARK]
+- **Loader Scope:** [Full-screen intro / Route transition / Inline component]
+- **Theme Tokens:** Background [#YOUR_BG], Text [#YOUR_TEXT], Accent [#YOUR_ACCENT]
+
+# Domino Fall Loader
+Tiles tip over in a falling domino cascade.
+
+Build it with pure CSS keyframes (transform/opacity only, 60fps), centered on a
+plain background with nothing else competing for attention. Sequential steps and batch jobs.
+Respect prefers-reduced-motion by rendering the settled state, keep the loop
+under 2.4s, and never fake a percentage — indeterminate means indeterminate.
