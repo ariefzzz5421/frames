@@ -528,7 +528,7 @@ html[data-theme-fx]::view-transition-old(root){animation:none}
 html[data-theme-fx="sweep"]::view-transition-new(root){animation:fx-sweep .65s ease-in-out}
 @keyframes fx-sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 html[data-theme-fx="circle"]::view-transition-new(root),html[data-theme-fx="ripple"]::view-transition-new(root){animation:fx-circle .7s ease-in-out}
-@keyframes fx-circle{from{clip-path:circle(0% at 90% 8%)}to{clip-path:circle(150% at 90% 8%)}}
+@keyframes fx-circle{from{clip-path:circle(0% at var(--tt-x,90%) var(--tt-y,8%))}to{clip-path:circle(150% at var(--tt-x,90%) var(--tt-y,8%))}}
 html[data-theme-fx="fade"]::view-transition-new(root){animation:fx-fade .45s ease}
 @keyframes fx-fade{from{opacity:0}to{opacity:1}}
 html[data-theme-fx="slide"]::view-transition-new(root){animation:fx-slide .6s cubic-bezier(.22,1,.36,1)}
@@ -605,3 +605,7 @@ html[data-theme="light"] .lp-loader{color:#111318;background:rgba(246,245,241,.6
 @keyframes splash-zoom-center{from{opacity:0;transform:scale(.82)}55%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.14)}}
 @keyframes splash-fade-out{to{opacity:0}}
 @keyframes splash-sweep-out{to{transform:translateX(101%)}}
+.theme-default{min-height:40px;padding:0 16px;border:1px solid var(--color-rule-strong);border-radius:999px;background:transparent;color:var(--color-ink);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.theme-default:hover{border-color:var(--color-accent);color:var(--color-accent)}
+.theme-default.is-default{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
+.tp-toggle--corner{top:12px;bottom:auto}

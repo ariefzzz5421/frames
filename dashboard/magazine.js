@@ -19,29 +19,42 @@
   }
   applyTheme(document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light'));
 
-  /* One button, sweep transition: the new theme wipes across the page
-     from the button side (View Transitions clip-path, overlay fallback). */
+  /* Global theme transition: navbar toggle runs the stored default fx
+     (set from any Themes card); Try on site previews without saving. */
+  const fxKey = 'frontend-frames.theme-transition';
+  const FX_LIST = ['sweep','circle','fade','slide','shutter','diagonal','zoom','split','ripple','curtain','pixel','flash'];
+  const getFx = () => { try { const v = localStorage.getItem(fxKey); return FX_LIST.includes(v) ? v : 'sweep'; } catch { return 'sweep'; } };
+  const setFx = fx => { try { localStorage.setItem(fxKey, fx); } catch {} syncDefaultButtons(); };
   let themeBusy = false;
-  themeToggle?.addEventListener('click', () => {
+  function runThemeFx(fx, originEl) {
     if (themeBusy) return;
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (reducedMotion.matches || !document.startViewTransition) { applyTheme(next, true); return; }
+    themeBusy = true;
+    const root = document.documentElement;
+    if (originEl) {
+      const r = originEl.getBoundingClientRect();
+      root.style.setProperty('--tt-x', (r.left + r.width / 2) + 'px');
+      root.style.setProperty('--tt-y', (r.top + r.height / 2) + 'px');
+    }
+    root.dataset.themeFx = FX_LIST.includes(fx) ? fx : 'sweep';
+    const vt = document.startViewTransition(() => applyTheme(next, true));
+    vt.finished.finally(() => { delete root.dataset.themeFx; themeBusy = false; });
+  }
+  function syncDefaultButtons() {
+    const current = getFx();
+    document.querySelectorAll('[data-theme-default]').forEach(b => {
+      const on = b.dataset.themeDefault === current;
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'Default ✓' : 'Set as default';
+      b.classList.toggle('is-default', on);
+    });
+    if (themeToggle) themeToggle.title = 'Switch theme (' + current + ' transition)';
+  }
+  themeToggle?.addEventListener('click', () => {
     themeToggle.classList.remove('is-spinning'); void themeToggle.offsetWidth;
     themeToggle.classList.add('is-spinning');
-    if (reducedMotion.matches) { applyTheme(next, true); return; }
-    themeBusy = true;
-    const done = () => { themeBusy = false; };
-    if (document.startViewTransition) {
-      document.documentElement.dataset.themeSweep = next === 'dark' ? 'to-dark' : 'to-light';
-      const vt = document.startViewTransition(() => applyTheme(next, true));
-      vt.finished.finally(() => { delete document.documentElement.dataset.themeSweep; done(); });
-    } else {
-      const veil = document.createElement('div');
-      veil.className = 'theme-veil theme-veil--' + next;
-      document.body.append(veil);
-      requestAnimationFrame(() => veil.classList.add('is-sweeping'));
-      setTimeout(() => applyTheme(next, true), 300);
-      setTimeout(() => { veil.remove(); done(); }, 640);
-    }
+    runThemeFx(getFx(), themeToggle);
   });
   systemTheme.addEventListener?.('change', event => { if (!themeOverride) applyTheme(event.matches ? 'dark' : 'light'); });
 
@@ -657,7 +670,7 @@
     zoom:['glass','GLASS 3-STATE','Auto · Light · Dark'],
     split:['chevron','DUAL CHEVRON','⇄ Theme'],
     ripple:['orbital','ORBITAL RING','☀'],
-    curtain:['corner','FLOATING CORNER','☾'],
+    curtain:['corner','FLOATING CORNER','☀'],
     pixel:['keycap','KEYCAP ⌘J','⌘J ☀'],
     flash:['aperture','HALF-CIRCLE','◐']
   };
@@ -681,6 +694,10 @@
       state.textContent=light?'LIGHT':'DARK'; btn.setAttribute('aria-pressed',String(!light));
       if(variant==='text') btn.textContent=light?'☾ Dark':'☀ Light';
       if(variant==='tactical') btn.textContent=light?'NIGHT':'DAY';
+      if(['circle','orbital','corner'].includes(variant)) btn.textContent=light?'☾':'☀';
+      if(variant==='pill') btn.querySelector('.tt-thumb').textContent=light?'☾':'☀';
+      if(variant==='keycap') btn.textContent=light?'⌘J ☾':'⌘J ☀';
+      if(variant==='chevron') btn.textContent=light?'⇄ Dark':'⇄ Light';
     });
   });
 
@@ -721,19 +738,19 @@
     setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 1250);
   }));
 
-  /* Themes: Try on site — run the card's transition on this page */
+  /* Themes: Try on site previews the fx; Set as default makes the
+     navbar toggle use it everywhere (stored on device). */
   document.querySelectorAll('[data-theme-try]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      const fx = btn.dataset.themeTry;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.startViewTransition) {
-        applyTheme(next, true); return;
-      }
-      document.documentElement.dataset.themeFx = fx;
-      const vt = document.startViewTransition(() => applyTheme(next, true));
-      vt.finished.finally(() => delete document.documentElement.dataset.themeFx);
-    });
+    btn.addEventListener('click', () => runThemeFx(btn.dataset.themeTry, btn));
+    const def = document.createElement('button');
+    def.type = 'button'; def.className = 'theme-default';
+    def.dataset.themeDefault = btn.dataset.themeTry;
+    def.setAttribute('aria-pressed', 'false');
+    def.textContent = 'Set as default';
+    def.addEventListener('click', () => setFx(def.dataset.themeDefault));
+    btn.after(def);
   });
+  syncDefaultButtons();
 })();
 
 /* Broken-media safety net: never show a broken-image icon / alt-text box.
