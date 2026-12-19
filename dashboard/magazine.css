@@ -395,3 +395,19 @@ html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction
 
 /* Broken-media placeholder (JS swaps failed card images for this) */
 .media-fallback{display:grid;place-items:center;width:100%;height:100%;min-height:100%;padding:24px;text-align:center;background:var(--color-sheet);color:var(--color-muted);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+
+/* ————— Tidy hero, swipe chips, dropdown filters, centered footer ————— */
+.masthead{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.masthead .cmd-search-open{align-self:end;margin-bottom:8px}
+.filter-dropdowns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filter-select{display:grid;gap:5px;font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-muted)}
+.filter-select select{width:100%;min-height:42px;border:1px solid var(--color-rule-strong);border-radius:999px;background:var(--color-sheet);color:var(--color-ink);font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.02em;text-transform:none;padding:0 14px;cursor:pointer}
+.cat-chips,.filters{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.cat-chips::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+.chip,.filter{display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap}
+.chip svg,.filter svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.filters{align-items:center}
+.filters .filter-label{flex:none;margin-right:4px}
+.foot{justify-content:center;text-align:center}
+.foot>span{text-align:center}
+@media(max-width:640px){.masthead{grid-template-columns:minmax(0,1fr)}.masthead .cmd-search-open{display:none}.foot{flex-direction:row;align-items:center;justify-content:center}}

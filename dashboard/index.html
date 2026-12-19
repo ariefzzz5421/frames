@@ -100,39 +100,34 @@
       </div>
 
       <header class="shell" id="top">
-        <div class="utility micro">
-          <div class="utility-left"><span class="issue-mark">FF / 001</span><span>Independent interface journal</span></div>
-          <div class="utility-right"><button class="cmd-search-open" type="button" data-cmd-open aria-label="Search (Command K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button><span class="edition">Digital edition · 2026</span><a href="https://github.com/ariefzzz5421/Frontend-Frames" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
-        </div>
         <div class="masthead">
           <h1>Frontend<span>Frames.</span></h1>
-          <div class="mast-side"><span class="eyebrow micro">A collection by Ariefz</span><p>Eight worlds to open, move through, and learn from.</p><a href="#collection">Explore the issue ↓</a></div>
+          <button class="cmd-search-open" type="button" data-cmd-open aria-label="Search (Command K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button>
         </div>
-        <div class="deck micro"><p>Design studies · Interactive experiments · Copyable recreation briefs</p><span class="arrow" aria-hidden="true">↘</span></div>
       </header>
 
       <main class="shell" id="collection">
-        <div class="collection-head">
-          <div><p class="section-no micro">01 / The collection</p><h2>Inside this issue</h2></div>
-          <p>From a paper sea and a living myth to a wildlife archive and an AI runtime, every frame has its own scene, controls, and story.</p>
-        </div>
         <div class="collection-tools">
           <label class="collection-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="collection-search" type="search" placeholder="Search frames, tags, codes…" aria-label="Search the collection"></label>
+          <div class="filter-dropdowns">
+            <label class="filter-select"><span>Category</span><select id="cat-select" aria-label="Filter by category"><option value="all">All</option><option value="core">Core Sites</option><option value="animation">Animation</option><option value="components">Components</option><option value="loaders">Loaders</option><option value="custom">Custom</option></select></label>
+            <label class="filter-select"><span>Type</span><select id="tag-select" aria-label="Filter by type"><option value="all">All work</option><option value="interactive">Interactive</option><option value="3d">3D worlds</option><option value="editorial">Editorial</option></select></label>
+          </div>
           <div class="cat-chips" role="group" aria-label="Filter by category">
-            <button class="chip" type="button" data-catfilter="all" aria-pressed="true">All</button>
-            <button class="chip" type="button" data-catfilter="core" aria-pressed="false">Core Sites</button>
-            <button class="chip" type="button" data-catfilter="animation" aria-pressed="false">A · Animation</button>
-            <button class="chip" type="button" data-catfilter="components" aria-pressed="false">C · Components</button>
-            <button class="chip" type="button" data-catfilter="loaders" aria-pressed="false">L · Loaders</button>
-            <button class="chip" type="button" data-catfilter="custom" aria-pressed="false">Custom</button>
+            <button class="chip" type="button" data-catfilter="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>All</span></button>
+            <button class="chip" type="button" data-catfilter="core" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>Core Sites</span></button>
+            <button class="chip" type="button" data-catfilter="animation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5v-7Z"/></svg><span>Animation</span></button>
+            <button class="chip" type="button" data-catfilter="components" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Components</span></button>
+            <button class="chip" type="button" data-catfilter="loaders" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v4h-4"/></svg><span>Loaders</span></button>
+            <button class="chip" type="button" data-catfilter="custom" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Custom</span></button>
           </div>
         </div>
         <div class="filters" role="group" aria-label="Filter designs">
           <span class="filter-label micro"><span id="shown-count">08</span> designs / browse by type</span>
-          <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button>
-          <button class="filter" type="button" data-filter="interactive" aria-pressed="false">Interactive</button>
-          <button class="filter" type="button" data-filter="3d" aria-pressed="false">3D worlds</button>
-          <button class="filter" type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
+          <button class="filter" type="button" data-filter="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>All work</span></button>
+          <button class="filter" type="button" data-filter="interactive" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 7-6.5 1.5L9 18 5 3Z"/></svg><span>Interactive</span></button>
+          <button class="filter" type="button" data-filter="3d" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7 21 7.5v9L12 21.3 3 16.5v-9L12 2.7Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9.3"/></svg><span>3D worlds</span></button>
+          <button class="filter" type="button" data-filter="editorial" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h13"/></svg><span>Editorial</span></button>
         </div>
 
         <section class="stories" id="stories" aria-label="Design stories">
@@ -205,7 +200,7 @@
         <aside class="colophon" aria-label="About the collection"><div><p class="section-no micro">02 / Colophon</p><h2>Open the page.<br>Keep the idea.</h2></div><p>Frontend Frames is an evolving journal of interface experiments. Every design lives at its own route, and every card includes an independently written brief you can copy. Visual references are credited to <a href="https://motionsites.ai/" target="_blank" rel="noopener noreferrer">MotionSites AI © 2026</a>.</p></aside>
       </main>
 
-      <footer class="foot shell micro"><span>© 2026 FRONTEND FRAMES · CURATED BY ARIEFZ</span><span><a href="https://motionsites.ai/" target="_blank" rel="noopener noreferrer">DESIGN REFERENCE: MOTIONSITES AI ↗</a> · <a href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer">ARIEFZ.XYZ ↗</a></span></footer>
+      <footer class="foot shell micro"><span>© 2026 FRONTEND FRAMES</span></footer>
     </div>
   </div>
 

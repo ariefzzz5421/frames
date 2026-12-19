@@ -264,6 +264,8 @@
   const chips = [...document.querySelectorAll('[data-catfilter]')];
   const searchInput = document.querySelector('#collection-search');
   const shown = document.querySelector('#shown-count');
+  const catSelect = document.querySelector('#cat-select');
+  const tagSelect = document.querySelector('#tag-select');
   let activeTag = 'all', activeCat = 'all';
   function applyCollectionFilter() {
     const q = (searchInput?.value || '').trim().toLowerCase();
@@ -284,9 +286,18 @@
   function setCat(value) {
     activeCat = value;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.catfilter === value)));
+    if (catSelect) catSelect.value = value;
     applyCollectionFilter();
   }
   chips.forEach(chip => chip.addEventListener('click', () => setCat(chip.dataset.catfilter)));
+  catSelect?.addEventListener('change', () => setCat(catSelect.value));
+  function setTag(value) {
+    activeTag = value;
+    filters.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.filter === value)));
+    if (tagSelect) tagSelect.value = value;
+    applyCollectionFilter();
+  }
+  tagSelect?.addEventListener('change', () => setTag(tagSelect.value));
   searchInput?.addEventListener('input', applyCollectionFilter);
   const catParam = new URLSearchParams(location.search).get('cat');
   if (catParam && chips.some(c => c.dataset.catfilter === catParam)) setCat(catParam);
@@ -320,17 +331,7 @@
   const requests = new Map();
   let currentPrompt = '', promptVersion = 0, returnFocus = null;
 
-  filters.forEach(button => button.addEventListener('click', () => {
-    const value = button.dataset.filter;
-    let count = 0;
-    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-    stories.forEach(story => {
-      const visible = value === 'all' || story.dataset.tags.split(' ').includes(value);
-      story.hidden = !visible;
-      if (visible) count++;
-    });
-    shown.textContent = String(count).padStart(2, '0');
-  }));
+  filters.forEach(button => button.addEventListener('click', () => setTag(button.dataset.filter)));
 
   async function fetchPrompt(path) {
     if (!requests.has(path)) {
