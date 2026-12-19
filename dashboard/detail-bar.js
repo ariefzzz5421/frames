@@ -46,9 +46,11 @@
     .ff-prompt pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;
       font:12.5px/1.65 "JetBrains Mono",monospace;color:#c9d2e4}
     @media(max-width:560px){.ff-detail-bar .ff-name{display:none}.ff-detail-bar{border-radius:999px;width:max-content;max-width:96vw;flex-wrap:nowrap;gap:5px;padding:5px 6px 5px 10px}.ff-detail-bar .ff-badge{display:none}.ff-detail-bar button{min-height:30px;padding:0 9px;font-size:10px;letter-spacing:.04em}}
-    .ff-restore{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:2147483000;display:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(17,20,26,.85);color:#f4f2ec;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .ff-detail-bar .ff-full{display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;touch-action:manipulation}
+    .ff-detail-bar .ff-full svg,.ff-restore svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .ff-restore{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:2147483000;display:none;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(17,20,26,.85);color:#f4f2ec;cursor:pointer;touch-action:manipulation}
+    body.ff-fullview .ff-restore{display:grid;place-items:center}
     body.ff-fullview .ff-detail-bar,body.ff-fullview .ff-prompt{display:none!important}
-    body.ff-fullview .ff-restore{display:block}
   `;
   document.head.append(style);
 
@@ -61,7 +63,7 @@
     '<span class="ff-badge">CORE</span>' +
     '<button type="button" class="ff-bookmark" aria-pressed="false">Bookmark</button>' +
     '<button type="button" class="ff-prompt-toggle" aria-expanded="false">Recreation Prompt</button>' +
-    '<button type="button" class="ff-full">Full view</button>';
+    '<button type="button" class="ff-full" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>';
   bar.querySelector('.ff-name').textContent = name;
   document.body.append(bar);
 
@@ -92,7 +94,7 @@
   sync();
 
   const restore = document.createElement('button');
-  restore.type = 'button'; restore.className = 'ff-restore'; restore.textContent = 'Exit full view';
+  restore.type = 'button'; restore.className = 'ff-restore'; restore.setAttribute('aria-label','Exit full view'); restore.title = 'Exit full view'; restore.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
   document.body.append(restore);
   const setFull = on => {
     document.body.classList.toggle('ff-fullview', on);
