@@ -312,7 +312,7 @@
     document.querySelectorAll('#stories .story').forEach(story => {
       const cats = (story.dataset.cat || '').split(' ');
       const tags = (story.dataset.tags || '').split(' ');
-      const visible = (activeCat === 'all' || cats.includes(activeCat))
+      const visible = !cats.includes('animation') && (activeCat === 'all' || cats.includes(activeCat))
         && (activeTag === 'all' || tags.includes(activeTag))
         && (!q || story.textContent.toLowerCase().includes(q));
       story.hidden = !visible;
@@ -320,7 +320,8 @@
     });
     if (shown) shown.textContent = String(count).padStart(2, '0');
     const empty = document.querySelector('#collection-empty');
-    if (empty) { empty.hidden = count !== 0; empty.textContent = 'No frames match — clear the search or pick another category.'; }
+    if (empty) { empty.hidden = count !== 0; empty.classList.toggle('is-coming-soon', activeCat === 'animation');
+      empty.textContent = activeCat === 'animation' ? 'Coming soon' : 'No frames match — clear the search or pick another category.'; }
   }
   function setCat(value) {
     activeCat = value;

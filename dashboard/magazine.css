@@ -713,3 +713,6 @@ html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ea
 .tp-toggle--rocker{width:26px;height:34px;min-height:34px;top:6px;padding:2px 0;font-size:9px;gap:1px}
 .tp-toggle--keycap{box-shadow:0 2px 0 rgba(0,0,0,.45)}
 .tp-toggle--text{min-height:28px}
+
+/* Animation category: empty for now — Coming soon */
+.collection-empty.is-coming-soon{display:grid;place-items:center;min-height:240px;border:1px dashed var(--color-rule-strong);border-radius:16px;font-family:var(--font-display);font-size:clamp(2rem,7vw,3.4rem);font-weight:700;letter-spacing:-.01em}
