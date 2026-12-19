@@ -206,6 +206,7 @@
       actions.append(edit); body.append(actions);
       card.append(top, body);
       grid.append(card);
+      try { boxifySummary(card); } catch {}
     });
     try { applyCollectionFilter(); } catch {}
     document.querySelectorAll('#stories .story--custom .story-insight').forEach(i => { i.hidden = true; });
@@ -335,24 +336,32 @@
   if (catParam && chips.some(c => c.dataset.catfilter === catParam)) setCat(catParam);
   else applyCollectionFilter();
 
-  /* Progressive detail: summary first, insight on demand */
-  document.querySelectorAll('#stories .story').forEach(story => {
+  /* Summary in a boxed collapsible: click the Summary header for details */
+  function boxifySummary(story) {
+    const summary = story.querySelector('.story-summary');
+    if (!summary || story.querySelector('.story-summary-box')) return;
     const insight = story.querySelector('.story-insight');
-    const actions = story.querySelector('.story-actions');
-    if (!insight || !actions || story.querySelector('.insight-toggle')) return;
-    insight.hidden = true;
-    const toggle = document.createElement('button');
-    toggle.type = 'button'; toggle.className = 'insight-toggle micro';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = 'How to use';
-    toggle.addEventListener('click', () => {
-      const open = insight.hidden;
-      insight.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Hide usage' : 'How to use';
-    });
-    actions.before(toggle);
-  });
+    const box = document.createElement('div');
+    box.className = 'story-summary-box';
+    summary.before(box);
+    if (insight) {
+      insight.hidden = true;
+      const head = document.createElement('button');
+      head.type = 'button'; head.className = 'summary-head micro';
+      head.setAttribute('aria-expanded', 'false');
+      head.innerHTML = '<span>Summary</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      head.addEventListener('click', () => {
+        const open = insight.hidden;
+        insight.hidden = !open;
+        box.classList.toggle('is-open', open);
+        head.setAttribute('aria-expanded', String(open));
+      });
+      box.append(head);
+    }
+    box.append(summary);
+    if (insight) box.append(insight);
+  }
+  document.querySelectorAll('#stories .story').forEach(boxifySummary);
   const promptDialog = document.querySelector('#prompt-dialog');
   const promptText = document.querySelector('#prompt-text');
   const promptTitle = document.querySelector('#prompt-title');
