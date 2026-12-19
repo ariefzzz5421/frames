@@ -3,6 +3,7 @@
    Self-contained: no dependency on the design page's own styles. */
 (() => {
   'use strict';
+  if(new URLSearchParams(location.search).get('embed')==='1')return;
   const SITES = {
     'saltwake': ['01', 'Saltwake'],
     'lumora': ['02', 'Lumora'],

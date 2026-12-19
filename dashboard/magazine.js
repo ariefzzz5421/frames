@@ -1041,14 +1041,23 @@
         return '<button type="button" data-vf-mode="'+m+'" aria-pressed="'+(m==='desktop')+'" aria-label="'+m+' viewport">'+ICONS[m]+'<span>'+m[0].toUpperCase()+m.slice(1)+'</span></button>';
       }).join('')+'</div></div>'+
       '<div class="vf-bay"><div class="vf-stage">'+
-      '<span class="vf-island" aria-hidden="true"></span><span class="vf-status" aria-hidden="true">09:41</span>'+
+      '<div class="vf-statusbar" aria-hidden="true"><span class="vf-status">09:41</span><span class="vf-island"></span><span class="vf-signals">●●●</span></div>'+
+      '<div class="vf-slot"></div>'+
       '<span class="vf-cam" aria-hidden="true"></span><span class="vf-homebar" aria-hidden="true"></span>'+
       '</div></div>'+
       '<div class="vf-foot"><span class="vf-cmd"><span class="vf-cmd-full">$ ff view '+slug+' </span><span data-vf-cmd>--mode=desktop</span> · 60 FPS</span><span data-vf-scale>100%</span></div>';
     preview.replaceWith(shell);
-    var bay=shell.querySelector('.vf-bay'),stage=shell.querySelector('.vf-stage');
+    var bay=shell.querySelector('.vf-bay'),stage=shell.querySelector('.vf-stage'),slot=shell.querySelector('.vf-slot');
     var scaler=document.createElement('div');scaler.className='vf-scale';
-    scaler.append(preview);stage.append(scaler);
+    var embed=null;
+    if(preview.classList.contains('story-media')&&preview.getAttribute('href')){
+      embed=document.createElement('iframe');
+      embed.className='vf-embed';embed.title=title+' live preview';embed.loading='lazy';embed.scrolling='no';
+      embed.tabIndex=-1;embed.setAttribute('aria-hidden','true');
+      embed.src=preview.getAttribute('href')+'?embed=1';shell.classList.add('vf-shell--embed');
+      scaler.append(embed);
+    }else scaler.append(preview);
+    slot.append(scaler);
     /* True logical scaling: inner canvas is laid out at the real device
        size (1280x800 / 768x1024 / 390x844) and transform-scaled to fit
        the chassis, so each mode shows its genuine responsive layout. */
@@ -1061,12 +1070,17 @@
       else{tw=bw;th=bh;}
       tw=Math.round(tw);th=Math.round(th);
       stage.style.width=tw+'px';stage.style.height=th+'px';
+      var statusH=m==='phone'?24:0;
+      var bezel=m==='desktop'?2:10;var screenW=tw-bezel,screenH=th-bezel-statusH;
+      slot.style.width=screenW+'px';slot.style.height=screenH+'px';slot.style.left=(bezel/2)+'px';slot.style.top=(bezel/2+statusH)+'px';
       var lw=LOGICAL[m][0],lh=LOGICAL[m][1];
-      var s=Math.min(tw/lw,th/lh);
+      var s=Math.min(screenW/lw,screenH/lh);
+      var rw=Math.floor(lw*s),rh=Math.floor(lh*s);
       scaler.style.width=lw+'px';scaler.style.height=lh+'px';
-      scaler.style.left=Math.round((tw-lw*s)/2)+'px';
-      scaler.style.top=Math.round((th-lh*s)/2)+'px';
+      scaler.style.left=Math.round((screenW-rw)/2)+'px';
+      scaler.style.top=Math.round((screenH-rh)/2)+'px';
       scaler.style.transform='scale('+s+')';
+      if(embed){embed.style.width=lw+'px';embed.style.height=lh+'px';}
       scale.textContent=Math.round(s*100)+'%';
     }
     var ruler=shell.querySelector('[data-vf-ruler]'),dims=shell.querySelector('[data-vf-dims]'),

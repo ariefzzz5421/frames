@@ -5,6 +5,7 @@
    Indeterminate by design: no percentage is ever shown. */
 (() => {
   'use strict';
+  if(new URLSearchParams(location.search).get('embed')==='1'){var es=document.createElement('style');es.textContent='.ff-backbar{display:none!important}';document.head.append(es);return;}
   if (window.__ffRouteTransition) return;
   window.__ffRouteTransition = true;
 
