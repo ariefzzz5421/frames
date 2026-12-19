@@ -1063,7 +1063,7 @@
        the chassis, so each mode shows its genuine responsive layout. */
     var LOGICAL={desktop:[1280,800],tablet:[768,1024],phone:[390,844]};
     function fit(){
-      var bw=bay.clientWidth,bh=bay.clientHeight;if(bw<10||bh<10)return;
+      var bw=bay.clientWidth;if(bw<10)return;var vw=innerWidth,bh=shell.dataset.vp==='phone'?(vw>=900?510:vw>=640?460:400):shell.dataset.vp==='tablet'?(vw>=900?460:vw>=640?410:330):(vw>=900?370:vw>=640?310:218);
       var m=shell.dataset.vp,tw,th;
       if(m==='tablet'){var pad=bw<420?18:24;th=Math.min(bh-pad*2,(bw-pad*2)/.75);tw=th*.75;}
       else if(m==='phone'){var pp=16;th=Math.min(bh-pp*2,(bw-pp*2)/.4615);tw=th*.4615;}
@@ -1089,10 +1089,12 @@
       btn.addEventListener('click',function(e){
         e.preventDefault();e.stopPropagation();
         var m=btn.dataset.vfMode;
+        if(m===shell.dataset.vp)return;
+        slot.style.opacity='0';void slot.offsetHeight;
         shell.dataset.vp=m;
         shell.querySelectorAll('[data-vf-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
         ruler.textContent=MODES[m].ruler;dims.textContent=MODES[m].dims;
-        cmd.textContent='--mode='+MODES[m].cmd;fit();requestAnimationFrame(fit);setTimeout(fit,320);
+        cmd.textContent='--mode='+MODES[m].cmd;fit();requestAnimationFrame(function(){slot.style.opacity='1';});
       });
     });
     requestAnimationFrame(fit);
