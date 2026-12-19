@@ -154,12 +154,7 @@ main.shell{flex:1}
 .story-actions .prompt-action{color:var(--color-accent);border-color:var(--color-accent)}
 .story-actions .prompt-action:hover{background:var(--color-accent);color:var(--color-on-accent)}
 
-/* ————— Colophon + footer ————— */
-.colophon{margin-top:clamp(70px,9vw,140px);padding:26px 0 clamp(64px,7vw,110px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);border-top:4px double var(--color-rule-strong)}
-.colophon .section-no{color:var(--color-accent);margin:0 0 12px}
-.colophon h2{font-size:clamp(2.4rem,3.8vw,4.4rem);line-height:.98;margin:0}
-.colophon p{max-width:52ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.45;color:var(--color-muted);margin:0}
-.colophon a{color:var(--color-accent);text-decoration:underline;text-underline-offset:4px}
+/* Footer */
 .foot{border-top:1px solid var(--color-rule-strong);padding:20px 0 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;line-height:1.7;color:var(--color-muted)}
 .foot>span:last-child{text-align:right}
 .foot a{text-decoration:underline;text-underline-offset:3px;color:var(--color-ink)}
@@ -202,7 +197,6 @@ main.shell{flex:1}
   .collection-head p:last-child{max-width:48ch}
   .filters .filter-label{width:100%;margin-bottom:4px}
   .story h3,.story--lead h3,.story--wide h3{font-size:clamp(2.5rem,9vw,4.2rem)}
-  .colophon{grid-template-columns:minmax(0,1fr);gap:22px}
   .foot{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:28px}
   .foot>span:last-child{text-align:left}
   .prompt-foot{align-items:stretch;flex-direction:column}
