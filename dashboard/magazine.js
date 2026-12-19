@@ -41,16 +41,7 @@
     const vt = document.startViewTransition(() => applyTheme(next, true));
     vt.finished.finally(() => { delete root.dataset.themeFx; themeBusy = false; });
   }
-  function syncDefaultButtons() {
-    const current = getFx();
-    document.querySelectorAll('[data-theme-default]').forEach(b => {
-      const on = b.dataset.themeDefault === current;
-      b.setAttribute('aria-pressed', String(on));
-      b.textContent = on ? 'Default ✓' : 'Set as default';
-      b.classList.toggle('is-default', on);
-    });
-    if (themeToggle) themeToggle.title = 'Switch theme (' + current + ' transition)';
-  }
+  function syncDefaultButtons() { if (themeToggle) themeToggle.title = 'Switch theme (' + getFx() + ' transition)'; }
   themeToggle?.addEventListener('click', () => {
     themeToggle.classList.remove('is-spinning'); void themeToggle.offsetWidth;
     themeToggle.classList.add('is-spinning');
@@ -743,18 +734,6 @@
     setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 1250);
   }));
 
-  /* Themes: Try on site previews the fx; Set as default makes the
-     navbar toggle use it everywhere (stored on device). */
-  document.querySelectorAll('[data-theme-try]').forEach(btn => {
-    btn.addEventListener('click', () => runThemeFx(btn.dataset.themeTry, btn));
-    const def = document.createElement('button');
-    def.type = 'button'; def.className = 'theme-default';
-    def.dataset.themeDefault = btn.dataset.themeTry;
-    def.setAttribute('aria-pressed', 'false');
-    def.textContent = 'Set as default';
-    def.addEventListener('click', () => setFx(def.dataset.themeDefault));
-    btn.after(def);
-  });
   syncDefaultButtons();
 })();
 
