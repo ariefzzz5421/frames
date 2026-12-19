@@ -34,7 +34,7 @@
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search icons…" autocomplete="off"></label>
     <div class="cats" id="cats" role="group" aria-label="Categories"></div>
     <div class="config-wrap">
-      <button class="config-btn" id="config-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="config-pop">
+      <button class="config-btn" id="config-btn" type="button" aria-expanded="false" aria-controls="config-pop">
         <span class="config-title">Configure</span>
         <span class="config-summary"><span class="config-swatch" id="config-swatch" aria-hidden="true"></span><span id="config-color-label">Theme color</span><span class="config-dot" aria-hidden="true">·</span><span id="config-bg-label">Preview Sheet</span></span>
         <span class="config-chev" aria-hidden="true">▾</span>
@@ -42,7 +42,16 @@
       <div class="config-pop" id="config-pop" hidden>
         <div class="config-row">
           <span class="config-label" id="config-color-name">Color</span>
-          <span class="config-color-ctl"><input id="color" type="color" value="#2f5bff" aria-labelledby="config-color-name"><button id="color-reset" type="button">Theme</button></span>
+          <span class="config-swatches" role="group" aria-label="Color swatches">
+            <button type="button" class="swatch is-theme" data-color="" aria-label="Theme color" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#111318" style="--sw:#111318" aria-label="Ink" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#2f5bff" style="--sw:#2f5bff" aria-label="Cobalt" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#059669" style="--sw:#059669" aria-label="Emerald" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#d97706" style="--sw:#d97706" aria-label="Amber" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#e11d48" style="--sw:#e11d48" aria-label="Rose" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#7c3aed" style="--sw:#7c3aed" aria-label="Violet" aria-pressed="false"></button>
+            <label class="swatch swatch-custom" aria-label="Custom color"><input id="color" type="color" value="#2f5bff" aria-labelledby="config-color-name"></label>
+          </span>
         </div>
         <div class="config-row">
           <span class="config-label">Preview</span>

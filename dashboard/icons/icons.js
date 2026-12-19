@@ -109,15 +109,22 @@ function syncConfigSummary(){
   $('#config-swatch').style.background=state.color||'var(--color-accent)';
   $('#config-color-label').textContent=state.color?state.color.toUpperCase():'Theme color';
   $('#config-bg-label').textContent='Preview '+state.bg[0].toUpperCase()+state.bg.slice(1);
+  document.querySelectorAll('.config-swatches .swatch[data-color]').forEach(s=>s.setAttribute('aria-pressed',String((s.dataset.color||null)===(state.color||null))));
 }
 function setConfigOpen(open){
-  $('#config-pop').hidden=!open;
+  const pop=$('#config-pop');
+  pop.hidden=false;
+  requestAnimationFrame(()=>pop.classList.toggle('open',open));
+  if(!open)setTimeout(()=>{if(!pop.classList.contains('open'))pop.hidden=true;},260);
   $('#config-btn').setAttribute('aria-expanded',String(open));
 }
-$('#config-btn').addEventListener('click',()=>setConfigOpen($('#config-pop').hidden));
-document.addEventListener('click',e=>{if(!e.target.closest('.config-wrap'))setConfigOpen(false);});
+$('#config-btn').addEventListener('click',()=>setConfigOpen($('#config-btn').getAttribute('aria-expanded')!=='true'));
 $('#color').addEventListener('input',e=>{state.color=e.target.value;syncConfigSummary();refresh();});
-$('#color-reset').addEventListener('click',()=>{state.color=null;syncConfigSummary();refresh();});
+document.querySelectorAll('.config-swatches .swatch[data-color]').forEach(s=>s.addEventListener('click',()=>{
+  state.color=s.dataset.color||null;
+  if(state.color)$('#color').value=state.color;
+  syncConfigSummary();refresh();
+}));
 document.querySelectorAll('#bg-seg button').forEach(b=>b.addEventListener('click',()=>{
   state.bg=b.dataset.bg;
   document.querySelectorAll('#bg-seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
