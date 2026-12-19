@@ -697,3 +697,19 @@ html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ea
 }
 /* Floating-corner toggle: fit inside the mini header, clear of its border */
 .tp-toggle--corner{width:30px;height:30px;min-height:30px;top:9px;right:12px;padding:0;font-size:13px;box-sizing:border-box}
+
+/* Themes toggles: smaller, vertically centered on the mini header row.
+   Header geometry: site padding-top 14 + brand 18 tall (center 23) +
+   nav padding-bottom 9 + 1px border at y=41. A 28px toggle at top:9
+   centers at 23 and ends at 37 — 4px clear of the border line. */
+.tp-toggle{top:9px;right:12px;height:28px;min-height:28px;padding:0 10px;font-size:10px;box-sizing:border-box;touch-action:manipulation}
+.tp-toggle--pill{width:50px;padding:0 3px;text-align:left}
+.tp-toggle--pill .tt-thumb{width:20px;height:20px;font-size:10px}
+.theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(22px)}
+.tp-toggle--circle,.tp-toggle--orbital,.tp-toggle--corner,.tp-toggle--aperture{width:28px;height:28px;min-height:28px;padding:0;font-size:13px}
+.tp-toggle--orbital{box-shadow:0 0 0 3px rgba(125,166,255,.18),0 0 12px rgba(125,166,255,.4)}
+.tp-toggle--segmented,.tp-toggle--glass{padding:2px;align-items:center}
+.tp-toggle--segmented b{padding:4px 7px}
+.tp-toggle--rocker{width:26px;height:34px;min-height:34px;top:6px;padding:2px 0;font-size:9px;gap:1px}
+.tp-toggle--keycap{box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.tp-toggle--text{min-height:28px}
