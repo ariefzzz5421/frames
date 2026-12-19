@@ -342,7 +342,6 @@ html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction
 
 /* ————— Origin badges ————— */
 .origin-badge{flex:none;font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:.14em;padding:2px 7px;border:1px solid var(--color-rule-strong);border-radius:999px;color:var(--color-muted);white-space:nowrap}
-.origin-badge--core{color:var(--color-accent);border-color:var(--color-accent)}
 .origin-badge--custom{color:var(--color-on-accent,#fff);background:var(--color-accent);border-color:var(--color-accent)}
 .nav-item .origin-badge{margin-left:auto;font-size:.52rem;padding:1px 5px}
 .anim-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}

@@ -469,14 +469,14 @@
     splash: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
   };
   const CATALOG = [
-    { code: '01', name: 'Saltwake', icon: 'saltwake', cat: 'Core Sites', badge: 'CORE', href: 'designs/saltwake/' },
-    { code: '02', name: 'Lumora', icon: 'lumora', cat: 'Core Sites', badge: 'CORE', href: 'designs/lumora/' },
-    { code: '03', name: 'Phoenix Ignis', icon: 'phoenix', cat: 'Core Sites', badge: 'CORE', href: 'designs/phoenix-ignis/' },
-    { code: '04', name: '3D Portfolio', icon: 'portfolio3d', cat: 'Core Sites', badge: 'CORE', href: 'designs/3d-portfolio/' },
-    { code: '05', name: 'Orvante', icon: 'orvante', cat: 'Core Sites', badge: 'CORE', href: 'designs/orvante/' },
-    { code: '06', name: 'Leon Vasari', icon: 'leon', cat: 'Core Sites', badge: 'CORE', href: 'designs/leon-vasari/' },
-    { code: '07', name: 'Nature Portfolio', icon: 'nature', cat: 'Core Sites', badge: 'CORE', href: 'designs/nature-portfolio/' },
-    { code: '08', name: 'AI Runtime', icon: 'ai', cat: 'Core Sites', badge: 'CORE', href: 'designs/ai-runtime/' },
+    { code: '01', name: 'Saltwake', icon: 'saltwake', cat: 'Core Sites', href: 'designs/saltwake/' },
+    { code: '02', name: 'Lumora', icon: 'lumora', cat: 'Core Sites', href: 'designs/lumora/' },
+    { code: '03', name: 'Phoenix Ignis', icon: 'phoenix', cat: 'Core Sites', href: 'designs/phoenix-ignis/' },
+    { code: '04', name: '3D Portfolio', icon: 'portfolio3d', cat: 'Core Sites', href: 'designs/3d-portfolio/' },
+    { code: '05', name: 'Orvante', icon: 'orvante', cat: 'Core Sites', href: 'designs/orvante/' },
+    { code: '06', name: 'Leon Vasari', icon: 'leon', cat: 'Core Sites', href: 'designs/leon-vasari/' },
+    { code: '07', name: 'Nature Portfolio', icon: 'nature', cat: 'Core Sites', href: 'designs/nature-portfolio/' },
+    { code: '08', name: 'AI Runtime', icon: 'ai', cat: 'Core Sites', href: 'designs/ai-runtime/' },
     { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', href: 'animation/#a1' },
     { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', href: 'animation/#a2' },
     { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', href: 'animation/#a3' },
@@ -508,12 +508,6 @@
     cat.className = 'cmd-cat micro';
     cat.textContent = item.cat;
     a.append(code, name, cat);
-    if (item.badge) {
-      const b = document.createElement('span');
-      b.className = 'origin-badge origin-badge--core';
-      b.textContent = item.badge;
-      a.append(b);
-    }
     return a;
   }
   function cmdRender(query) {

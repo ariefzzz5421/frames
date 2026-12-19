@@ -1,5 +1,5 @@
 /* Frontend Frames · detail header bar for Core Site pages
-   Code + title + CORE badge + Bookmark + Recreation Prompt (Copy Prompt).
+   Code + title + Bookmark + Recreation Prompt (Copy Prompt).
    Self-contained: no dependency on the design page's own styles. */
 (() => {
   'use strict';
@@ -28,8 +28,6 @@
       font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(10px)}
     .ff-detail-bar .ff-code{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;color:#7aa2f7}
     .ff-detail-bar .ff-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ff-detail-bar .ff-badge{flex:none;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.14em;
-      padding:2px 7px;border:1px solid #7aa2f7;border-radius:999px;color:#7aa2f7}
     .ff-detail-bar button{flex:none;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
       background:transparent;color:#f4f2ec;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
     .ff-detail-bar button:hover{border-color:#7aa2f7;color:#7aa2f7}
@@ -45,7 +43,7 @@
       color:#7aa2f7;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
     .ff-prompt pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;
       font:12.5px/1.65 "JetBrains Mono",monospace;color:#c9d2e4}
-    @media(max-width:560px){.ff-detail-bar .ff-name{display:none}.ff-detail-bar{border-radius:999px;width:max-content;max-width:96vw;flex-wrap:nowrap;gap:5px;padding:5px 6px 5px 10px}.ff-detail-bar .ff-badge{display:none}.ff-detail-bar button{min-height:30px;padding:0 9px;font-size:10px;letter-spacing:.04em}}
+    @media(max-width:560px){.ff-detail-bar .ff-name{display:none}.ff-detail-bar{border-radius:999px;width:max-content;max-width:96vw;flex-wrap:nowrap;gap:5px;padding:5px 6px 5px 10px}.ff-detail-bar button{min-height:30px;padding:0 9px;font-size:10px;letter-spacing:.04em}}
     .ff-detail-bar .ff-full{display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;touch-action:manipulation}
     .ff-detail-bar .ff-full svg,.ff-restore svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .ff-restore{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:2147483000;display:none;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(17,20,26,.85);color:#f4f2ec;cursor:pointer;touch-action:manipulation}
@@ -60,7 +58,6 @@
   bar.innerHTML =
     '<span class="ff-code">' + code + '</span>' +
     '<span class="ff-name"></span>' +
-    '<span class="ff-badge">CORE</span>' +
     '<button type="button" class="ff-bookmark" aria-pressed="false">Bookmark</button>' +
     '<button type="button" class="ff-prompt-toggle" aria-expanded="false">Recreation Prompt</button>' +
     '<button type="button" class="ff-full" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>';
