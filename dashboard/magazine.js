@@ -42,8 +42,6 @@
   }
   function syncDefaultButtons() { if (themeToggle) themeToggle.title = 'Switch theme (' + getFx() + ' transition)'; }
   themeToggle?.addEventListener('click', () => {
-    themeToggle.classList.remove('is-spinning'); void themeToggle.offsetWidth;
-    themeToggle.classList.add('is-spinning');
     runThemeFx(getFx(), themeToggle);
   });
   systemTheme.addEventListener?.('change', event => { if (!themeOverride) applyTheme(event.matches ? 'dark' : 'light'); });
