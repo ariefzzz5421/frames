@@ -909,3 +909,33 @@ html{scroll-behavior:smooth}
 .filter-dropdowns{order:2;margin-left:0}
 .chip{scroll-margin-inline:16px}
 }
+
+/* Theme previews: bigger toggles, clear of mini header border (logical-viewport scale) */
+.tp-site{padding:48px}
+.tp-nav{min-height:170px;align-items:center;padding-bottom:0}
+.tp-brand{font-size:42px;gap:18px}.tp-brand svg{width:64px;height:64px}
+.tp-toggle{right:48px;top:44px;min-height:104px;padding:0 44px;font-size:34px;border-width:2px}
+.tp-toggle--pill{width:220px}.tp-toggle--pill .tt-thumb{width:76px;height:76px;font-size:36px}
+.theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(104px)}
+.tp-toggle--circle,.tp-toggle--orbital,.tp-toggle--corner,.tp-toggle--aperture{width:120px;height:120px;font-size:48px}
+.tp-toggle--segmented b{padding:28px 34px}
+.tp-toggle--rocker{width:120px;height:150px;top:34px}
+.tp-toggle--corner{top:44px}
+.vf-shell[data-vp="tablet"] .tp-site{padding:32px}
+.vf-shell[data-vp="tablet"] .tp-nav{min-height:124px}
+.vf-shell[data-vp="tablet"] .tp-brand{font-size:30px}.vf-shell[data-vp="tablet"] .tp-brand svg{width:46px;height:46px}
+.vf-shell[data-vp="tablet"] .tp-toggle{right:32px;top:30px;min-height:76px;padding:0 30px;font-size:24px}
+.vf-shell[data-vp="tablet"] .tp-toggle--pill{width:164px}.vf-shell[data-vp="tablet"] .tp-toggle--pill .tt-thumb{width:56px;height:56px}
+.vf-shell[data-vp="tablet"] .theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(76px)}
+.vf-shell[data-vp="tablet"] .tp-toggle--circle,.vf-shell[data-vp="tablet"] .tp-toggle--orbital,.vf-shell[data-vp="tablet"] .tp-toggle--corner,.vf-shell[data-vp="tablet"] .tp-toggle--aperture{width:88px;height:88px;font-size:36px}
+.vf-shell[data-vp="tablet"] .tp-toggle--segmented b{padding:20px 24px}
+.vf-shell[data-vp="tablet"] .tp-toggle--rocker{width:88px;height:112px;top:22px}
+.vf-shell[data-vp="phone"] .tp-site{padding:14px 16px}
+.vf-shell[data-vp="phone"] .tp-nav{min-height:72px}
+.vf-shell[data-vp="phone"] .tp-brand{font-size:14px;gap:6px}.vf-shell[data-vp="phone"] .tp-brand svg{width:22px;height:22px}
+.vf-shell[data-vp="phone"] .tp-toggle{right:16px;top:12px;min-height:48px;padding:0 16px;font-size:13px;border-width:1px}
+.vf-shell[data-vp="phone"] .tp-toggle--pill{width:82px}.vf-shell[data-vp="phone"] .tp-toggle--pill .tt-thumb{width:34px;height:34px;font-size:16px}
+.vf-shell[data-vp="phone"] .theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(32px)}
+.vf-shell[data-vp="phone"] .tp-toggle--circle,.vf-shell[data-vp="phone"] .tp-toggle--orbital,.vf-shell[data-vp="phone"] .tp-toggle--corner,.vf-shell[data-vp="phone"] .tp-toggle--aperture{width:52px;height:52px;font-size:20px}
+.vf-shell[data-vp="phone"] .tp-toggle--segmented b{padding:10px 12px}
+.vf-shell[data-vp="phone"] .tp-toggle--rocker{width:52px;height:64px;top:10px}
