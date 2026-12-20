@@ -90,7 +90,14 @@ function centerFor(x){
     default: return wrap(lockup);
   }
 }
-const mini=`<div class="intro-mini" aria-hidden="true"><div class="intro-mini-nav"><span class="intro-mini-brand">${mark()}<b>Frontend Frames</b></span><span>Collection&nbsp;&nbsp;Themes&nbsp;&nbsp;Icons</span></div><p class="intro-mini-kicker">INTERFACE MAGAZINE</p><h4>Frames in<br><em>motion.</em></h4><p class="intro-mini-sub">A living archive of interface studies.</p><div class="intro-mini-cards"><i></i><i></i></div></div>`;
+const mini=`<div class="intro-mini" aria-hidden="true">
+  <div class="intro-mini-nav"><span class="intro-mini-brand">${mark()}<b>Frontend Frames</b></span><span class="intro-mini-links">Collection&nbsp;&nbsp;Animation&nbsp;&nbsp;Components&nbsp;&nbsp;Icons</span><span class="intro-mini-search">⌘K&nbsp; Search</span></div>
+  <div class="intro-mini-hero">
+    <div class="intro-mini-copy"><p class="intro-mini-kicker">INTERFACE MAGAZINE · ISSUE 01</p><h4>Frames in<br><em>motion.</em></h4><p class="intro-mini-sub">A living archive of interface studies — intros, loaders, themes and components, each one playable.</p><div class="intro-mini-cta"><span class="is-solid">Explore collection</span><span>View briefs</span></div></div>
+    <figure class="intro-mini-feature"><div class="intro-mini-feature-art"><span class="intro-mini-feature-mark">${mark('intro-mark intro-mark--large')}</span><b>Intro<br>Frames.</b></div><figcaption><span>I01 / Shutters</span><span>50 studies</span></figcaption></figure>
+  </div>
+  <div class="intro-mini-cards"><article><small>ANIMATION</small><b>Slot Odometer</b><span>A1 · Typography</span></article><article><small>COMPONENTS</small><b>Paper Receipt</b><span>C1 · Interactive</span></article><article><small>ICONS</small><b>610 glyphs</b><span>Search · Copy · Tray</span></article></div>
+</div>`;
 const panelCounts={'panels-up':5,'panels-fold':8,'panels-split':2,'panels-edges':4,'panels-diagonal':6,'panels-zipper':10,'panels-letterbox':2,'panels-corners':4};
 const gridCounts={'grid-wave':24,'grid-columns':6,'grid-checker':24,'grid-mosaic':20,'grid-blueprint':24,'grid-pixels':24};
 const overlay=x=>{
@@ -98,7 +105,7 @@ const overlay=x=>{
   const tiles=gridCounts[x.pattern]||0;
   return `<div class="intro-overlay" aria-hidden="true">${panels?`<div class="intro-panels">${'<i></i>'.repeat(panels)}</div>`:''}${tiles?`<div class="intro-grid">${'<i></i>'.repeat(tiles)}</div>`:''}<div class="intro-shape"></div>${centerFor(x)}</div>`;
 };
-function stage(x,extra=''){return `<div class="intro-preview intro-${x.id.toLowerCase()} pat-${x.pattern} ${extra}" data-intro-stage="${x.id}" data-intro-pattern="${x.pattern}" style="--dur:${x.dur}s;--ease:${x.ease}" role="img" aria-label="Playable preview of ${esc(x.name)}">${mini}${overlay(x)}</div>`}
+function stage(x,extra='',transparent=false){return `<div class="intro-preview intro-${x.id.toLowerCase()} pat-${x.pattern} ${extra}" data-intro-stage="${x.id}" data-intro-pattern="${x.pattern}" style="--dur:${x.dur}s;--ease:${x.ease}" role="img" aria-label="Playable preview of ${esc(x.name)}">${transparent?'':mini}${overlay(x)}</div>`}
 const stories=document.querySelector('#stories');
 if(stories){
   const frag=document.createDocumentFragment();
@@ -172,9 +179,9 @@ function play(stageEl){
 }
 function openFull(x,capture=false){
   document.querySelector('.intro-full')?.remove();
-  const wrap=document.createElement('div');wrap.className='intro-full'+(capture?' is-capture':'');
+  const wrap=document.createElement('div');wrap.className='intro-full'+(capture?' is-capture':' is-transparent');
   wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label',x.name+' intro preview');
-  wrap.innerHTML=stage(x,'intro-preview--full')+(capture?'':'<button type="button" class="intro-skip">Skip ↵</button>');
+  wrap.innerHTML=stage(x,'intro-preview--full',!capture)+(capture?'':'<button type="button" class="intro-skip">Skip ↵</button>');
   document.body.append(wrap);document.body.style.overflow='hidden';
   const st=wrap.querySelector('[data-intro-stage]');
   requestAnimationFrame(()=>play(st));

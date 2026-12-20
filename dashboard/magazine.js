@@ -1100,7 +1100,7 @@
     phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>'
   };
   document.querySelectorAll('#stories .story').forEach(function(card){
-    var preview=card.querySelector(':scope > .story-media, :scope > .theme-preview, :scope > .loader-preview');
+    var preview=card.querySelector(':scope > .story-media, :scope > .theme-preview, :scope > .loader-preview, :scope > .intro-preview');
     if(!preview||preview.closest('.vf-shell'))return;
     var title=(card.querySelector('h3')||{}).textContent||'frame';
     var slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
