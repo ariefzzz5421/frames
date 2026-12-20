@@ -901,3 +901,11 @@ html{scroll-behavior:smooth}
 .story-body .story-kicker{padding-right:52px}
 .story-body h3{padding-right:52px}
 @media(max-width:640px){.story-body .bookmark-btn,.story--wide .story-body .bookmark-btn{top:14px;right:16px}}
+
+/* Phone filter: wrap chips so selected pill is never cut by horizontal scroll */
+@media(max-width:640px){
+.collection-tools{flex-wrap:wrap;align-items:flex-start}
+.cat-chips{order:1;flex:1 1 100%;flex-wrap:wrap;overflow:visible;padding:2px}
+.filter-dropdowns{order:2;margin-left:0}
+.chip{scroll-margin-inline:16px}
+}
