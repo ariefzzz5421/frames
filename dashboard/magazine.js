@@ -704,7 +704,7 @@
   document.querySelectorAll('[data-theme-try]').forEach(btn =>
     btn.addEventListener('click', () => runThemeFx(btn.dataset.themeTry, btn)));
 
-  /* Loaders: realistic inline previews, play/pause toggle, capture, Try on site */
+  /* Loaders: clean black inline previews, Try on site */
   const loaderArt = slug => ({
     segmented:'<div class="lp-loader lp-segmented-art" data-seg><div class="lp-seg-head"><span class="lp-seg-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><rect x="8" y="3" width="13" height="13" rx="2"/><circle cx="17.5" cy="6.5" r="1.6" class="lp-seg-dot"/></svg></span><b>Uploading…</b><strong data-seg-pct>0%</strong></div><div class="lp-seg-track"><i data-seg-fill></i><em data-seg-head></em></div><small data-seg-stage>Reading files</small></div>',
     matrix:'<div class="lp-loader lp-matrix-art">'+'<i></i>'.repeat(9)+'</div>',
@@ -737,8 +737,21 @@
     tornado:'<div class="lp-loader lp-tornado-art"><i></i><i></i><i></i><i></i><i></i></div>',
     check:'<div class="lp-loader lp-check-art"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-16"/></svg></div>'
   })[slug] || '';
-  document.querySelectorAll('.loader-preview').forEach(preview => { preview.innerHTML = loaderArt(preview.dataset.loader); });
-  /* Segmented + Counter: percent number, fill and head dot share one eased value */
+  /* Loader lifecycle: one complete cycle -> settled hold -> clean repeat.
+     Animations are paused by CSS until .is-cycling is present, and each repeat
+     remounts fresh art so no loader restarts mid-cycle or jumps from a
+     half-finished state. Only visible previews run. */
+  const LOADER_CYCLE_MS={
+    matrix:1700,skeleton:1500,orbital:1700,shutter:5100,counter:2800,ring:1000,
+    dots:1300,bars:1500,pulse:2100,ripple:2300,helix:2100,cube:3400,flip:1600,
+    blob:3600,typing:1600,radar:2000,hourglass:2400,pendulum:3200,gear:2800,
+    ecg:2000,infinity:1800,triangle:2000,hexagon:1700,sine:1200,domino:2400,
+    stairs:2200,atom:2600,tornado:2600,check:2300,segmented:2800
+  };
+  const LOADER_SETTLED_HOLD=1500;
+  const loaderReduced=matchMedia('(prefers-reduced-motion: reduce)');
+  /* Segmented + Counter: percent, fill and head share one eased value, run once
+     to 100 and hold; the lifecycle above owns any repeat. */
   const segStages=[[25,'Reading files'],[55,'Compressing media'],[85,'Uploading to library'],[100,'Refreshing library'],[101,'Complete']];
   function runProgress(root){
     if(root._raf) return;
@@ -749,29 +762,77 @@
     if(!pct||!fill) return;
     const set=v=>{ pct.textContent=Math.round(v)+'%'; fill.style.width=v+'%'; if(head) head.style.left=v+'%';
       if(stage) stage.textContent=segStages.find(([lim])=>v<lim)[1]; };
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ set(root.hasAttribute('data-seg')?89:72); return; }
-    const DUR=2800,HOLD=750,CYCLE=DUR+HOLD; let t0=null;
+    set(0);
+    if(loaderReduced.matches){ set(root.hasAttribute('data-seg')?89:72); return; }
+    const DUR=2800; let t0=null;
     const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     const tick=ts=>{ if(!root.isConnected){root._raf=null;return;}
-      if(t0===null)t0=ts; const el=(ts-t0)%CYCLE;
-      set(el>=DUR?100:ease(el/DUR)*100);
-      root._raf=requestAnimationFrame(tick); };
+      if(t0===null)t0=ts;
+      const raw=Math.min(1,(ts-t0)/DUR);
+      set(raw>=1?100:ease(raw)*100);
+      root._raf=raw<1?requestAnimationFrame(tick):null; };
     root._raf=requestAnimationFrame(tick);
   }
-  function stopProgress(root){ if(root._raf){cancelAnimationFrame(root._raf);root._raf=null;} }
-  const progressIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?runProgress(e.target):stopProgress(e.target)),{threshold:.25}):null;
-  function watchProgress(scope){ scope.querySelectorAll('[data-seg],[data-count]').forEach(el=>progressIO?progressIO.observe(el):runProgress(el)); }
-  watchProgress(document);
+  function stopProgress(scope){
+    scope.querySelectorAll('[data-seg],[data-count]').forEach(el=>{
+      if(el._raf){cancelAnimationFrame(el._raf);el._raf=null;}
+    });
+  }
+  function mountLoaderArt(preview){
+    stopProgress(preview);
+    preview.innerHTML=loaderArt(preview.dataset.loader);
+    preview.querySelectorAll('[data-seg],[data-count]').forEach(runProgress);
+  }
+  const visibleLoaders=new Set();
+  function stopLoaderCycle(preview){
+    clearTimeout(preview._loaderTimer);preview._loaderTimer=null;
+    preview.classList.remove('is-cycling');
+  }
+  function scheduleLoaderCycle(preview,initialDelay=0){
+    stopLoaderCycle(preview);
+    if(loaderReduced.matches||document.hidden||!visibleLoaders.has(preview))return;
+    const cycle=LOADER_CYCLE_MS[preview.dataset.loader]||1800;
+    preview._loaderTimer=setTimeout(function runCycle(){
+      if(!visibleLoaders.has(preview)||document.hidden)return;
+      mountLoaderArt(preview);
+      preview.classList.add('is-cycling');
+      preview._loaderTimer=setTimeout(()=>{
+        preview.classList.remove('is-cycling');
+        preview._loaderTimer=setTimeout(runCycle,LOADER_SETTLED_HOLD);
+      },cycle);
+    },initialDelay);
+  }
+  const loaderPreviews=[...document.querySelectorAll('.loader-preview')];
+  loaderPreviews.forEach(preview=>mountLoaderArt(preview));
+  if('IntersectionObserver' in window&&!loaderReduced.matches){
+    const loaderIO=new IntersectionObserver(es=>es.forEach(en=>{
+      if(en.isIntersecting){
+        visibleLoaders.add(en.target);
+        scheduleLoaderCycle(en.target,(loaderPreviews.indexOf(en.target)%4)*160);
+      }else{
+        visibleLoaders.delete(en.target);
+        stopLoaderCycle(en.target);
+      }
+    }),{threshold:.35});
+    loaderPreviews.forEach(preview=>loaderIO.observe(preview));
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden)visibleLoaders.forEach(stopLoaderCycle);
+      else visibleLoaders.forEach((preview,i)=>scheduleLoaderCycle(preview,(i%4)*160));
+    });
+  }
   document.querySelectorAll('[data-loader-try]').forEach(btn=>btn.addEventListener('click',()=>{
     document.querySelector('.loader-try-overlay')?.remove();
-    const overlay=document.createElement('div');overlay.className='loader-try-overlay';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Loader preview running. Click to skip.');
-    overlay.innerHTML=loaderArt(btn.dataset.loaderTry)+'<small>Click to skip</small>';
-    watchProgress(overlay);
+    const slug=btn.dataset.loaderTry;
+    const overlay=document.createElement('div');overlay.className='loader-try-overlay is-cycling';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Loader preview running. Click to skip.');
+    overlay.innerHTML=loaderArt(slug)+'<small>Click to skip</small>';
+    overlay.querySelectorAll('[data-seg],[data-count]').forEach(runProgress);
     document.body.append(overlay);
-    const done=()=>overlay.remove();overlay.addEventListener('click',done);
-    setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 1250);
+    let done=false;
+    const finish=()=>{if(done)return;done=true;stopProgress(overlay);overlay.remove();};
+    overlay.addEventListener('click',finish);
+    /* Try on site also finishes cleanly before closing. */
+    setTimeout(finish, loaderReduced.matches ? 250 : (LOADER_CYCLE_MS[slug]||1800)+650);
   }));
-
 
   /* Unified lower action bar: Copy Brief (primary) · Try/Explore · View ↗.
      Existing Try/Explore nodes and the brief-dialog node keep their handlers. */
