@@ -208,3 +208,9 @@
 .intro-full.is-transparent{background:transparent;pointer-events:none}
 .intro-full.is-transparent .intro-preview--full{background:transparent;border:0}
 .intro-full.is-transparent .intro-skip{pointer-events:auto}
+
+
+/* Filter pills: wrap instead of cutting off at the edge */
+.intro-tools-row{flex-wrap:wrap;overflow:visible}
+.intro-tools-row>*{flex:none}
+@media(max-width:640px){.intro-tools-row{gap:7px}.intro-tools-row .chip{padding:8px 13px}}
