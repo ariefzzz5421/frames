@@ -299,3 +299,51 @@ body.is-theme-buttons .controls{border-bottom:1px solid var(--color-rule)}
 .search-hit-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .search-hit-cat{flex:none;color:var(--color-muted);font:11px/1 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.06em}
 .search-none{padding:14px;color:var(--color-muted);font-size:14px}
+
+/* Theme Buttons split/gradient fill audit: fills reach the outer edge exactly.
+   Backgrounds are sized from the border box (not the padding box), hard stops
+   sit on the true 50% seam, and filled designs carry no translucent border
+   ring eating into the fill. */
+.tb-stage .tb-btn{background-origin:border-box;background-clip:border-box;background-size:100% 100%;background-repeat:no-repeat}
+.tb-stage .tb--circle,.tb-stage .tb--corner,.tb-stage .tb--half,.tb-stage .tb--phase,
+.tb-stage .tb--eclipse,.tb-stage .tb--square,.tb-stage .tb--dot,.tb-stage .tb--sunset,
+.tb-stage .tb--aurora,.tb-stage .tb--candy,.tb-stage .tb--gold,.tb-stage .tb--ocean,
+.tb-stage .tb--forest,.tb-stage .tb--split,.tb-stage .tb--yinyang,.tb-stage .tb--diagsquare,
+.tb-stage .tb--diamond,.tb-stage .tb--horizon,.tb-stage .tb--tide,.tb-stage .tb--arch,
+.tb-stage .tb--prism,.tb-stage .tb--aperture,.tb-stage .tb--burst,.tb-stage .tb--lantern,
+.tb-stage .tb--bulb,.tb-stage .tb--terminal{border:0}
+/* TB09 Half Circle: exact vertical 50/50 disc, rotates half a turn per toggle */
+.tb--half{background:linear-gradient(90deg,#f5f5f7 0 50%,#111318 50% 100%);color:#2f5bff;box-shadow:0 0 0 1px rgba(127,140,165,.45);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.tb--half .tb-ico{display:grid;place-items:center;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.tb-stage[data-mode="light"] .tb--half{transform:rotate(180deg)}
+.tb-stage[data-mode="light"] .tb--half .tb-ico{transform:rotate(-180deg)}
+.tb--half:active{transform:scale(.94)}
+.tb-stage[data-mode="light"] .tb--half:active{transform:rotate(180deg) scale(.94)}
+/* TB31 Split Pill: two exact halves, one occupant centered in each half */
+.tb--split{display:grid;grid-template-columns:1fr 1fr;width:112px;padding:0;gap:0;overflow:hidden;background:linear-gradient(90deg,#f6f5f1 0 50%,#111318 50% 100%);box-shadow:0 0 0 1px rgba(127,140,165,.45)}
+.tb-split-half{display:grid;place-items:center;height:100%;min-width:0}
+.tb-split-half:first-child{color:#111318}.tb-split-half:last-child{color:#f6f5f1}
+.tb-stage[data-mode="light"] .tb--split{background:linear-gradient(90deg,#111318 0 50%,#f6f5f1 50% 100%)}
+.tb-stage[data-mode="light"] .tb-split-half:first-child{color:#f6f5f1}
+.tb-stage[data-mode="light"] .tb-split-half:last-child{color:#111318}
+/* TB41 Yin Yang: true S-curve disc, not a half-disc clone */
+.tb--yinyang{position:relative;overflow:hidden;background:linear-gradient(90deg,#f5f5f7 0 50%,#111318 50% 100%);box-shadow:0 0 0 1px rgba(127,140,165,.45)}
+.tb--yinyang::before,.tb--yinyang::after{content:"";position:absolute;left:50%;width:50%;height:50%;border-radius:50%;transform:translateX(-50%)}
+.tb--yinyang::before{top:0;background:radial-gradient(circle,#111318 0 18%,#f5f5f7 19% 100%)}
+.tb--yinyang::after{bottom:0;background:radial-gradient(circle,#f5f5f7 0 18%,#111318 19% 100%)}
+.tb--yinyang .tb-ico{display:none}
+.tb--yinyang:active{transform:scale(.94)}
+.tb-stage[data-mode="light"] .tb--yinyang:active{transform:rotate(180deg) scale(.94)}
+/* TB42 / TB48 diagonal splits: seam runs corner to corner, fill to the edge */
+.tb--diagsquare,.tb--diamond{background:linear-gradient(to bottom right,#f6f5f1 0 50%,#111318 50% 100%);box-shadow:0 0 0 1px rgba(127,140,165,.45)}
+.tb--diamond{box-shadow:0 0 0 1px rgba(127,140,165,.45)}
+/* Radial/conic discs: geometry sized to the full button box */
+.tb--phase{background:radial-gradient(circle at 68% 38%,#f5f5f7 0 26%,transparent 27%),#1b2030}
+.tb--eclipse{background:radial-gradient(circle closest-side,#0b0d12 0 62%,#fbbf24 66% 82%,transparent 86%)}
+.tb--burst{background:radial-gradient(circle closest-side,#fbbf24 0 58%,transparent 62%)}
+.tb--aperture{background:conic-gradient(from 0deg,#334155 0 40deg,transparent 40deg 60deg,#334155 60deg 100deg,transparent 100deg 120deg,#334155 120deg 160deg,transparent 160deg 180deg,#334155 180deg 220deg,transparent 220deg 240deg,#334155 240deg 280deg,transparent 280deg 300deg,#334155 300deg 340deg,transparent 340deg)}
+/* Segmented families: equal segments, active fill spans its segment exactly */
+.tb--segmented span,.tb--daynight span,.tb--glass span{flex:1 1 0;text-align:center}
+.tb--switch{padding:4px}
+.tb-switch{width:64px;height:34px}
+@media(prefers-reduced-motion:reduce){.tb--half,.tb--half .tb-ico{transition:none}}
