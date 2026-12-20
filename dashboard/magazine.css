@@ -834,7 +834,7 @@ body[data-drawer="open"]{overflow:hidden}
 body[data-drawer="open"] .sidebar{transform:none}
 .drawer-backdrop{display:block;position:fixed;inset:0;z-index:59;background:var(--color-scrim);opacity:0;pointer-events:none;transition:opacity var(--dur-medium) var(--ease-out)}
 body[data-drawer="open"] .drawer-backdrop{opacity:1;pointer-events:auto}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:64px;padding:8px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--color-paper) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-rule)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:64px;padding:8px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--color-paper) 82%,transparent);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2);border-bottom:1px solid var(--color-rule)}
 .topbar .sidebar-brand{margin-right:auto}
 .topbar .brand-mark{width:28px;height:28px;flex:none}
 .topbar .brand-name{font-family:var(--font-display);font-size:1.05rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
@@ -887,3 +887,10 @@ body[data-drawer="open"] .drawer-backdrop{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.sidebar,.drawer-backdrop,.vf-chrome{transition:none}}
 .cat-chips{order:1}.filter-dropdowns{order:2}
 .filter-select>span{display:none}
+
+/* Perf/smooth shell: skip offscreen card rendering, GPU drawer */
+.story{content-visibility:auto;contain-intrinsic-size:auto 520px}
+.sidebar{will-change:transform}
+.drawer-backdrop{will-change:opacity}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

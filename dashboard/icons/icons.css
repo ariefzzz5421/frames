@@ -350,11 +350,11 @@ body.is-theme-buttons .controls{border-bottom:1px solid var(--color-rule)}
 /* Sidebar button + drawer */
 .side-btn{width:44px;height:44px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid var(--color-rule-strong);border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation;transition:border-color .25s,transform .25s}
 .side-btn span{display:block;width:18px;height:2px;border-radius:99px;background:var(--color-ink);transition:transform .35s cubic-bezier(.65,0,.35,1),width .35s}
-.side-btn span:last-child{width:12px;align-self:center;margin-left:6px;background:var(--color-accent)}
-.side-btn:hover{border-color:var(--color-accent);transform:rotate(-4deg)}
-.side-btn:hover span:last-child{width:18px;margin-left:0}
-.side-btn.is-open span:first-child{transform:translateY(4.5px) rotate(45deg)}
-.side-btn.is-open span:last-child{width:18px;margin-left:0;transform:translateY(-4.5px) rotate(-45deg)}
+.side-btn span:last-child{width:18px}
+.side-btn:hover{border-color:var(--color-accent)}
+
+.side-btn.is-open span:first-child{transform:translateY(9px) rotate(45deg)}
+.side-btn.is-open span:nth-child(2){opacity:0}.side-btn.is-open span:last-child{transform:translateY(-9px) rotate(-45deg)}
 .side-btn:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
 .top .brand{margin-right:auto}
 .side-scrim{position:fixed;inset:0;z-index:44;background:var(--color-scrim)}
@@ -378,3 +378,8 @@ body.is-theme-buttons .controls{border-bottom:1px solid var(--color-rule)}
 @media(max-width:560px){.top-links a{display:none}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){.icon-sidebar,.side-btn span{transition-duration:.01ms!important}}
 .icon-sidebar[hidden],.side-scrim[hidden]{display:none!important}
+
+.tile{content-visibility:auto;contain-intrinsic-size:auto 112px}
+.icon-sidebar{will-change:transform}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
