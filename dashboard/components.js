@@ -1,4 +1,4 @@
-/* Frontend Frames Components — Batch 1 (C1-C5).
+/* Frontend Frames Components — C1-C30.
    Self-contained interactive studies injected before magazine.js so the
    existing filters, bookmarks, brief dialog, and unified card actions apply. */
 (function(){
@@ -8,7 +8,32 @@ const ITEMS=[
  {id:'c2',code:'C2',title:'Magazine Index Card',slug:'magazine-index-card',category:'Components',tags:['editorial','index','navigation','print'],fpsTarget:60,description:'Print-style table of contents with dotted leaders and page-number reveal on hover, focus, and selection.',how:'Hover or tab through entries to reveal page numbers; select one to pin the active chapter.'},
  {id:'c3',code:'C3',title:'Ticket Stub Pass',slug:'ticket-stub-pass',category:'Components',tags:['ticket','barcode','perforation','event'],fpsTarget:60,description:'Event pass with perforated holes, a generated barcode, and a clickable tear-off stub.',how:'Tear the stub to admit the pass, then reset it. The barcode is generated from the pass code.'},
  {id:'c4',code:'C4',title:'Bento Live Clock',slug:'bento-live-clock',category:'Components',tags:['clock','timezone','bento','live-data'],fpsTarget:60,description:'Hybrid analog-digital bento clock tracking Jakarta, London, and New York with smooth second motion.',how:'The analog hand and all three digital zones read the real clock through Intl time-zone formatting.'},
- {id:'c5',code:'C5',title:'Folded Corner Note',slug:'folded-corner-note',category:'Components',tags:['note','peel','editorial','drag'],fpsTarget:60,description:'Editorial sticky note whose corner fold peels open to reveal a hidden message.',how:'Drag the peel control, use arrow keys, or tap the corner to open and close the fold.'}
+ {id:'c5',code:'C5',title:'Folded Corner Note',slug:'folded-corner-note',category:'Components',tags:['note','peel','editorial','drag'],fpsTarget:60,description:'Editorial sticky note whose corner fold peels open to reveal a hidden message.',how:'Drag the peel control, use arrow keys, or tap the corner to open and close the fold.'},
+ {id:'c6',code:'C6',title:'Blueprint Spec Card',slug:'blueprint-spec-card',category:'Components',tags:['blueprint', 'spec', 'grid'],fpsTarget:60,description:'Architectural technical spec card with grid lines, px dimensions, and arrow callouts.',how:'Toggle the dimension layer to inspect measurements against the blueprint grid.'},
+ {id:'c7',code:'C7',title:'Vinyl Sleeve Player',slug:'vinyl-sleeve-player',category:'Components',tags:['vinyl', 'audio', 'player'],fpsTarget:60,description:'Mini audio player where the vinyl disc slides halfway out of the sleeve when playing.',how:'Press play: the disc slides out and spins, the tonearm drops, and progress advances.'},
+ {id:'c8',code:'C8',title:'Newspaper Clipping Quote',slug:'newspaper-clipping-quote',category:'Components',tags:['newspaper', 'quote', 'editorial'],fpsTarget:60,description:'Quote card with newsprint texture, a highlighter underline, and italic citation.',how:'Tap the clipping to sweep the highlighter across the key phrase.'},
+ {id:'c9',code:'C9',title:'Polaroid Stack Deck',slug:'polaroid-stack-deck',category:'Components',tags:['polaroid', 'stack', 'deck'],fpsTarget:60,description:'Tilted Polaroid stack where clicking cycles the top photo to the back of the deck.',how:'Click or press next to send the top Polaroid to the back with a shuffle motion.'},
+ {id:'c10',code:'C10',title:'Stamp Badge Seal',slug:'stamp-badge-seal',category:'Components',tags:['stamp', 'seal', 'badge'],fpsTarget:60,description:'Circular ink stamp that tilts and fades like a wet seal on click.',how:'Cycle Verified, Beta, and Archived; each stamp lands with a press and ink fade.'},
+ {id:'c11',code:'C11',title:'Tactile Detent Slider',slug:'tactile-detent-slider',category:'Components',tags:['slider', 'detent', 'ticks'],fpsTarget:60,description:'Range slider with tick marks and a magnetic snap feel at major intervals.',how:'Drag the thumb; it snaps magnetically to major detents and reports the value.'},
+ {id:'c12',code:'C12',title:'Dual Unit Scrub Input',slug:'dual-unit-scrub-input',category:'Components',tags:['input', 'scrub', 'units'],fpsTarget:60,description:'Numeric input scrubbed left and right by dragging its label, with dual units.',how:'Drag the PX label to scrub the value; the REM readout follows live.'},
+ {id:'c13',code:'C13',title:'Mechanical Keycap Toggle',slug:'mechanical-keycap-toggle',category:'Components',tags:['keycap', 'toggle', '3d'],fpsTarget:60,description:'3D mechanical keycap toggle switch that physically depresses on press.',how:'Press the keycap; it depresses, clicks state, and lights its legend.'},
+ {id:'c14',code:'C14',title:'Radial Dial Knob',slug:'radial-dial-knob',category:'Components',tags:['knob', 'dial', 'led'],fpsTarget:60,description:'Analog rotary knob for volume with surrounding LED dot indicators.',how:'Drag vertically or use arrow keys; LED dots light around the dial.'},
+ {id:'c15',code:'C15',title:'OTP Flip Slots',slug:'otp-flip-slots',category:'Components',tags:['otp', 'input', 'flip'],fpsTarget:60,description:'Six-digit OTP input where each box flips on entry and shakes on invalid input.',how:'Type the demo code 246810; wrong digits shake, the right code verifies.'},
+ {id:'c16',code:'C16',title:'Color Harmony Picker',slug:'color-harmony-picker',category:'Components',tags:['color', 'contrast', 'wcag'],fpsTarget:60,description:'Compact color picker with live WCAG contrast ratio and AA/AAA pass badges.',how:'Pick a swatch; contrast against paper is computed live with pass badges.'},
+ {id:'c17',code:'C17',title:'Hotkey Pill Recorder',slug:'hotkey-pill-recorder',category:'Components',tags:['hotkey', 'keyboard', 'record'],fpsTarget:60,description:'Input pill that records live keyboard shortcuts as you press them.',how:'Click record, then press any key combination to capture the shortcut.'},
+ {id:'c18',code:'C18',title:'Hold To Confirm Button',slug:'hold-to-confirm-button',category:'Components',tags:['hold', 'confirm', 'destructive'],fpsTarget:60,description:'Destructive button requiring a 1.5s press-and-hold with an internal fill bar.',how:'Press and hold for 1.5 seconds; releasing early cancels safely.'},
+ {id:'c19',code:'C19',title:'Magnetic Segmented Control',slug:'magnetic-segmented-control',category:'Components',tags:['segmented', 'tabs', 'indicator'],fpsTarget:60,description:'Pill tab group whose dark indicator glides elastically and resizes to text width.',how:'Switch tabs; the indicator glides and resizes to each label width.'},
+ {id:'c20',code:'C20',title:'Range Time Scrubber',slug:'range-time-scrubber',category:'Components',tags:['timeline', 'range', 'hours'],fpsTarget:60,description:'Horizontal schedule timeline with two draggable handles for start and end hours.',how:'Drag both handles to set a work window; duration updates live.'},
+ {id:'c21',code:'C21',title:'Command Palette Lite',slug:'command-palette-lite',category:'Components',tags:['command', 'search', 'keyboard'],fpsTarget:60,description:'Lightweight command modal with fuzzy search, grouped results, and arrow-key navigation.',how:'Type to filter commands, arrow through results, Enter to run one.'},
+ {id:'c22',code:'C22',title:'Breadcrumb Folder Path',slug:'breadcrumb-folder-path',category:'Components',tags:['breadcrumb', 'path', 'terminal'],fpsTarget:60,description:'Terminal-style path breadcrumb with per-segment dropdowns.',how:'Open any segment to jump sideways in the folder tree.'},
+ {id:'c23',code:'C23',title:'Corner Radial FAB',slug:'corner-radial-fab',category:'Components',tags:['fab', 'radial', 'actions'],fpsTarget:60,description:'Floating action button that fans out four icons along a quarter-circle arc.',how:'Tap the FAB; actions fan out along the arc and report selection.'},
+ {id:'c24',code:'C24',title:'Context Menu Cursor',slug:'context-menu-cursor',category:'Components',tags:['context-menu', 'cursor', 'submenu'],fpsTarget:60,description:'Custom right-click menu with nested submenus, hairline dividers, and shortcut hints.',how:'Right-click or tap the canvas; hover Share for its nested submenu.'},
+ {id:'c25',code:'C25',title:'Step Rail Indicator',slug:'step-rail-indicator',category:'Components',tags:['steps', 'rail', 'progress'],fpsTarget:60,description:'Vertical multi-step rail whose connecting line fills smoothly with progress.',how:'Advance or go back; the rail line fills to the active step.'},
+ {id:'c26',code:'C26',title:'Split Pane Resizer',slug:'split-pane-resizer',category:'Components',tags:['split', 'resizer', 'panes'],fpsTarget:60,description:'Dual-pane layout splitter with a draggable hairline handle and live ratio readout.',how:'Drag the hairline to resize panes; the ratio readout follows.'},
+ {id:'c27',code:'C27',title:'Floating Bottom Dock',slug:'floating-bottom-dock',category:'Components',tags:['dock', 'magnify', 'icons'],fpsTarget:60,description:'Floating icon dock with smooth fisheye magnification based on cursor proximity.',how:'Move across the dock; nearby icons magnify with fisheye falloff.'},
+ {id:'c28',code:'C28',title:'TOC Scrollspy Pill',slug:'toc-scrollspy-pill',category:'Components',tags:['toc', 'scrollspy', 'progress'],fpsTarget:60,description:'Compact side pill showing reading progress inside a mini circular ring.',how:'Scroll the mini article; the ring and active heading track progress.'},
+ {id:'c29',code:'C29',title:'Inline Toast Stack',slug:'inline-toast-stack',category:'Components',tags:['toast', 'stack', 'notifications'],fpsTarget:60,description:'Corner toast stack that fans out cleanly into individual cards on hover.',how:'Hover or tap to fan the stack; dismiss toasts one by one.'},
+ {id:'c30',code:'C30',title:'Quick Peek Drawer',slug:'quick-peek-drawer',category:'Components',tags:['drawer', 'sheet', 'gesture'],fpsTarget:60,description:'Bottom sheet drawer that supports drag-down-to-dismiss gestures.',how:'Open the sheet, then drag it down or tap close to dismiss.'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const briefFor=x=>`# ${x.title} — Interactive Component
@@ -112,7 +137,40 @@ function noteHTML(){
   <label class="cmp-note-control"><span>Peel</span><input type="range" min="0" max="100" value="18" data-note-range aria-label="Peel amount"></label>
  </div>`;
 }
+function genericHTML(id){
+ const W=(cls,inner)=>`<div class="cmp-x ${cls}" data-cmp="${id}">${inner}</div>`;
+ switch(id){
+ case 'c6':return W('cmp-blueprint',`<div class="cmp-bp-head"><span>DWG · C6</span><button type="button" data-bp-toggle aria-pressed="true">Dimensions</button></div><div class="cmp-bp-drawing"><i class="cmp-bp-frame"></i><i class="cmp-bp-circle"></i><span class="cmp-bp-dim is-w">← 320px →</span><span class="cmp-bp-dim is-h">200px</span><span class="cmp-bp-callout">R48 · cobalt</span></div>`);
+ case 'c7':return W('cmp-vinyl',`<div class="cmp-vinyl-sleeve"><div class="cmp-vinyl-disc"><i></i></div><b>Blue<br>Note</b><span>Side A · 33⅓</span></div><div class="cmp-vinyl-ctl"><button type="button" data-vinyl-play aria-pressed="false">▶ Play</button><div class="cmp-vinyl-bar"><i data-vinyl-progress></i></div><span data-vinyl-time>0:00 / 3:24</span></div>`);
+ case 'c8':return W('cmp-news',`<p class="cmp-news-kicker">The Daily Frame · Est. 2026</p><blockquote>“Good design is <mark>quiet</mark> until it needs to speak.”</blockquote><cite>— Editorial, page 04</cite><button type="button" data-news-highlight>Highlight</button>`);
+ case 'c9':return W('cmp-polaroid',`<div class="cmp-pol-stack" data-pol-stack>${[['Saltwake','#eae4d4'],['Lumora','#141a2e'],['Orvante','#d8e2d0'],['Phoenix','#3a1e0c']].map((t,i)=>`<button type="button" class="cmp-pol" style="--i:${i};--bg:${t[1]}" data-pol><i></i><span>${t[0]}</span></button>`).join('')}</div><p class="cmp-x-status" data-pol-status>Saltwake · tap to cycle</p>`);
+ case 'c10':return W('cmp-stamp',`<div class="cmp-stamp-seal" data-stamp-seal><b data-stamp-word>Verified</b><span>Frontend Frames</span></div><div class="cmp-x-row">${['Verified','Beta','Archived'].map((t,i)=>`<button type="button" data-stamp="${t}" class="${i===0?'is-on':''}">${t}</button>`).join('')}</div>`);
+ case 'c11':return W('cmp-detent',`<div class="cmp-x-head"><span>Intensity</span><b data-detent-value>50</b></div><input type="range" min="0" max="100" step="1" value="50" data-detent aria-label="Intensity"><div class="cmp-detent-ticks">${'<i></i>'.repeat(21)}</div><p class="cmp-x-status">Magnetic detents every 25</p>`);
+ case 'c12':return W('cmp-scrub',`<label class="cmp-scrub-field"><span data-scrub-label title="Drag to scrub">PX ↔</span><input type="number" value="24" min="0" max="200" data-scrub-input aria-label="Pixels"></label><p class="cmp-scrub-rem">= <b data-scrub-rem>1.500</b> rem</p><p class="cmp-x-status">Drag the PX label</p>`);
+ case 'c13':return W('cmp-keycap',`<button type="button" class="cmp-key" data-keycap aria-pressed="false"><span class="cmp-key-top"><b>FF</b><small data-key-state>OFF</small></span></button><p class="cmp-x-status">Mechanical · tactile switch</p>`);
+ case 'c14':return W('cmp-knob',`<div class="cmp-knob-wrap"><div class="cmp-knob-leds">${Array.from({length:11},(_,i)=>`<i style="--a:${-135+i*27}deg"></i>`).join('')}</div><button type="button" class="cmp-knob-dial" data-knob aria-label="Volume knob"><i></i></button></div><p class="cmp-x-status">Volume <b data-knob-value>40</b> · drag ↕</p>`);
+ case 'c15':return W('cmp-otp',`<p class="cmp-x-head"><span>Enter code</span><b>Demo 246810</b></p><div class="cmp-otp-row">${'<input inputmode="numeric" maxlength="1" aria-label="Digit">'.repeat(6)}</div><p class="cmp-x-status" data-otp-status role="status">Six digits</p>`);
+ case 'c16':return W('cmp-color',`<div class="cmp-color-preview" data-color-preview><b>Aa</b><span data-color-hex>#2F5BFF</span></div><div class="cmp-color-row">${['#2f5bff','#0d0f14','#b45309','#047857','#be123c','#7c3aed','#f59e0b','#94a3b8'].map(c=>`<button type="button" data-color="${c}" style="--c:${c}" aria-label="Color ${c}"></button>`).join('')}</div><p class="cmp-x-status" data-color-status></p>`);
+ case 'c17':return W('cmp-hotkey',`<button type="button" class="cmp-hotkey-pill" data-hotkey>Click, then press keys</button><p class="cmp-x-status" data-hotkey-status>No shortcut recorded</p>`);
+ case 'c18':return W('cmp-hold',`<button type="button" class="cmp-hold-btn" data-hold><i></i><span data-hold-label>Hold to delete</span></button><p class="cmp-x-status" data-hold-status>Press and hold 1.5s</p>`);
+ case 'c19':return W('cmp-seg',`<div class="cmp-seg-track" data-seg><i class="cmp-seg-ind"></i>${['Day','Week','Month','Year'].map((t,i)=>`<button type="button" class="${i===1?'is-on':''}">${t}</button>`).join('')}</div><p class="cmp-x-status" data-seg-status>Week view</p>`);
+ case 'c20':return W('cmp-time',`<div class="cmp-x-head"><span>Work window</span><b data-time-label>09:00 – 17:00</b></div><div class="cmp-time-track" data-time-track><i class="cmp-time-fill"></i><button type="button" class="cmp-time-handle is-start" data-time-handle="start" aria-label="Start hour"></button><button type="button" class="cmp-time-handle is-end" data-time-handle="end" aria-label="End hour"></button></div><div class="cmp-time-scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><p class="cmp-x-status" data-time-status>8 hours</p>`);
+ case 'c21':return W('cmp-cmd',`<label class="cmp-cmd-search"><span>⌘K</span><input type="search" placeholder="Type a command…" data-cmd-input aria-label="Command search"></label><div class="cmp-cmd-list" data-cmd-list></div><p class="cmp-x-status" data-cmd-status>↑↓ navigate · Enter run</p>`);
+ case 'c22':return W('cmp-crumb',`<nav class="cmp-crumb-path" aria-label="Breadcrumb"><span>~</span>${[['frames',['animation','components','loaders']],['components',['dock','drawer','toast']],['dock',['index','styles','brief']]].map(s=>`<i>/</i><span class="cmp-crumb-seg"><button type="button" data-crumb>${s[0]} ▾</button><span class="cmp-crumb-menu">${s[1].map(m=>`<button type="button" data-crumb-item>${m}</button>`).join('')}</span></span>`).join('')}</nav><p class="cmp-x-status" data-crumb-status>~/frames/components/dock</p>`);
+ case 'c23':return W('cmp-fab',`<div class="cmp-fab-zone"><div class="cmp-fab-actions">${[['✎','Edit'],['⧉','Copy'],['↗','Share'],['♥','Save']].map((a,i)=>`<button type="button" style="--i:${i}" data-fab-action="${a[1]}" aria-label="${a[1]}">${a[0]}</button>`).join('')}</div><button type="button" class="cmp-fab-main" data-fab aria-expanded="false" aria-label="Open actions">+</button></div><p class="cmp-x-status" data-fab-status>Tap the FAB</p>`);
+ case 'c24':return W('cmp-ctx',`<div class="cmp-ctx-canvas" data-ctx tabindex="0"><span>Right-click here</span><div class="cmp-ctx-menu" data-ctx-menu hidden><button type="button" data-ctx-item="Open">Open <kbd>↵</kbd></button><button type="button" data-ctx-item="Rename">Rename <kbd>F2</kbd></button><span class="cmp-ctx-sub"><button type="button">Share <kbd>›</kbd></button><span class="cmp-ctx-submenu"><button type="button" data-ctx-item="Copy link">Copy link</button><button type="button" data-ctx-item="Send to friend">Send to friend</button></span></span><i></i><button type="button" class="is-danger" data-ctx-item="Delete">Delete <kbd>⌫</kbd></button></div></div><p class="cmp-x-status" data-ctx-status>Context menu ready</p>`);
+ case 'c25':return W('cmp-steps',`<div class="cmp-steps-rail" data-steps><i class="cmp-steps-line"><b></b></i>${['Brief','Build','Verify','Ship'].map((t,i)=>`<div class="cmp-step ${i===0?'is-on':''}"><i>${i+1}</i><span>${t}</span></div>`).join('')}</div><div class="cmp-x-row"><button type="button" data-step="-1">Back</button><button type="button" data-step="1">Next</button></div>`);
+ case 'c26':return W('cmp-split',`<div class="cmp-split-panes" data-split><div class="cmp-pane is-a"><b>Preview</b><span data-split-a>60%</span></div><button type="button" class="cmp-split-handle" data-split-handle aria-label="Resize panes"></button><div class="cmp-pane is-b"><b>Brief</b><span data-split-b>40%</span></div></div><p class="cmp-x-status" data-split-status>60 / 40 · drag the hairline</p>`);
+ case 'c27':return W('cmp-dock',`<div class="cmp-dock-bar" data-dock>${['⌂','▦','◐','✎','♪','⚙'].map((t,i)=>`<button type="button" data-dock-icon aria-label="Dock app ${i+1}">${t}</button>`).join('')}</div><p class="cmp-x-status">Move across the dock</p>`);
+ case 'c28':return W('cmp-toc',`<div class="cmp-toc-article" data-toc-article tabindex="0">${['Intro','Motion','Layout','Colophon'].map((t,i)=>`<section data-toc-sec="${t}"><h5>${t}</h5><p>Editorial systems stay calm when spacing, rules, and one accent do the talking. Scroll to move the spy.</p></section>`).join('')}</div><div class="cmp-toc-pill"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="cmp-toc-ring" data-toc-ring cx="18" cy="18" r="15"/></svg><span data-toc-label>Intro</span></div>`);
+ case 'c29':return W('cmp-toast',`<div class="cmp-toast-stack" data-toast-stack tabindex="0">${[['Saved','Brief copied to clipboard'],['Deployed','Live in 10 seconds'],['Synced','All frames up to date']].map((t,i)=>`<div class="cmp-toast" style="--i:${i}"><b>${t[0]}</b><span>${t[1]}</span><button type="button" data-toast-close aria-label="Dismiss ${t[0]}">×</button></div>`).join('')}</div><p class="cmp-x-status">Hover or tap to fan out</p>`);
+ case 'c30':return W('cmp-drawer',`<button type="button" class="cmp-drawer-open" data-drawer-open>Open sheet ↑</button><div class="cmp-drawer-sheet" data-drawer><i class="cmp-drawer-grab" data-drawer-grab></i><b>Quick peek</b><p>Drag down to dismiss, or close below.</p><button type="button" data-drawer-close>Close</button></div>`);
+ }
+ return '';
+}
+
 const ART={c1:receiptHTML,c2:indexHTML,c3:ticketHTML,c4:clockHTML,c5:noteHTML};
+ITEMS.slice(5).forEach(x=>{ART[x.id]=()=>genericHTML(x.id);});
 function stage(x,extra=''){
  return `<div class="cmp-stage cmp-stage--${x.id} ${extra}" data-component-stage="${x.id}">
   <div class="cmp-stage-bar"><span>~/frames/${x.slug}</span><b>${x.code} · 60 FPS</b></div>
@@ -126,12 +184,12 @@ if(stories){
   const a=document.createElement('article');
   a.className='story story--component';a.id=x.slug;a.dataset.cat='components';a.dataset.tags='interactive';
   a.dataset.saveSlug='component-'+x.slug;a.dataset.saveHref='./?cat=components#'+x.slug;a.dataset.brief=briefFor(x);
-  a.innerHTML=`<div class="story-top micro"><span>${x.code} / Components</span><span>Batch 1 · Interactive</span></div>${stage(x)}<div class="story-body"><p class="story-kicker micro">Components · ${x.tags.slice(0,2).join(' · ')}</p><h3>${esc(x.title)}</h3><p class="story-summary">${esc(x.description)}</p><div class="story-insight"><p>${esc(x.how)}</p></div><div class="story-actions"><button type="button" data-component-try="${x.id}">Try on site</button><button class="prompt-action" type="button" data-title="${esc(x.title)}" data-number="${x.code}">View &amp; copy brief ↗</button></div></div>`;
+  a.innerHTML=`<div class="story-top micro"><span>${x.code} / Components</span><span>Interactive</span></div>${stage(x)}<div class="story-body"><p class="story-kicker micro">Components · ${x.tags.slice(0,2).join(' · ')}</p><h3>${esc(x.title)}</h3><p class="story-summary">${esc(x.description)}</p><div class="story-insight"><p>${esc(x.how)}</p></div><div class="story-actions"><button type="button" data-component-try="${x.id}">Try on site</button><button class="prompt-action" type="button" data-title="${esc(x.title)}" data-number="${x.code}">View &amp; copy brief ↗</button></div></div>`;
   frag.append(a);
  });
  stories.append(frag);
 }
-window.COMPONENT_CATALOG=ITEMS.map(x=>({code:x.code,name:x.title,icon:'components',cat:'Components · Batch 1',href:'?cat=components#'+x.slug}));
+window.COMPONENT_CATALOG=ITEMS.map(x=>({code:x.code,name:x.title,icon:'components',cat:'Components',href:'?cat=components#'+x.slug}));
 window.COMPONENT_REGISTRY=ITEMS;
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -231,9 +289,99 @@ function initNote(root){
  toggle.addEventListener('click',()=>set(Number(range.value)>62?18:100));
  set(18);
 }
+function initGeneric(root){
+ const box=root.querySelector('[data-cmp]');if(!box||box.dataset.ready)return;box.dataset.ready='1';
+ const id=box.dataset.cmp,q=s=>box.querySelector(s),qa=s=>[...box.querySelectorAll(s)];
+ if(id==='c6'){const b=q('[data-bp-toggle]');b.addEventListener('click',()=>{const on=box.classList.toggle('is-plain');b.setAttribute('aria-pressed',String(!on));});}
+ if(id==='c7'){const b=q('[data-vinyl-play]'),bar=q('[data-vinyl-progress]'),time=q('[data-vinyl-time]');let sec=0,timer=0;
+  b.addEventListener('click',()=>{const on=box.classList.toggle('is-playing');b.setAttribute('aria-pressed',String(on));b.textContent=on?'❚❚ Pause':'▶ Play';clearInterval(timer);if(on)timer=setInterval(()=>{sec=(sec+1)%205;bar.style.width=(sec/204*100)+'%';time.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' / 3:24';},500);});}
+ if(id==='c8'){q('[data-news-highlight]').addEventListener('click',()=>box.classList.toggle('is-marked'));}
+ if(id==='c9'){const stack=q('[data-pol-stack]'),status=q('[data-pol-status]');const cycle=()=>{const top=stack.firstElementChild;top.classList.add('is-leaving');setTimeout(()=>{top.classList.remove('is-leaving');stack.append(top);[...stack.children].forEach((el,i)=>el.style.setProperty('--i',i));status.textContent=stack.firstElementChild.querySelector('span').textContent+' · tap to cycle';},320);};stack.addEventListener('click',cycle);}
+ if(id==='c10'){const seal=q('[data-stamp-seal]'),word=q('[data-stamp-word]');qa('[data-stamp]').forEach(b=>b.addEventListener('click',()=>{qa('[data-stamp]').forEach(x=>x.classList.toggle('is-on',x===b));word.textContent=b.dataset.stamp;seal.classList.remove('is-stamping');void seal.offsetWidth;seal.classList.add('is-stamping');}));}
+ if(id==='c11'){const r=q('[data-detent]'),v=q('[data-detent-value]');r.addEventListener('input',()=>{let n=Number(r.value);const snap=[0,25,50,75,100].find(d=>Math.abs(d-n)<=6);if(snap!==undefined){n=snap;r.value=String(n);box.classList.add('is-snapped');setTimeout(()=>box.classList.remove('is-snapped'),160);}v.textContent=String(n);r.style.setProperty('--fill',n+'%');});r.dispatchEvent(new Event('input'));}
+ if(id==='c12'){const label=q('[data-scrub-label]'),input=q('[data-scrub-input]'),rem=q('[data-scrub-rem]');const sync=()=>rem.textContent=(Number(input.value||0)/16).toFixed(3);input.addEventListener('input',sync);sync();
+  let drag=false,lx=0;label.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;label.setPointerCapture?.(e.pointerId);e.preventDefault();});
+  label.addEventListener('pointermove',e=>{if(!drag)return;const d=Math.round(e.clientX-lx);if(d){input.value=String(Math.max(0,Math.min(200,Number(input.value)+d)));lx=e.clientX;sync();}});
+  label.addEventListener('pointerup',()=>drag=false);}
+ if(id==='c13'){const b=q('[data-keycap]'),st=q('[data-key-state]');b.addEventListener('click',()=>{const on=b.classList.toggle('is-on');b.setAttribute('aria-pressed',String(on));st.textContent=on?'ON':'OFF';});}
+ if(id==='c14'){const dial=q('[data-knob]'),val=q('[data-knob-value]'),leds=qa('.cmp-knob-leds i');let v=40;
+  const render=()=>{dial.style.setProperty('--rot',(-135+v*2.7)+'deg');val.textContent=String(Math.round(v));leds.forEach((l,i)=>l.classList.toggle('is-lit',i<=v/10));};render();
+  let drag=false,ly=0;dial.addEventListener('pointerdown',e=>{drag=true;ly=e.clientY;dial.setPointerCapture?.(e.pointerId);e.preventDefault();});
+  dial.addEventListener('pointermove',e=>{if(!drag)return;v=Math.max(0,Math.min(100,v+(ly-e.clientY)*.6));ly=e.clientY;render();});
+  dial.addEventListener('pointerup',()=>drag=false);
+  dial.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){v=Math.min(100,v+5);render();e.preventDefault();}if(e.key==='ArrowDown'||e.key==='ArrowLeft'){v=Math.max(0,v-5);render();e.preventDefault();}});}
+ if(id==='c15'){const inputs=qa('.cmp-otp-row input'),status=q('[data-otp-status]');
+  inputs.forEach((inp,i)=>{inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);inp.classList.toggle('is-filled',!!inp.value);if(inp.value&&i<5)inputs[i+1].focus();
+   const code=inputs.map(x=>x.value).join('');if(code.length===6){if(code==='246810'){status.textContent='✓ Verified';box.classList.add('is-ok');box.classList.remove('is-bad');}else{status.textContent='Wrong code — try 246810';box.classList.remove('is-ok');box.classList.add('is-bad');setTimeout(()=>box.classList.remove('is-bad'),500);}}else status.textContent=code.length+' / 6 digits';});
+   inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0)inputs[i-1].focus();});});}
+ if(id==='c16'){const prev=q('[data-color-preview]'),hex=q('[data-color-hex]'),status=q('[data-color-status]');
+  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+  const pick=h=>{prev.style.background=h;hex.textContent=h.toUpperCase();const ratio=(lum('#f3f1ea')+.05)/(lum(h)+.05);status.textContent='Contrast vs paper '+ratio.toFixed(2)+':1 · AA '+(ratio>=4.5?'✓':'✗')+' · AAA '+(ratio>=7?'✓':'✗');qa('[data-color]').forEach(b=>b.classList.toggle('is-on',b.dataset.color===h));};
+  qa('[data-color]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.color)));pick('#2f5bff');}
+ if(id==='c17'){const pill=q('[data-hotkey]'),status=q('[data-hotkey-status]');let recording=false;
+  pill.addEventListener('click',()=>{recording=true;pill.textContent='Press keys…';pill.classList.add('is-recording');pill.focus();});
+  pill.addEventListener('keydown',e=>{if(!recording)return;e.preventDefault();if(['Shift','Control','Alt','Meta'].includes(e.key))return;
+   const parts=[];if(e.metaKey)parts.push('⌘');if(e.ctrlKey)parts.push('Ctrl');if(e.altKey)parts.push('Alt');if(e.shiftKey)parts.push('Shift');parts.push(e.key.length===1?e.key.toUpperCase():e.key);
+   pill.textContent=parts.join(' + ');status.textContent='Recorded · click to re-record';recording=false;pill.classList.remove('is-recording');});}
+ if(id==='c18'){const b=q('[data-hold]'),label=q('[data-hold-label]'),status=q('[data-hold-status]');let timer=0,done=false;
+  const start=e=>{if(done)return;e.preventDefault();b.classList.add('is-holding');timer=setTimeout(()=>{done=true;b.classList.add('is-done');label.textContent='Deleted ✓';status.textContent='Confirmed after 1.5s hold';},1500);};
+  const cancel=()=>{if(done)return;clearTimeout(timer);b.classList.remove('is-holding');};
+  b.addEventListener('pointerdown',start);b.addEventListener('pointerup',cancel);b.addEventListener('pointerleave',cancel);b.addEventListener('pointercancel',cancel);}
+ if(id==='c19'){const track=q('[data-seg]'),ind=q('.cmp-seg-ind'),status=q('[data-seg-status]'),btns=qa('[data-seg] button');
+  const move=b=>{ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';btns.forEach(x=>x.classList.toggle('is-on',x===b));status.textContent=b.textContent+' view';};
+  btns.forEach(b=>b.addEventListener('click',()=>move(b)));requestAnimationFrame(()=>move(btns[1]));}
+ if(id==='c20'){const track=q('[data-time-track]'),fill=q('.cmp-time-fill'),label=q('[data-time-label]'),status=q('[data-time-status]');let start=9,end=17;
+  const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
+  const render=()=>{fill.style.left=(start/24*100)+'%';fill.style.width=((end-start)/24*100)+'%';q('[data-time-handle="start"]').style.left=(start/24*100)+'%';q('[data-time-handle="end"]').style.left=(end/24*100)+'%';label.textContent=fmt(start)+' – '+fmt(end);status.textContent=(end-start)+' hours';};render();
+  qa('[data-time-handle]').forEach(h=>{let drag=false;h.addEventListener('pointerdown',e=>{drag=true;h.setPointerCapture?.(e.pointerId);e.preventDefault();});
+   h.addEventListener('pointermove',e=>{if(!drag)return;const r=track.getBoundingClientRect();let hour=Math.round(((e.clientX-r.left)/r.width*24)*2)/2;hour=Math.max(0,Math.min(24,hour));
+    if(h.dataset.timeHandle==='start')start=Math.min(hour,end-1);else end=Math.max(hour,start+1);render();});
+   h.addEventListener('pointerup',()=>drag=false);});}
+ if(id==='c21'){const input=q('[data-cmd-input]'),list=q('[data-cmd-list]'),status=q('[data-cmd-status]');
+  const cmds=[['Navigation','Open Animation'],['Navigation','Open Components'],['Navigation','Open Icons'],['Actions','Copy brief'],['Actions','Toggle theme'],['Actions','Replay intro']];
+  let active=0,shown=cmds;
+  const render=()=>{list.innerHTML=shown.length?shown.map((c,i)=>`<button type="button" class="cmp-cmd-item ${i===active?'is-active':''}" data-cmd-run="${c[1]}"><span>${c[0]}</span>${c[1]}</button>`).join(''):'<p class="cmp-cmd-empty">No commands</p>';
+   list.querySelectorAll('[data-cmd-run]').forEach(b=>b.addEventListener('click',()=>status.textContent='Ran: '+b.dataset.cmdRun));};
+  input.addEventListener('input',()=>{const t=input.value.toLowerCase();shown=cmds.filter(c=>(c[0]+' '+c[1]).toLowerCase().includes(t));active=0;render();});
+  input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){active=Math.min(shown.length-1,active+1);render();e.preventDefault();}if(e.key==='ArrowUp'){active=Math.max(0,active-1);render();e.preventDefault();}
+   if(e.key==='Enter'&&shown[active])status.textContent='Ran: '+shown[active][1];});
+  render();}
+ if(id==='c22'){const status=q('[data-crumb-status]');qa('[data-crumb]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const seg=b.closest('.cmp-crumb-seg'),was=seg.classList.contains('is-open');qa('.cmp-crumb-seg').forEach(s=>s.classList.remove('is-open'));seg.classList.toggle('is-open',!was);}));
+  qa('[data-crumb-item]').forEach(b=>b.addEventListener('click',()=>{status.textContent='Jumped to '+b.textContent;qa('.cmp-crumb-seg').forEach(s=>s.classList.remove('is-open'));}));}
+ if(id==='c23'){const main=q('[data-fab]'),status=q('[data-fab-status]');main.addEventListener('click',()=>{const on=box.classList.toggle('is-open');main.setAttribute('aria-expanded',String(on));main.textContent=on?'×':'+';});
+  qa('[data-fab-action]').forEach(b=>b.addEventListener('click',()=>{status.textContent=b.dataset.fabAction+' selected';box.classList.remove('is-open');main.textContent='+';}));}
+ if(id==='c24'){const canvas=q('[data-ctx]'),menu=q('[data-ctx-menu]'),status=q('[data-ctx-status]');
+  const open=(x,y)=>{menu.hidden=false;const r=canvas.getBoundingClientRect();menu.style.left=Math.min(x-r.left,r.width-190)+'px';menu.style.top=Math.min(y-r.top,r.height-170)+'px';};
+  canvas.addEventListener('contextmenu',e=>{e.preventDefault();open(e.clientX,e.clientY);});
+  canvas.addEventListener('click',e=>{if(e.target===canvas||e.target.tagName==='SPAN'&&e.target.parentElement===canvas){const r=canvas.getBoundingClientRect();open(r.left+40,r.top+36);}});
+  qa('[data-ctx-item]').forEach(b=>b.addEventListener('click',()=>{status.textContent=b.dataset.ctxItem+' chosen';menu.hidden=true;}));}
+ if(id==='c25'){let step=0;const steps=qa('.cmp-step'),fill=q('.cmp-steps-line b');
+  const render=()=>{steps.forEach((s,i)=>s.classList.toggle('is-on',i<=step));fill.style.height=(step/(steps.length-1)*100)+'%';};render();
+  qa('[data-step]').forEach(b=>b.addEventListener('click',()=>{step=Math.max(0,Math.min(steps.length-1,step+Number(b.dataset.step)));render();}));}
+ if(id==='c26'){const panes=q('[data-split]'),handle=q('[data-split-handle]'),status=q('[data-split-status]');let ratio=60;
+  const render=()=>{panes.style.setProperty('--split',ratio+'%');q('[data-split-a]').textContent=Math.round(ratio)+'%';q('[data-split-b]').textContent=Math.round(100-ratio)+'%';status.textContent=Math.round(ratio)+' / '+Math.round(100-ratio)+' · drag the hairline';};render();
+  let drag=false;handle.addEventListener('pointerdown',e=>{drag=true;handle.setPointerCapture?.(e.pointerId);e.preventDefault();});
+  handle.addEventListener('pointermove',e=>{if(!drag)return;const r=panes.getBoundingClientRect();ratio=Math.max(22,Math.min(78,(e.clientX-r.left)/r.width*100));render();});
+  handle.addEventListener('pointerup',()=>drag=false);}
+ if(id==='c27'){const icons=qa('[data-dock-icon]');q('[data-dock]').addEventListener('pointermove',e=>{icons.forEach(ic=>{const r=ic.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));const s=1+Math.max(0,1-d/110)*.85;ic.style.transform=`translateY(${-(s-1)*14}px) scale(${s})`;});});
+  q('[data-dock]').addEventListener('pointerleave',()=>icons.forEach(ic=>ic.style.transform=''));}
+ if(id==='c28'){const art=q('[data-toc-article]'),ring=q('[data-toc-ring]'),label=q('[data-toc-label]'),secs=qa('[data-toc-sec]');
+  const sync=()=>{const max=art.scrollHeight-art.clientHeight,p=max>0?art.scrollTop/max:0;ring.style.strokeDashoffset=String(94.2*(1-p));
+   let current=secs[0].dataset.tocSec;secs.forEach(s=>{if(s.offsetTop-art.offsetTop<=art.scrollTop+30)current=s.dataset.tocSec;});label.textContent=current;};
+  art.addEventListener('scroll',sync,{passive:true});sync();}
+ if(id==='c29'){const stack=q('[data-toast-stack]');stack.addEventListener('click',e=>{if(e.target.closest('[data-toast-close]'))return;stack.classList.toggle('is-fanned');});
+  qa('[data-toast-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();b.closest('.cmp-toast').classList.add('is-gone');setTimeout(()=>b.closest('.cmp-toast').remove(),300);}));}
+ if(id==='c30'){const sheet=q('[data-drawer]'),grab=q('[data-drawer-grab]');
+  q('[data-drawer-open]').addEventListener('click',()=>sheet.classList.add('is-open'));
+  q('[data-drawer-close]').addEventListener('click',()=>sheet.classList.remove('is-open'));
+  let drag=false,sy=0,dy=0;grab.addEventListener('pointerdown',e=>{drag=true;sy=e.clientY;dy=0;grab.setPointerCapture?.(e.pointerId);e.preventDefault();});
+  grab.addEventListener('pointermove',e=>{if(!drag)return;dy=Math.max(0,e.clientY-sy);sheet.style.transform=`translateY(${dy}px)`;});
+  grab.addEventListener('pointerup',()=>{drag=false;sheet.style.transform='';if(dy>64)sheet.classList.remove('is-open');});}
+}
+
 function initStage(root){
  if(!root)return;
- initReceipt(root);initIndex(root);initTicket(root);initClock(root);initNote(root);
+ initReceipt(root);initIndex(root);initTicket(root);initClock(root);initNote(root);initGeneric(root);
 }
 document.querySelectorAll('[data-component-stage]').forEach(initStage);
 

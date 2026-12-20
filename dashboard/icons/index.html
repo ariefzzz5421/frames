@@ -17,6 +17,7 @@
 </head>
 <body>
 <header class="top">
+  <button class="side-btn" id="side-btn" type="button" aria-label="Open sidebar" aria-expanded="false" aria-controls="icon-sidebar"><span></span><span></span></button>
   <a class="brand" href="../" aria-label="Frontend Frames home">
     <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
     <span>Frontend Frames<small>Interface Magazine</small></span>
@@ -121,6 +122,21 @@
     <button type="button" id="tray-clear">Clear tray</button>
   </div>
   <p class="status" id="tray-status" role="status"></p>
+</aside>
+<div class="side-scrim" id="side-scrim" hidden></div>
+<aside class="icon-sidebar" id="icon-sidebar" aria-label="Site sidebar" hidden>
+  <div class="side-head"><span class="micro accent">Frontend Frames</span><button class="inspector-close" id="side-close" type="button" aria-label="Close sidebar">×</button></div>
+  <nav class="side-nav">
+    <a href="../">Collection</a>
+    <a href="../?cat=animation#collection">Animation <b>30</b></a>
+    <a href="../?cat=components#collection">Components <b>30</b></a>
+    <a href="../?cat=loaders#collection">Loaders <b>30</b></a>
+    <a href="../?cat=themes#collection">Themes <b>12</b></a>
+    <a href="../?cat=intros#collection">Intro <b>50</b></a>
+    <a class="is-active" href="./" aria-current="page">Icons <b data-icon-count>…</b></a>
+  </nav>
+  <button class="side-tray" id="side-tray" type="button">Tray <span id="side-tray-count">0</span></button>
+  <p class="side-hint">Tap + on any icon to add it to your tray.</p>
 </aside>
 </body>
 </html>

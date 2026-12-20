@@ -441,13 +441,13 @@ html.splash-on{overflow:hidden}
 html.splash-on .splash{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center}
 .splash-panels{position:absolute;inset:0;display:flex}
 .splash-panels span{flex:1;background:var(--color-paper);animation:splash-panel-out .38s var(--ease-in-out) forwards}
-.splash-panels span:nth-child(1){animation-delay:.58s}
-.splash-panels span:nth-child(2){animation-delay:.62s}
-.splash-panels span:nth-child(3){animation-delay:.66s}
-.splash-panels span:nth-child(4){animation-delay:.70s}
-.splash-panels span:nth-child(5){animation-delay:.74s}
+.splash-panels span:nth-child(1){animation-delay:.86s}
+.splash-panels span:nth-child(2){animation-delay:.90s}
+.splash-panels span:nth-child(3){animation-delay:.94s}
+.splash-panels span:nth-child(4){animation-delay:.98s}
+.splash-panels span:nth-child(5){animation-delay:1.02s}
 @keyframes splash-panel-out{to{transform:translateY(-101%)}}
-.splash-center{position:relative;text-align:center;padding:24px;animation:splash-center-out .22s ease .68s forwards}
+.splash-center{position:relative;text-align:center;padding:24px;animation:splash-center-out .24s ease .92s forwards}
 @keyframes splash-center-out{to{opacity:0;transform:translateY(-14px)}}
 .splash-mark{width:72px;height:72px;margin:0 auto 20px;display:block}
 .splash-mark .frame-back{fill:none;stroke:var(--color-ink);stroke-width:2;stroke-dasharray:84;stroke-dashoffset:84;animation:splash-draw .38s var(--ease-out) .02s forwards}

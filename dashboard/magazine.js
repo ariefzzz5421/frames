@@ -980,7 +980,7 @@
     splash=splashTemplate.cloneNode(true);splash.dataset.variant=document.documentElement.dataset.introVariant;
     if(document.documentElement.classList.contains('intro-featured')){var sub=splash.querySelector('.splash-sub');if(sub)sub.textContent='Featured intro';}
     document.body.prepend(splash);document.documentElement.classList.add('splash-on');done=false;bindSplash();
-    setTimeout(function(){finish(false);},1080);
+    setTimeout(function(){finish(false);},1440);
   };
   document.getElementById('intro-replay')?.addEventListener('click',()=>window.replayIntro());
   if(!document.documentElement.classList.contains('splash-on'))return;
@@ -994,9 +994,9 @@
       document.documentElement.classList.remove('splash-on');
     },skip?420:40);
   }
-  function bindSplash(){splash.addEventListener('click',function(){finish(true);});}
+  function bindSplash(){/* Intro plays to completion before the site opens; click does not cut it. Escape remains an explicit skip. */}
   bindSplash();
-  setTimeout(function(){finish(false);},1080);
+  setTimeout(function(){finish(false);},1440);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
 
 })();

@@ -85,7 +85,7 @@ function toggleTray(name){
   saveTray();renderTray();renderGrid();if(state.selected)fillInspector(byName(state.selected));
 }
 function renderTray(){
-  $('#tray-count').textContent=tray.length;
+  $('#tray-count').textContent=tray.length;const stc=$('#side-tray-count');if(stc)stc.textContent=tray.length;const tc=$('#tray-count');tc.classList.remove('is-bump');void tc.offsetWidth;tc.classList.add('is-bump');
   $('#tray-empty').hidden=tray.length>0;
   $('#tray-items').innerHTML=tray.map(name=>{const icon=byName(name);return `<div class="tray-item">${svg(icon,24,1.8,'currentColor')}<span>${name}</span><button class="tray-remove" type="button" data-remove="${name}" aria-label="Remove ${name} from tray">×</button></div>`;}).join('');
   document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>toggleTray(b.dataset.remove)));
@@ -298,4 +298,17 @@ $('#tb-flip-all').addEventListener('click',()=>document.querySelectorAll('.tb-bt
 renderThemeButtons();
 if(location.hash==='#theme-buttons'){state.cat='Theme Buttons';renderCats();renderGrid();}
 
+})();
+
+/* Sidebar */
+(function(){
+ const $=s=>document.querySelector(s);
+ const btn=$('#side-btn'),side=$('#icon-sidebar'),scrim=$('#side-scrim');
+ if(!btn||!side)return;
+ const set=open=>{side.hidden=!open;scrim.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('is-open',open);requestAnimationFrame(()=>side.classList.toggle('is-open',open));};
+ btn.addEventListener('click',()=>set(side.hidden));
+ $('#side-close').addEventListener('click',()=>set(false));
+ scrim.addEventListener('click',()=>set(false));
+ $('#side-tray').addEventListener('click',()=>{set(false);document.querySelector('.tray-open')?.click();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});
 })();
