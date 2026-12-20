@@ -1,56 +1,57 @@
 /* Frontend Frames Animation — Batch A1-A5 (checklist-correct). */
-.anm-stage{--anm-bg:#0b0d12;--anm-fg:#f4f3ee;--anm-accent:#2f5bff;position:relative;aspect-ratio:16/10;min-height:300px;overflow:hidden;border:1px solid var(--color-rule-strong);background:var(--color-sheet);color:var(--color-ink);isolation:isolate;touch-action:pan-y}
-.anm-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8%;text-align:center}
-.anm-eyebrow{margin:0;font:700 9px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)}
+.anm-stage{--anm-bg:#0b0d12;--anm-fg:#f4f3ee;--anm-accent:#2f5bff;position:relative;width:100%;max-width:100%;box-sizing:border-box;container-type:inline-size;aspect-ratio:16/10;min-height:300px;overflow:hidden;border:1px solid var(--color-rule-strong);background:var(--color-sheet);color:var(--color-ink);isolation:isolate;touch-action:pan-y}
+.anm-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8%;text-align:center;box-sizing:border-box}
+.anm-scene>*{max-width:100%;box-sizing:border-box}
+.anm-eyebrow{margin:0;font:700 clamp(8px,2.6cqw,9px) var(--font-mono);letter-spacing:.16em;overflow-wrap:break-word;text-transform:uppercase;color:var(--color-accent)}
 .anm-mark{width:42px;height:42px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
 .anm-dot{fill:var(--anm-accent);stroke:none}
-.anm-stage-btn{min-height:40px;padding:0 16px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:700 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+.anm-stage-btn{max-width:100%;min-height:40px;padding:0 16px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:700 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
 .anm-stage-btn:focus-visible{outline:2px solid var(--anm-accent);outline-offset:3px}
 /* A1 Slot Machine Odometer */
 .anm-slot{background:radial-gradient(circle at 50% 30%,#1a2030,var(--anm-bg) 70%);color:var(--anm-fg)}
 .anm-slot .anm-eyebrow{color:#7da6ff}
-.anm-slot-row{display:flex;align-items:flex-start;gap:6px;font:800 clamp(56px,13vw,92px)/1 var(--font-mono);letter-spacing:-.04em}
+.anm-slot-row{display:flex;align-items:flex-start;justify-content:center;gap:6px;max-width:100%;font:800 clamp(42px,16.5cqw,92px)/1 var(--font-mono);letter-spacing:-.04em}
 .anm-reel{display:block;height:1em;overflow:hidden}
 .anm-reel-strip{display:flex;flex-direction:column;transition:transform 1.05s cubic-bezier(.16,1,.3,1);will-change:transform}
 .anm-reel-strip i{display:block;height:1em;line-height:1;font-style:normal}
 .anm-reel--d{width:.62em;padding:0 .06em;border:1px solid rgba(244,243,238,.28);background:rgba(244,243,238,.05);box-shadow:inset 0 14px 14px -12px rgba(0,0,0,.9),inset 0 -14px 14px -12px rgba(0,0,0,.9)}
 .anm-slot-unit{margin-top:.55em;font:700 11px var(--font-mono);letter-spacing:.2em;color:#7da6ff}
-.anm-slot-word{font:700 clamp(24px,5.5vw,38px)/1 var(--font-display);color:#f4f3ee}
+.anm-slot-word{font:700 clamp(20px,8cqw,38px)/1 var(--font-display);color:#f4f3ee}
 .anm-reel--w{height:1em}
 .anm-slot .anm-stage-btn{border-color:rgba(244,243,238,.45)}
 /* A2 Character Scramble Decode */
 .anm-scramble{background:#f3f1ea;color:#0d0f14}
-.anm-scramble-word{margin:0;font:800 clamp(40px,10vw,72px)/1 var(--font-mono);letter-spacing:.06em;color:#0d0f14}
+.anm-scramble-word{margin:0;font:800 clamp(28px,12.5cqw,72px)/1 var(--font-mono);letter-spacing:.05em;white-space:nowrap;color:#0d0f14}
 .anm-scramble-word::after{content:"";display:block;width:64px;height:4px;margin:16px auto 0;background:var(--anm-accent)}
-.anm-scramble-sub{margin:0;max-width:34ch;font:400 13px/1.5 var(--font-sans,inherit);color:#565b66}
+.anm-scramble-sub{margin:0;max-width:min(34ch,100%);font:400 clamp(12px,3.9cqw,14px)/1.5 var(--font-body);color:#565b66;overflow-wrap:break-word;text-wrap:balance}
 /* A3 Variable Weight Wave */
 .anm-weight{background:var(--color-sheet)}
-.anm-weight-word{margin:0;font:400 clamp(38px,9.5vw,68px)/1 var(--font-display);letter-spacing:.01em}
+.anm-weight-word{margin:0;font:400 clamp(28px,12cqw,68px)/1 var(--font-display);white-space:nowrap;letter-spacing:.01em}
 .anm-weight-word span{display:inline-block;font-variation-settings:"wght" 400;transition:font-variation-settings .18s ease,font-weight .18s ease}
 .anm-stage.is-playing .anm-weight-word span,.anm-stage.is-settled .anm-weight-word span{animation:anm-weight-wave 2.2s cubic-bezier(.37,0,.63,1) infinite;animation-delay:calc(var(--i)*-.16s)}
 @keyframes anm-weight-wave{0%,100%{font-variation-settings:"wght" 180;font-weight:180;transform:translateY(0)}50%{font-variation-settings:"wght" 900;font-weight:900;transform:translateY(-3px)}}
-.anm-weight-scale{display:flex;align-items:center;gap:12px;width:min(78%,340px);font:700 9px var(--font-mono);letter-spacing:.16em;color:var(--color-muted)}
+.anm-weight-scale{display:flex;align-items:center;gap:12px;width:min(84%,340px);font:700 9px var(--font-mono);letter-spacing:.16em;color:var(--color-muted)}
 .anm-weight-scale i{flex:1;height:1px;background:linear-gradient(90deg,var(--color-rule-strong),var(--anm-accent))}
 /* A4 Ink Bleed Reveal */
 .anm-ink{background:linear-gradient(160deg,#f7f4ec,#ece7da);color:#0d0f14}
-.anm-ink-title{margin:0;font:700 clamp(40px,10vw,68px)/.95 var(--font-display);letter-spacing:-.03em}
+.anm-ink-title{margin:0;font:700 clamp(30px,11.5cqw,68px)/.95 var(--font-display);letter-spacing:-.03em}
 .anm-ink-title em{color:var(--anm-accent);font-style:normal}
 .anm-stage.is-playing .anm-ink-title{animation:anm-ink-bleed var(--dur) var(--ease) both}
 @keyframes anm-ink-bleed{0%{opacity:0;filter:url(#anm-ink-goo) blur(14px) contrast(1.6);transform:scale(1.04)}45%{opacity:1;filter:url(#anm-ink-goo) blur(5px) contrast(1.35)}100%{opacity:1;filter:none;transform:none}}
-.anm-ink-sub{margin:0;font:700 9px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#6a6f7a}
+.anm-ink-sub{margin:0;font:700 clamp(8px,2.6cqw,9px)/1.6 var(--font-mono);letter-spacing:.14em;overflow-wrap:break-word;text-transform:uppercase;color:#6a6f7a}
 /* A5 Marquee Velocity Skew */
 .anm-marquee{--mq-skew:0deg;background:var(--anm-bg);color:var(--anm-fg);padding-left:0;padding-right:0;cursor:grab}
 .anm-marquee:active{cursor:grabbing}
 .anm-marquee .anm-eyebrow{color:#7da6ff}
 .anm-marquee-viewport{width:100%;overflow:hidden;transform:skewX(var(--mq-skew));transition:transform .18s ease-out}
-.anm-marquee-track{display:flex;width:max-content;white-space:nowrap;font:700 clamp(30px,7.5vw,52px)/1.15 var(--font-display);animation:anm-marquee-run 14s linear infinite;will-change:transform}
+.anm-marquee-track{display:flex;width:max-content;white-space:nowrap;font:700 clamp(24px,9.5cqw,52px)/1.15 var(--font-display);animation:anm-marquee-run 14s linear infinite;will-change:transform}
 .anm-marquee-track span{padding-right:.35em}
 .anm-marquee-viewport--rev{opacity:.55}
-.anm-marquee-track--rev{font-family:var(--font-mono);font-size:clamp(13px,3vw,18px);letter-spacing:.14em;text-transform:uppercase;animation-direction:reverse;animation-duration:18s}
+.anm-marquee-track--rev{font-family:var(--font-mono);font-size:clamp(11px,3.6cqw,18px);letter-spacing:.14em;text-transform:uppercase;animation-direction:reverse;animation-duration:18s}
 @keyframes anm-marquee-run{to{transform:translateX(-50%)}}
 .anm-full{position:fixed;inset:0;z-index:100;background:var(--color-paper);transition:opacity .2s}
 .anm-full.is-leaving{opacity:0;pointer-events:none}
 .anm-full .anm-stage--full{width:100%;height:100%;min-height:0;aspect-ratio:auto;border:0}
 .anm-close{position:fixed;z-index:101;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:1px solid var(--color-rule-strong);border-radius:999px;background:var(--color-sheet);color:var(--color-ink);font:700 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
-@media(max-width:420px){.anm-stage{min-height:292px}.anm-scene{gap:13px;padding:7% 6%}.anm-marquee{padding-left:0;padding-right:0}}
+@media(max-width:420px){.anm-stage{min-height:248px}.anm-scene{gap:12px;padding:6% 5%}.anm-marquee{padding-left:0;padding-right:0}.anm-scramble-word::after{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.anm-stage *, .anm-stage *::before,.anm-stage *::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
