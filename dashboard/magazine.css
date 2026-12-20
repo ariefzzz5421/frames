@@ -894,3 +894,10 @@ body[data-drawer="open"] .drawer-backdrop{opacity:1;pointer-events:auto}
 .drawer-backdrop{will-change:opacity}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Bookmark spacing: keep clear of card edge and title */
+.story-body .bookmark-btn{top:14px;right:16px}
+.story--wide .story-body .bookmark-btn{top:14px;right:16px}
+.story-body .story-kicker{padding-right:52px}
+.story-body h3{padding-right:52px}
+@media(max-width:640px){.story-body .bookmark-btn,.story--wide .story-body .bookmark-btn{top:14px;right:16px}}
