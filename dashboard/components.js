@@ -1,4 +1,4 @@
-/* Frontend Frames Components — C1-C30.
+/* Frontend Frames Components — C1-C50.
    Self-contained interactive studies injected before magazine.js so the
    existing filters, bookmarks, brief dialog, and unified card actions apply. */
 (function(){
@@ -33,7 +33,27 @@ const ITEMS=[
  {id:'c27',code:'C27',title:'Floating Bottom Dock',slug:'floating-bottom-dock',category:'Components',tags:['dock', 'magnify', 'icons'],fpsTarget:60,description:'Floating icon dock with smooth fisheye magnification based on cursor proximity.',how:'Move across the dock; nearby icons magnify with fisheye falloff.'},
  {id:'c28',code:'C28',title:'TOC Scrollspy Pill',slug:'toc-scrollspy-pill',category:'Components',tags:['toc', 'scrollspy', 'progress'],fpsTarget:60,description:'Compact side pill showing reading progress inside a mini circular ring.',how:'Scroll the mini article; the ring and active heading track progress.'},
  {id:'c29',code:'C29',title:'Inline Toast Stack',slug:'inline-toast-stack',category:'Components',tags:['toast', 'stack', 'notifications'],fpsTarget:60,description:'Corner toast stack that fans out cleanly into individual cards on hover.',how:'Hover or tap to fan the stack; dismiss toasts one by one.'},
- {id:'c30',code:'C30',title:'Quick Peek Drawer',slug:'quick-peek-drawer',category:'Components',tags:['drawer', 'sheet', 'gesture'],fpsTarget:60,description:'Bottom sheet drawer that supports drag-down-to-dismiss gestures.',how:'Open the sheet, then drag it down or tap close to dismiss.'}
+ {id:'c30',code:'C30',title:'Quick Peek Drawer',slug:'quick-peek-drawer',category:'Components',tags:['drawer', 'sheet', 'gesture'],fpsTarget:60,description:'Bottom sheet drawer that supports drag-down-to-dismiss gestures.',how:'Open the sheet, then drag it down or tap close to dismiss.'},
+ {id:'c31',code:'C31',title:'Sparkline KPI Ticker',slug:'sparkline-kpi-ticker',category:'Components',tags:['kpi','sparkline','chart','tooltip'],fpsTarget:60,description:'Big metric card with a hoverable sparkline; every point reports its week and value in a tooltip.',how:'Hover, tap, or scrub the range to move along the sparkline; the headline metric follows the active point. Sample data, labelled in the card.'},
+ {id:'c32',code:'C32',title:'Diff Code Viewer',slug:'diff-code-viewer',category:'Components',tags:['diff','code','review','toggle'],fpsTarget:60,description:'Red/green code diff with a Split / Unified view toggle and line numbers.',how:'Switch between split columns and a unified stream; added and removed lines keep their colour coding in both.'},
+ {id:'c33',code:'C33',title:'Heatmap Streak Grid',slug:'heatmap-streak-grid',category:'Components',tags:['heatmap','streak','calendar','cobalt'],fpsTarget:60,description:'Twelve-week cobalt activity heatmap where every cell carries a date tooltip.',how:'Hover, focus, or tap any cell to read its date and session count. Sample activity, labelled in the card.'},
+ {id:'c34',code:'C34',title:'Terminal Log Stream',slug:'terminal-log-stream',category:'Components',tags:['terminal','logs','filter','stream'],fpsTarget:60,description:'Live terminal log stream with INFO / WARN / ERR filters and an auto-scroll toggle.',how:'Toggle level chips to filter the stream; new lines arrive live and auto-scroll keeps the tail in view when enabled.'},
+ {id:'c35',code:'C35',title:'Latency Ping Bar',slug:'latency-ping-bar',category:'Components',tags:['latency','uptime','status','bars'],fpsTarget:60,description:'Vertical latency bars with a 99.98% uptime readout, honestly labelled as sample data.',how:'Hover or tap a bar to read that hour of sample latency; the uptime figure is demo data, not a live probe.'},
+ {id:'c36',code:'C36',title:'JSON Collapsible Tree',slug:'json-collapsible-tree',category:'Components',tags:['json','tree','copy','developer'],fpsTarget:60,description:'Expandable JSON tree where selecting a leaf shows its path with a Copy Path action.',how:'Expand and collapse branches, tap a value to select it, then copy its exact JSON path.'},
+ {id:'c37',code:'C37',title:'Token Palette Swatch',slug:'token-palette-swatch',category:'Components',tags:['tokens','palette','color','copy'],fpsTarget:60,description:'Design-token swatches that copy as HEX, RGB, or a CSS var() reference.',how:'Pick an output format, then tap a swatch to copy that token in the chosen format.'},
+ {id:'c38',code:'C38',title:'API Key Mask Field',slug:'api-key-mask-field',category:'Components',tags:['api-key','mask','scramble','security'],fpsTarget:60,description:'Masked API key field with a scramble reveal toggle, using a clearly fake demo key.',how:'Reveal runs a character scramble before settling on the fake demo key; hide scrambles back to dots. Copy copies the demo key.'},
+ {id:'c39',code:'C39',title:'Progress Segmented Meter',slug:'progress-segmented-meter',category:'Components',tags:['meter','storage','cpu','segments'],fpsTarget:60,description:'Segmented storage and CPU breakdown meter with a selectable legend.',how:'Switch Storage / CPU, then tap a segment or legend row to inspect that share of the whole.'},
+ {id:'c40',code:'C40',title:'Keyboard Cheat Sheet',slug:'keyboard-cheat-sheet',category:'Components',tags:['keyboard','shortcuts','cheat-sheet'],fpsTarget:60,description:'Shortcut cheat sheet whose keys illuminate when pressed on a physical keyboard.',how:'Press real keys and watch them light up, or tap a keycap; the status line names the last key pressed.'},
+ {id:'c41',code:'C41',title:'Before After Curtain',slug:'before-after-curtain',category:'Components',tags:['comparison','drag','curtain','split'],fpsTarget:60,description:'Draggable split comparison curtain between a before and after scene.',how:'Drag the handle, tap the scene, or use arrow keys on the handle to sweep the comparison line.'},
+ {id:'c42',code:'C42',title:'QR Matrix Card',slug:'qr-matrix-card',category:'Components',tags:['qr','matrix','canvas','download'],fpsTarget:60,description:'Decorative QR-like matrix generated deterministically from a link hash, with tilt, copy, and PNG download.',how:'Edit the link to regenerate the matrix, tilt the card, copy the link, or download the canvas as PNG. Decorative only — not a scannable QR code.'},
+ {id:'c43',code:'C43',title:'Emoji Reaction Burst',slug:'emoji-reaction-burst',category:'Components',tags:['reactions','burst','counts','social'],fpsTarget:60,description:'Reaction bar with live counts and floating +1 bursts on every tap.',how:'Tap a reaction; its count rises and a +1 floats up from the button.'},
+ {id:'c44',code:'C44',title:'Pomodoro Ring Timer',slug:'pomodoro-ring-timer',category:'Components',tags:['pomodoro','timer','focus','ring'],fpsTarget:60,description:'Focus / Break pomodoro timer with a progress ring, start, pause, and reset.',how:'Choose Focus or Break, start the ring, pause or reset any time. An optional demo-speed toggle runs the clock sixty times faster.'},
+ {id:'c45',code:'C45',title:'Checklist Strikethrough Card',slug:'checklist-strikethrough-card',category:'Components',tags:['checklist','tasks','strikethrough'],fpsTarget:60,description:'Task checklist where checking an item draws an animated line through its label.',how:'Check items off and watch the line draw across; the progress count follows.'},
+ {id:'c46',code:'C46',title:'File Dropzone Blueprint',slug:'file-dropzone-blueprint',category:'Components',tags:['upload','dropzone','files','drag'],fpsTarget:60,description:'Dashed blueprint dropzone with real file picking and name/size preview cards. Nothing uploads.',how:'Drop files or browse; each file becomes a preview card with its real name and size, removable one by one.'},
+ {id:'c47',code:'C47',title:'Avatar Stack Expand',slug:'avatar-stack-expand',category:'Components',tags:['avatars','stack','hover','tooltip'],fpsTarget:60,description:'Overlapping initial avatars that fan out on hover with name tooltips. Sample initials only.',how:'Hover or focus the stack to fan the initials apart; each avatar reports its sample label.'},
+ {id:'c48',code:'C48',title:'Rating Half Star Bar',slug:'rating-half-star-bar',category:'Components',tags:['rating','stars','half-star','input'],fpsTarget:60,description:'Half-star rating input with a descriptive label for every half step.',how:'Drag or arrow-key the star bar in half steps; the label updates from Poor to Excellent.'},
+ {id:'c49',code:'C49',title:'Battery Signal Status',slug:'battery-signal-status',category:'Components',tags:['battery','fps','signal','online','status'],fpsTarget:60,description:'Device status panel reading real online state and measured FPS, with battery and signal when the browser exposes them.',how:'FPS is measured live, online state is real, and battery/signal show honest unavailable states when the APIs are missing.'},
+ {id:'c50',code:'C50',title:'Copy Snippet Pill',slug:'copy-snippet-pill',category:'Components',tags:['copy','snippet','npm','pill'],fpsTarget:60,description:'Install-command pill that morphs into a green check for two seconds after copying.',how:'Tap the pill to copy the command; it confirms with a green check, then settles back.'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const briefFor=x=>`# ${x.title} — Interactive Component
@@ -165,6 +185,41 @@ function genericHTML(id){
  case 'c28':return W('cmp-toc',`<div class="cmp-toc-article" data-toc-article tabindex="0">${['Intro','Motion','Layout','Colophon'].map((t,i)=>`<section data-toc-sec="${t}"><h5>${t}</h5><p>Editorial systems stay calm when spacing, rules, and one accent do the talking. Scroll to move the spy.</p></section>`).join('')}</div><div class="cmp-toc-pill"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="cmp-toc-ring" data-toc-ring cx="18" cy="18" r="15"/></svg><span data-toc-label>Intro</span></div>`);
  case 'c29':return W('cmp-toast',`<div class="cmp-toast-stack" data-toast-stack tabindex="0">${[['Saved','Brief copied to clipboard'],['Deployed','Live in 10 seconds'],['Synced','All frames up to date']].map((t,i)=>`<div class="cmp-toast" style="--i:${i}"><b>${t[0]}</b><span>${t[1]}</span><button type="button" data-toast-close aria-label="Dismiss ${t[0]}">×</button></div>`).join('')}</div><p class="cmp-x-status">Hover or tap to fan out</p>`);
  case 'c30':return W('cmp-drawer',`<button type="button" class="cmp-drawer-open" data-drawer-open>Open sheet ↑</button><div class="cmp-drawer-sheet" data-drawer><i class="cmp-drawer-grab" data-drawer-grab></i><b>Quick peek</b><p>Drag down to dismiss, or close below.</p><button type="button" data-drawer-close>Close</button></div>`);
+ case 'c31':{const pts=[42,48,45,57,61,58,72,69,84,91,88,104];
+  const xy=pts.map((v,i)=>[10+i*(300/11),100-(v-35)/75*84]);
+  return W('cmp2-card cmp2-spark',`<div class="cmp-x-head"><span>Revenue · sample data</span><b data-spark-delta>+148%</b></div><div class="cmp2-spark-metric"><strong data-spark-value>$104k</strong><span data-spark-week>Week 12</span></div><div class="cmp2-spark-wrap"><svg viewBox="0 0 320 112" aria-hidden="true"><polyline points="${xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${xy.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" data-spark-pt="${i}" class="${i===11?'is-on':''}"/>`).join('')}</svg><span class="cmp2-spark-tip" data-spark-tip>Week 12 · $104k</span></div><input type="range" min="0" max="11" step="1" value="11" data-spark-range aria-label="Scrub week"><p class="cmp-x-status">Hover a point or scrub · sample series</p>`);}
+ case 'c32':{const rows=[[' ','const theme = useTheme();','const theme = useTheme();'],['-','return <div className="old">',''],['+','','return <main className="frame">'],[' ','  <Header title={title} />','  <Header title={title} />'],['-','  <p>{legacyCopy}</p>',''],['+','','  <p>{copy}</p>'],[' ','</div>;','</main>;']];
+  const uni=rows.filter(r=>r[0]!==' '||true).map(r=>r[0]===' '?`<div class="cmp2-diff-line"><i> </i><code>${esc(r[1])}</code></div>`:r[0]==='-'?`<div class="cmp2-diff-line is-del"><i>−</i><code>${esc(r[1])}</code></div>`:`<div class="cmp2-diff-line is-add"><i>+</i><code>${esc(r[2])}</code></div>`).join('');
+  const split=rows.map(r=>`<div class="cmp2-diff-cell ${r[0]==='-'?'is-del':''}"><code>${esc(r[1])||'&nbsp;'}</code></div><div class="cmp2-diff-cell ${r[0]==='+'?'is-add':''}"><code>${esc(r[2])||'&nbsp;'}</code></div>`).join('');
+  return W('cmp2-card cmp2-diff',`<div class="cmp-x-head"><span>frame.tsx · +2 −2</span><span class="cmp2-chips"><button type="button" class="cmp2-chip is-on" data-diff-view="split">Split</button><button type="button" class="cmp2-chip" data-diff-view="unified">Unified</button></span></div><div class="cmp2-diff-split" data-diff-split>${split}</div><div class="cmp2-diff-uni" data-diff-uni hidden>${uni}</div><p class="cmp-x-status" data-diff-status>Split view</p>`);}
+ case 'c33':{const today=new Date();let cells='';
+  for(let i=0;i<84;i++){const d=new Date(today);d.setDate(today.getDate()-(83-i));const n=(i*37+11)%100;const lvl=n<18?0:n<42?1:n<66?2:n<86?3:4;const label=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · '+lvl*2+' sessions (sample)';
+   cells+=`<button type="button" class="cmp2-heat-cell is-l${lvl}" data-heat="${esc(label)}" title="${esc(label)}" aria-label="${esc(label)}"></button>`;}
+  return W('cmp2-card cmp2-heat',`<div class="cmp-x-head"><span>Last 12 weeks</span><b>Sample activity</b></div><div class="cmp2-heat-grid">${cells}</div><div class="cmp2-heat-foot"><span>Less</span><i class="is-l0"></i><i class="is-l1"></i><i class="is-l2"></i><i class="is-l3"></i><i class="is-l4"></i><span>More</span></div><p class="cmp-x-status" data-heat-status>Hover or tap a day</p>`);}
+ case 'c34':return W('cmp2-card cmp2-term',`<div class="cmp-x-head"><span>~/frames · logs</span><span class="cmp2-chips">${['INFO','WARN','ERR'].map(l=>`<button type="button" class="cmp2-chip is-on" data-log-filter="${l}" aria-pressed="true">${l}</button>`).join('')}</span></div><div class="cmp2-term-body" data-log-body aria-live="off"></div><div class="cmp2-term-foot"><button type="button" class="cmp2-chip is-on" data-log-scroll aria-pressed="true">Auto-scroll</button><button type="button" class="cmp2-chip" data-log-clear>Clear</button><span data-log-count>0 lines</span></div>`);
+ case 'c35':{const bars=[38,42,35,51,47,44,62,58,49,41,39,45,52,67,59,48,43,40,46,54,50,44,42,39];
+  return W('cmp2-card cmp2-ping',`<div class="cmp-x-head"><span>Latency · last 24h</span><b>Sample / demo data</b></div><div class="cmp2-ping-big"><strong>99.98%</strong><span>uptime (demo figure)</span></div><div class="cmp2-ping-bars">${bars.map((v,i)=>`<button type="button" style="--h:${v}%" data-ping="${String(i).padStart(2,'0')}:00 · ${v} ms (sample)" aria-label="${String(i).padStart(2,'0')}:00, ${v} milliseconds, sample"></button>`).join('')}</div><p class="cmp-x-status" data-ping-status>Hover or tap a bar · not a live probe</p>`);}
+ case 'c36':{const leaf=(path,k,v)=>`<div class="cmp2-json-leaf"><button type="button" data-json-leaf="${path}"><span>${k}:</span> <b>${v}</b></button></div>`;
+  const branch=(path,k,inner,open)=>`<div class="cmp2-json-branch"><button type="button" class="cmp2-json-toggle" data-json-toggle aria-expanded="${open}"><i>${open?'▾':'▸'}</i> ${k} <small>{…}</small></button><div class="cmp2-json-kids" ${open?'':'hidden'}>${inner}</div></div>`;
+  return W('cmp2-card cmp2-json',`<div class="cmp-x-head"><span>config.json</span><b>Sample</b></div><div class="cmp2-json-tree">${branch('theme','"theme"',leaf('theme.accent','"accent"','"#1d4ed8"')+leaf('theme.radius','"radius"','14')+branch('theme.font','"font"',leaf('theme.font.display','"display"','"Serif"')+leaf('theme.font.mono','"mono"','"Mono"'),false),true)}${branch('motion','"motion"',leaf('motion.fps','"fps"','60')+leaf('motion.reduced','"reduced"','false'),false)}${leaf('version','"version"','"1.0.0"')}</div><div class="cmp2-json-foot"><code data-json-path>theme.accent</code><button type="button" class="cmp2-btn" data-json-copy>Copy Path</button></div><p class="cmp-x-status" data-json-status>Tap a value to select its path</p>`);}
+ case 'c37':{const toks=[['accent','#1d4ed8'],['ink','#101318'],['paper','#f6f6f4'],['gold','#b45309'],['mint','#047857'],['rose','#be123c']];
+  return W('cmp2-card cmp2-tokens',`<div class="cmp-x-head"><span>Design tokens</span><span class="cmp2-chips">${['HEX','RGB','var'].map((f,i)=>`<button type="button" class="cmp2-chip ${i===0?'is-on':''}" data-token-format="${f}">${f}</button>`).join('')}</span></div><div class="cmp2-token-grid">${toks.map(t=>`<button type="button" class="cmp2-token" data-token="${t[0]}" data-hex="${t[1]}"><i style="background:${t[1]}"></i><span>--${t[0]}</span><code>${t[1]}</code></button>`).join('')}</div><p class="cmp-x-status" data-token-status>Tap a swatch to copy</p>`);}
+ case 'c38':return W('cmp2-card cmp2-key',`<div class="cmp-x-head"><span>API key</span><b>Demo key — fake</b></div><div class="cmp2-key-field"><code data-key-value>sk-demo-••••••••••••••••</code><button type="button" class="cmp2-btn" data-key-toggle aria-pressed="false">Reveal</button></div><div class="cmp-x-row"><button type="button" class="cmp2-btn" data-key-copy>Copy demo key</button><button type="button" class="cmp2-btn" data-key-regen>Regenerate demo</button></div><p class="cmp-x-status" data-key-status>Never paste a real secret into a demo</p>`);
+ case 'c39':return W('cmp2-card cmp2-meter',`<div class="cmp-x-head"><span data-meter-title>Storage · 128 GB</span><span class="cmp2-chips"><button type="button" class="cmp2-chip is-on" data-meter-mode="storage">Storage</button><button type="button" class="cmp2-chip" data-meter-mode="cpu">CPU</button></span></div><div class="cmp2-meter-bar" data-meter-bar></div><div class="cmp2-meter-legend" data-meter-legend></div><p class="cmp-x-status" data-meter-status>Sample breakdown · tap a segment</p>`);
+ case 'c40':{const rows=[['Q','W','E','R','T','Y'],['A','S','D','F','G','H'],['Shift','Space','Enter','Esc','⌫']];
+  return W('cmp2-card cmp2-cheat',`<div class="cmp-x-head"><span>Shortcuts</span><b>Press real keys</b></div>${rows.map(r=>`<div class="cmp2-cheat-row">${r.map(k=>`<button type="button" class="cmp2-cheat-key ${k.length>1?'is-wide':''}" data-cheat-key="${k}">${k}</button>`).join('')}</div>`).join('')}<p class="cmp-x-status" data-cheat-status>⌘K palette · S save · Esc close</p>`);}
+ case 'c41':return W('cmp2-curtain',`<div class="cmp2-curtain-scene" data-curtain style="--split:50%"><div class="cmp2-curtain-layer is-before"><b>Before</b><i></i></div><div class="cmp2-curtain-layer is-after"><b>After</b><i></i></div><button type="button" class="cmp2-curtain-handle" data-curtain-handle aria-label="Comparison split, use arrow keys">↔</button></div><p class="cmp-x-status" data-curtain-status>50% · drag the curtain</p>`);
+ case 'c42':return W('cmp2-card cmp2-qr',`<div class="cmp2-qr-card" data-qr-card><canvas width="250" height="250" data-qr-canvas aria-label="Decorative QR-like matrix"></canvas><b>Frames Link</b><span>Decorative matrix — not scannable</span></div><label class="cmp2-qr-link"><span>Link</span><input type="url" value="https://example.com/frames" data-qr-input aria-label="Link for matrix hash"></label><div class="cmp-x-row"><button type="button" class="cmp2-btn" data-qr-copy>Copy link</button><button type="button" class="cmp2-btn" data-qr-download>Download PNG</button></div><p class="cmp-x-status" data-qr-status>Generated from the link hash</p>`);
+ case 'c43':return W('cmp2-card cmp2-react',`<div class="cmp-x-head"><span>Reactions</span><b>Tap to burst</b></div><div class="cmp2-react-row">${[['♥','Love',128],['★','Star',64],['✦','Spark',42],['☺','Smile',87]].map(r=>`<button type="button" class="cmp2-react-btn" data-react="${r[1]}" aria-label="${r[1]} reaction"><span>${r[0]}</span><b>${r[2]}</b></button>`).join('')}</div><p class="cmp-x-status" data-react-status>Counts update live</p>`);
+ case 'c44':return W('cmp2-card cmp2-pomo',`<div class="cmp2-chips"><button type="button" class="cmp2-chip is-on" data-pomo-mode="focus">Focus 25</button><button type="button" class="cmp2-chip" data-pomo-mode="break">Break 5</button><button type="button" class="cmp2-chip" data-pomo-speed aria-pressed="false">Demo ×60</button></div><div class="cmp2-pomo-ring"><svg viewBox="0 0 120 120"><circle class="is-track" cx="60" cy="60" r="54"/><circle class="is-prog" data-pomo-prog cx="60" cy="60" r="54"/></svg><div><strong data-pomo-time>25:00</strong><span data-pomo-label>Focus</span></div></div><div class="cmp-x-row"><button type="button" class="cmp2-btn is-primary" data-pomo-start>Start</button><button type="button" class="cmp2-btn" data-pomo-reset>Reset</button></div>`);
+ case 'c45':return W('cmp2-card cmp2-check',`<div class="cmp-x-head"><span>Ship list</span><b data-check-count>1 / 5 done</b></div><div class="cmp2-check-list">${[['Sketch the frame',true],['Build the component',false],['Verify on phone',false],['Copy the brief',false],['Ship it',false]].map(t=>`<label class="cmp2-check-item ${t[1]?'is-done':''}"><input type="checkbox" ${t[1]?'checked':''}><span>${t[0]}</span></label>`).join('')}</div><p class="cmp-x-status">Check an item — the line draws itself</p>`);
+ case 'c46':return W('cmp2-card cmp2-drop',`<label class="cmp2-drop-zone" data-drop-zone><input type="file" multiple data-drop-input aria-label="Choose files"><b>Drop files here</b><span>or tap to browse · name + size only, no upload</span></label><div class="cmp2-drop-list" data-drop-list></div><p class="cmp-x-status" data-drop-status>Nothing leaves your device</p>`);
+ case 'c47':{const people=[['AR','#1d4ed8','Sample A.R.'],['BK','#b45309','Sample B.K.'],['CM','#047857','Sample C.M.'],['DN','#be123c','Sample D.N.'],['+9','#101318','9 more (sample)']];
+  return W('cmp2-card cmp2-avatars',`<div class="cmp-x-head"><span>Team</span><b>Sample initials</b></div><div class="cmp2-avatar-stack" data-avatar-stack>${people.map((p,i)=>`<button type="button" class="cmp2-avatar" style="--i:${i};--bg:${p[1]}" data-avatar="${p[2]}" title="${p[2]}" aria-label="${p[2]}">${p[0]}</button>`).join('')}</div><p class="cmp-x-status" data-avatar-status>Hover to fan out</p>`);}
+ case 'c48':return W('cmp2-card cmp2-rating',`<div class="cmp-x-head"><span>Rate this frame</span><b data-rating-value>3.5 / 5</b></div><div class="cmp2-rating-stars"><span class="is-base" aria-hidden="true">★★★★★</span><span class="is-fill" data-rating-fill aria-hidden="true">★★★★★</span><input type="range" min="0" max="5" step="0.5" value="3.5" data-rating aria-label="Rating in half stars"></div><p class="cmp2-rating-label" data-rating-label>Good</p><p class="cmp-x-status">Half-star steps · drag or arrow keys</p>`);
+ case 'c49':return W('cmp2-card cmp2-status',`<div class="cmp-x-head"><span>Device status</span><b data-status-online>—</b></div><div class="cmp2-status-grid"><div><span>FPS (measured)</span><strong data-status-fps>—</strong></div><div><span>Battery</span><strong data-status-battery>Checking…</strong></div><div><span>Signal</span><span class="cmp2-signal" data-status-signal><i></i><i></i><i></i><i></i></span><strong data-status-net>—</strong></div><div><span>Connection</span><strong data-status-conn>—</strong></div></div><button type="button" class="cmp2-btn" data-status-refresh>Refresh readings</button><p class="cmp-x-status">Unavailable APIs are labelled, never faked</p>`);
+ case 'c50':return W('cmp2-snippet',`<button type="button" class="cmp2-snippet-pill" data-snippet><code><span>$</span> npm i lucide-react</code><i data-snippet-icon>⧉</i></button><p class="cmp-x-status" data-snippet-status>Tap to copy the install command</p>`);
+
  }
  return '';
 }
@@ -377,6 +432,143 @@ function initGeneric(root){
   let drag=false,sy=0,dy=0;grab.addEventListener('pointerdown',e=>{drag=true;sy=e.clientY;dy=0;grab.setPointerCapture?.(e.pointerId);e.preventDefault();});
   grab.addEventListener('pointermove',e=>{if(!drag)return;dy=Math.max(0,e.clientY-sy);sheet.style.transform=`translateY(${dy}px)`;});
   grab.addEventListener('pointerup',()=>{drag=false;sheet.style.transform='';if(dy>64)sheet.classList.remove('is-open');});}
+ if(id==='c31'){const pts=[42,48,45,57,61,58,72,69,84,91,88,104],val=q('[data-spark-value]'),week=q('[data-spark-week]'),tip=q('[data-spark-tip]'),range=q('[data-spark-range]'),delta=q('[data-spark-delta]'),circles=qa('[data-spark-pt]');
+  const show=i=>{val.textContent='$'+pts[i]+'k';week.textContent='Week '+(i+1);tip.textContent='Week '+(i+1)+' · $'+pts[i]+'k';tip.style.left=(15+i*(70/11))+'%';tip.classList.add('is-show');range.value=String(i);delta.textContent=(pts[i]>=pts[0]?'+':'')+Math.round((pts[i]/pts[0]-1)*100)+'% vs W1';circles.forEach((c,j)=>c.classList.toggle('is-on',j===i));};
+  circles.forEach(c=>{const go=()=>show(Number(c.dataset.sparkPt));c.addEventListener('pointerenter',go);c.addEventListener('click',go);});
+  range.addEventListener('input',()=>show(Number(range.value)));show(11);}
+ if(id==='c32'){const split=q('[data-diff-split]'),uni=q('[data-diff-uni]'),status=q('[data-diff-status]');
+  qa('[data-diff-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.diffView;qa('[data-diff-view]').forEach(x=>x.classList.toggle('is-on',x===b));split.hidden=v!=='split';uni.hidden=v!=='unified';status.textContent=v==='split'?'Split view':'Unified view';}));}
+ if(id==='c33'){const status=q('[data-heat-status]');qa('[data-heat]').forEach(c=>{const go=()=>status.textContent=c.dataset.heat;c.addEventListener('pointerenter',go);c.addEventListener('focus',go);c.addEventListener('click',go);});}
+ if(id==='c34'){const body=q('[data-log-body]'),count=q('[data-log-count]'),scrollBtn=q('[data-log-scroll]');
+  const levels=new Set(['INFO','WARN','ERR']);let auto=true,step=0,visible=true;
+  const pool=[['INFO','frame rendered in 12ms'],['INFO','brief copied to clipboard'],['WARN','image missing alt text'],['INFO','route /components ready'],['ERR','fetch failed, retrying once'],['INFO','theme tokens resolved'],['WARN','long task 84ms on main thread'],['INFO','bookmark saved']];
+  const apply=()=>{let shown=0;qa('.cmp2-log-line').forEach(l=>{const on=levels.has(l.dataset.level);l.hidden=!on;if(on)shown++;});count.textContent=shown+' lines';if(auto)body.scrollTop=body.scrollHeight;};
+  const push=()=>{const [lvl,msg]=pool[step++%pool.length];const time=new Date().toLocaleTimeString('en-GB');const line=document.createElement('div');line.className='cmp2-log-line is-'+lvl.toLowerCase();line.dataset.level=lvl;line.innerHTML='<span>'+time+'</span><b>'+lvl+'</b><code></code>';line.querySelector('code').textContent=msg;body.append(line);while(body.children.length>60)body.firstElementChild.remove();apply();};
+  for(let i=0;i<6;i++)push();
+  qa('[data-log-filter]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.logFilter;levels.has(l)?levels.delete(l):levels.add(l);b.classList.toggle('is-on',levels.has(l));b.setAttribute('aria-pressed',String(levels.has(l)));apply();}));
+  scrollBtn.addEventListener('click',()=>{auto=!auto;scrollBtn.classList.toggle('is-on',auto);scrollBtn.setAttribute('aria-pressed',String(auto));if(auto)body.scrollTop=body.scrollHeight;});
+  q('[data-log-clear]').addEventListener('click',()=>{body.innerHTML='';apply();});
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;}).observe(box);
+  const timer=setInterval(()=>{if(!box.isConnected){clearInterval(timer);return;}if(visible&&!document.hidden)push();},1600);}
+ if(id==='c35'){const status=q('[data-ping-status]');qa('[data-ping]').forEach(b=>{const go=()=>{qa('[data-ping]').forEach(x=>x.classList.toggle('is-on',x===b));status.textContent=b.dataset.ping;};b.addEventListener('pointerenter',go);b.addEventListener('focus',go);b.addEventListener('click',go);});}
+ if(id==='c36'){const pathEl=q('[data-json-path]'),status=q('[data-json-status]');let selected='theme.accent';
+  qa('[data-json-toggle]').forEach(b=>b.addEventListener('click',()=>{const kids=b.nextElementSibling,open=kids.hidden;kids.hidden=!open;b.setAttribute('aria-expanded',String(open));b.querySelector('i').textContent=open?'▾':'▸';}));
+  qa('[data-json-leaf]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.jsonLeaf;pathEl.textContent=selected;qa('[data-json-leaf]').forEach(x=>x.classList.toggle('is-on',x===b));status.textContent='Selected '+selected;}));
+  qa('[data-json-leaf]')[0]?.classList.add('is-on');
+  q('[data-json-copy]').addEventListener('click',async()=>{try{await copyText(selected);status.textContent='Copied '+selected;}catch{status.textContent='Copy blocked';}});}
+ if(id==='c37'){let format='HEX';const status=q('[data-token-status]');
+  qa('[data-token-format]').forEach(b=>b.addEventListener('click',()=>{format=b.dataset.tokenFormat;qa('[data-token-format]').forEach(x=>x.classList.toggle('is-on',x===b));status.textContent='Copy format: '+format;}));
+  qa('[data-token]').forEach(b=>b.addEventListener('click',async()=>{const hex=b.dataset.hex;const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ');
+   const text=format==='HEX'?hex:format==='RGB'?'rgb('+rgb+')':'var(--'+b.dataset.token+')';
+   try{await copyText(text);status.textContent='Copied '+text;}catch{status.textContent='Copy blocked — '+text;}}));}
+ if(id==='c38'){const value=q('[data-key-value]'),toggle=q('[data-key-toggle]'),status=q('[data-key-status]');
+  let key='sk-demo-4f8c2a91b7e04d6f',shown=false,anim=0;
+  const masked=()=>'sk-demo-'+'•'.repeat(16);
+  const scramble=target=>{clearInterval(anim);const glyphs='abcdef0123456789#*+=?';let frame=0;
+   anim=setInterval(()=>{frame++;value.textContent=target.split('').map((c,i)=>i<8||frame>10||Math.random()<frame/12?c:glyphs[Math.floor(Math.random()*glyphs.length)]).join('');
+    if(frame>12){clearInterval(anim);value.textContent=target;}},45);};
+  value.textContent=masked();
+  toggle.addEventListener('click',()=>{shown=!shown;toggle.textContent=shown?'Hide':'Reveal';toggle.setAttribute('aria-pressed',String(shown));scramble(shown?key:masked());status.textContent=shown?'Fake demo key visible':'Demo key masked';});
+  q('[data-key-copy]').addEventListener('click',async()=>{try{await copyText(key);status.textContent='Demo key copied';}catch{status.textContent='Copy blocked';}});
+  q('[data-key-regen]').addEventListener('click',()=>{key='sk-demo-'+Array.from({length:16},()=>'0123456789abcdef'[Math.floor(Math.random()*16)]).join('');scramble(shown?key:masked());status.textContent='New fake demo key generated';});}
+ if(id==='c39'){const bar=q('[data-meter-bar]'),legend=q('[data-meter-legend]'),status=q('[data-meter-status]'),title=q('[data-meter-title]');
+  const data={storage:{title:'Storage · 128 GB',unit:'GB',total:128,parts:[['Apps',46,'#1d4ed8'],['Media',38,'#b45309'],['System',22,'#101318'],['Free',22,'#cbd5e1']]},
+              cpu:{title:'CPU · sample load',unit:'%',total:100,parts:[['Render',34,'#1d4ed8'],['Script',28,'#047857'],['Layout',14,'#b45309'],['Idle',24,'#cbd5e1']]}};
+  const render=mode=>{const d=data[mode];title.textContent=d.title;
+   bar.innerHTML=d.parts.map((p,i)=>`<button type="button" style="width:${p[1]/d.total*100}%;background:${p[2]}" data-meter-part="${i}" aria-label="${p[0]} ${p[1]}${d.unit}"></button>`).join('');
+   legend.innerHTML=d.parts.map((p,i)=>`<button type="button" data-meter-part="${i}"><i style="background:${p[2]}"></i>${p[0]}<b>${p[1]}${d.unit}</b></button>`).join('');
+   const pick=i=>{const p=d.parts[i];status.textContent=p[0]+' · '+p[1]+d.unit+' · '+Math.round(p[1]/d.total*100)+'% (sample)';
+    qa('[data-meter-part]').forEach(x=>x.classList.toggle('is-on',Number(x.dataset.meterPart)===i));};
+   qa('[data-meter-part]').forEach(b=>{b.addEventListener('click',()=>pick(Number(b.dataset.meterPart)));b.addEventListener('pointerenter',()=>pick(Number(b.dataset.meterPart)));});
+   pick(0);};
+  qa('[data-meter-mode]').forEach(b=>b.addEventListener('click',()=>{qa('[data-meter-mode]').forEach(x=>x.classList.toggle('is-on',x===b));render(b.dataset.meterMode);}));
+  render('storage');}
+ if(id==='c40'){const status=q('[data-cheat-status]'),keys=qa('[data-cheat-key]');
+  const light=name=>{const k=keys.find(x=>x.dataset.cheatKey.toLowerCase()===String(name).toLowerCase());if(!k)return false;
+   k.classList.add('is-lit');setTimeout(()=>k.classList.remove('is-lit'),260);status.textContent='Pressed: '+k.dataset.cheatKey;return true;};
+  keys.forEach(k=>k.addEventListener('click',()=>light(k.dataset.cheatKey)));
+  const onKey=e=>{if(!box.isConnected){removeEventListener('keydown',onKey);return;}
+   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+   light(e.key===' '?'Space':e.key==='Backspace'?'⌫':e.key);};
+  addEventListener('keydown',onKey);}
+ if(id==='c41'){const scene=q('[data-curtain]'),handle=q('[data-curtain-handle]'),status=q('[data-curtain-status]');let split=50;
+  const render=()=>{scene.style.setProperty('--split',split+'%');status.textContent=Math.round(split)+'% · drag the curtain';};
+  const fromEvent=e=>{const r=scene.getBoundingClientRect();split=Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100));render();};
+  let drag=false;scene.addEventListener('pointerdown',e=>{drag=true;scene.setPointerCapture?.(e.pointerId);fromEvent(e);});
+  scene.addEventListener('pointermove',e=>{if(drag)fromEvent(e);});
+  scene.addEventListener('pointerup',()=>drag=false);
+  handle.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){split=Math.max(4,split-4);render();e.preventDefault();}if(e.key==='ArrowRight'){split=Math.min(96,split+4);render();e.preventDefault();}});
+  render();}
+ if(id==='c42'){const canvas=q('[data-qr-canvas]'),input=q('[data-qr-input]'),status=q('[data-qr-status]'),card=q('[data-qr-card]');const ctx=canvas.getContext('2d');
+  const draw=()=>{const text=input.value||'frames';let h=2166136261;for(const c of text){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}
+   const rand=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296;};
+   const n=25,cell=canvas.width/n;ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#101318';
+   const finder=(fx,fy)=>{for(let y=0;y<7;y++)for(let x=0;x<7;x++){const edge=x===0||x===6||y===0||y===6,core=x>=2&&x<=4&&y>=2&&y<=4;if(edge||core)ctx.fillRect((fx+x)*cell,(fy+y)*cell,cell,cell);}};
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const inFinder=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!inFinder&&rand()>.52)ctx.fillRect(x*cell,y*cell,cell,cell);}
+   finder(0,0);finder(n-7,0);finder(0,n-7);};
+  input.addEventListener('input',()=>{draw();status.textContent='Matrix regenerated from link hash';});draw();
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(640px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;});
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+  q('[data-qr-copy]').addEventListener('click',async()=>{try{await copyText(input.value);status.textContent='Link copied';}catch{status.textContent='Copy blocked';}});
+  q('[data-qr-download]').addEventListener('click',()=>{canvas.toBlob(blob=>{if(!blob){status.textContent='PNG export blocked';return;}
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decorative-matrix.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);status.textContent='PNG downloaded (decorative)';},'image/png');});}
+ if(id==='c43'){const status=q('[data-react-status]');
+  qa('[data-react]').forEach(b=>b.addEventListener('click',()=>{const count=b.querySelector('b');count.textContent=String(Number(count.textContent)+1);
+   b.classList.remove('is-pop');void b.offsetWidth;b.classList.add('is-pop');
+   for(let i=0;i<3;i++){const s=document.createElement('span');s.className='cmp2-react-float';s.textContent=i===0?'+1':b.querySelector('span').textContent;
+    s.style.setProperty('--dx',(Math.random()*56-28)+'px');s.style.animationDelay=(i*70)+'ms';b.append(s);setTimeout(()=>s.remove(),1100);}
+   status.textContent=b.dataset.react+' · '+count.textContent;}));}
+ if(id==='c44'){const time=q('[data-pomo-time]'),label=q('[data-pomo-label]'),prog=q('[data-pomo-prog]'),startBtn=q('[data-pomo-start]'),speedBtn=q('[data-pomo-speed]');
+  const totals={focus:1500,break:300};let mode='focus',remaining=totals.focus,running=false,speed=1,timer=0;
+  const render=()=>{const s=Math.max(0,Math.ceil(remaining));time.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+   prog.style.strokeDashoffset=String(339.3*(1-remaining/totals[mode]));label.textContent=mode==='focus'?'Focus':'Break';};
+  const stop=()=>{running=false;clearInterval(timer);startBtn.textContent='Start';};
+  startBtn.addEventListener('click',()=>{if(running){stop();return;}running=true;startBtn.textContent='Pause';
+   timer=setInterval(()=>{remaining-=speed*.2;if(remaining<=0){remaining=0;stop();label.textContent=(mode==='focus'?'Focus':'Break')+' done ✓';}render();},200);});
+  q('[data-pomo-reset]').addEventListener('click',()=>{stop();remaining=totals[mode];render();});
+  qa('[data-pomo-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.pomoMode;qa('[data-pomo-mode]').forEach(x=>x.classList.toggle('is-on',x===b));stop();remaining=totals[mode];render();}));
+  speedBtn.addEventListener('click',()=>{speed=speed===1?60:1;speedBtn.classList.toggle('is-on',speed===60);speedBtn.setAttribute('aria-pressed',String(speed===60));});
+  render();}
+ if(id==='c45'){const count=q('[data-check-count]'),items=qa('.cmp2-check-item');
+  const sync=()=>{let done=0;items.forEach(item=>{const on=item.querySelector('input').checked;item.classList.toggle('is-done',on);if(on)done++;});
+   count.textContent=done+' / '+items.length+' done';};
+  items.forEach(item=>item.querySelector('input').addEventListener('change',sync));sync();}
+ if(id==='c46'){const zone=q('[data-drop-zone]'),input=q('[data-drop-input]'),list=q('[data-drop-list]'),status=q('[data-drop-status]');
+  const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+  const add=files=>{[...files].forEach(f=>{const card=document.createElement('div');card.className='cmp2-drop-card';
+    card.innerHTML='<span></span><b></b><button type="button" aria-label="Remove file">×</button>';
+    card.querySelector('span').textContent=f.name;card.querySelector('b').textContent=fmt(f.size);
+    card.querySelector('button').addEventListener('click',()=>{card.remove();status.textContent=list.children.length+' file(s) staged · no upload';});
+    list.append(card);});
+   status.textContent=list.children.length+' file(s) staged · no upload';};
+  input.addEventListener('change',()=>{add(input.files);input.value='';});
+  ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('is-over');}));
+  ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('is-over');}));
+  zone.addEventListener('drop',e=>add(e.dataTransfer.files));}
+ if(id==='c47'){const status=q('[data-avatar-status]');qa('[data-avatar]').forEach(b=>{const go=()=>status.textContent=b.dataset.avatar;b.addEventListener('pointerenter',go);b.addEventListener('focus',go);b.addEventListener('click',go);});}
+ if(id==='c48'){const range=q('[data-rating]'),fill=q('[data-rating-fill]'),label=q('[data-rating-label]'),value=q('[data-rating-value]');
+  const labels=['Not rated','Poor','Poor+','Fair','Fair+','Okay','Okay+','Good','Good+','Great','Excellent'];
+  const render=()=>{const v=Number(range.value);fill.style.width=(v/5*100)+'%';value.textContent=v.toFixed(1)+' / 5';label.textContent=labels[Math.round(v*2)];};
+  range.addEventListener('input',render);render();}
+ if(id==='c49'){const fpsEl=q('[data-status-fps]'),battEl=q('[data-status-battery]'),onlineEl=q('[data-status-online]'),netEl=q('[data-status-net]'),connEl=q('[data-status-conn]'),signal=q('[data-status-signal]');
+  let frames=0,last=performance.now(),visible=true,raf=0;
+  const loop=t=>{if(!box.isConnected)return;frames++;if(t-last>=1000){fpsEl.textContent=String(Math.round(frames*1000/(t-last)));frames=0;last=t;}if(visible)raf=requestAnimationFrame(loop);};
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;if(visible){last=performance.now();frames=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}}).observe(box);
+  const refresh=()=>{onlineEl.textContent=navigator.onLine?'● Online':'○ Offline';connEl.textContent=navigator.onLine?'Connected':'No connection';
+   const c=navigator.connection;
+   if(c&&c.effectiveType){const bars={'slow-2g':1,'2g':2,'3g':3,'4g':4}[c.effectiveType]||2;
+    [...signal.children].forEach((bar,i)=>bar.classList.toggle('is-on',i<bars));
+    netEl.textContent=c.effectiveType.toUpperCase()+(c.downlink?' · ~'+c.downlink+' Mbps':'');}
+   else{[...signal.children].forEach(bar=>bar.classList.remove('is-on'));netEl.textContent='Signal API unavailable';}
+   if(navigator.getBattery)navigator.getBattery().then(b=>{const show=()=>battEl.textContent=Math.round(b.level*100)+'%'+(b.charging?' ⚡':'');show();b.onlevelchange=show;b.onchargingchange=show;}).catch(()=>battEl.textContent='Battery API unavailable');
+   else battEl.textContent='Battery API unavailable';};
+  addEventListener('online',refresh);addEventListener('offline',refresh);
+  q('[data-status-refresh]').addEventListener('click',refresh);refresh();}
+ if(id==='c50'){const pill=q('[data-snippet]'),icon=q('[data-snippet-icon]'),status=q('[data-snippet-status]');let timer=0;
+  pill.addEventListener('click',async()=>{try{await copyText('npm i lucide-react');}catch{status.textContent='Copy blocked';return;}
+   pill.classList.add('is-copied');icon.textContent='✓';status.textContent='Copied · npm i lucide-react';
+   clearTimeout(timer);timer=setTimeout(()=>{pill.classList.remove('is-copied');icon.textContent='⧉';status.textContent='Tap to copy the install command';},2000);});}
+
 }
 
 function initStage(root){

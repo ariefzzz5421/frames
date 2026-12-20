@@ -1,4 +1,4 @@
-/* Frontend Frames Animation — A1-A30. */
+/* Frontend Frames Animation — A1-A50. */
 (function(){
 'use strict';
 const ITEMS=[
@@ -31,8 +31,27 @@ const ITEMS=[
  {id:'a27',code:'A27',title:'Paper Fold Unroll',slug:'paper-fold-unroll',cat:'Layout',tags:['fold','paper','list'],fpsTarget:60,dur:1.6,ease:'cubic-bezier(.22,1,.36,1)',summary:'A list panel unfolds downward like a creased accordion brochure, panel by panel.',how:'Rotate each row from -88 degrees around its top edge with alternating shade, staggered down the list.'},
  {id:'a28',code:'A28',title:'Icon State Morph',slug:'icon-state-morph',cat:'Icon',tags:['icon','morph','toggle'],fpsTarget:60,dur:0.8,ease:'cubic-bezier(.65,0,.35,1)',summary:'One SVG icon morphs smoothly between Menu and Close, Play and Pause, Sun and Moon.',how:'Animate shared strokes between states with transform and dash offsets so lines travel instead of swapping. Tap the icon.'},
  {id:'a29',code:'A29',title:'Stacked Modal Depth',slug:'stacked-modal-depth',cat:'Layout',tags:['modal','depth','stack'],fpsTarget:60,dur:1.0,ease:'cubic-bezier(.22,1,.36,1)',summary:'Opening a nested modal scales down and dims the layer beneath, building real depth.',how:'Scale the parent modal to .92 with a dim overlay while the child rises; reverse on close. Tap to nest.'},
- {id:'a30',code:'A30',title:'Pill To Modal Morph',slug:'pill-to-modal-morph',cat:'Layout',tags:['pill','modal','morph'],fpsTarget:60,dur:1.0,ease:'cubic-bezier(.22,1,.36,1)',summary:'A small Feedback pill expands directly in place into a full form card.',how:'Animate width, height, and radius from pill to card while fading fields in after the shell settles. Tap the pill.'}
-
+ {id:'a30',code:'A30',title:'Pill To Modal Morph',slug:'pill-to-modal-morph',cat:'Layout',tags:['pill','modal','morph'],fpsTarget:60,dur:1.0,ease:'cubic-bezier(.22,1,.36,1)',summary:'A small Feedback pill expands directly in place into a full form card.',how:'Animate width, height, and radius from pill to card while fading fields in after the shell settles. Tap the pill.'},
+ {id:'a31',code:'A31',title:'Radar Sonar Sweep',slug:'radar-sonar-sweep',cat:'Ambient',tags:['radar','sonar','sweep','blips'],fpsTarget:60,dur:3.4,ease:'linear',summary:'A rotating radar sweep illuminates blips as it passes, each contact fading until the next pass.',how:'Paint rings and cross axes with layered gradients, rotate a conic-gradient sweep, and phase each blip pulse to the sweep period. Tap the scope to ping.'},
+ {id:'a32',code:'A32',title:'Isometric Cube Wave',slug:'isometric-cube-wave',cat:'Ambient',tags:['isometric','cubes','sine','grid'],fpsTarget:60,dur:1.7,ease:'cubic-bezier(.37,0,.63,1)',summary:'A grid of isometric cubes rises and falls in a travelling sine wave across rows and columns.',how:'Clip each cube to a hexagon with three gradient faces, then offset a translateY wave by row plus column so the crest travels diagonally.'},
+ {id:'a33',code:'A33',title:'ASCII Noise Field',slug:'ascii-noise-field',cat:'Ambient',tags:['ascii','noise','ripple','text'],fpsTarget:60,dur:2.4,ease:'steps(1,end)',summary:'A live ASCII field ripples outward, characters thickening where the wave crest passes.',how:'Sample a sine of distance minus time per cell, map the value to a density ramp of glyphs, and redraw the pre block on a short tick. Tap to ripple again.'},
+ {id:'a34',code:'A34',title:'Blueprint Crosshair Track',slug:'blueprint-crosshair-track',cat:'Pointer',tags:['blueprint','crosshair','coordinates','pointer'],fpsTarget:60,dur:1.2,ease:'ease-out',summary:'Full-height X and Y crosshairs track the pointer over a blueprint grid with a live coordinate readout.',how:'Feed pointer position into CSS variables that place both hairlines and the target ring, and print rounded coordinates in the corner chip. Move or drag inside.'},
+ {id:'a35',code:'A35',title:'Audio Bars Synth',slug:'audio-bars-synth',cat:'Ambient',tags:['audio','bars','equalizer','peak'],fpsTarget:60,dur:1.4,ease:'cubic-bezier(.37,0,.63,1)',summary:'Sixteen synth bars dance at staggered tempos while peak dots hover and fall above each column.',how:'Give every bar its own height, duration, and negative delay; scaleY from the baseline and bob a peak dot on the same clock. Tap pause to mute the dance.'},
+ {id:'a36',code:'A36',title:'Concentric Ring Pulse',slug:'concentric-ring-pulse',cat:'Ambient',tags:['rings','pulse','breathing','halo'],fpsTarget:60,dur:2.9,ease:'cubic-bezier(.37,0,.63,1)',summary:'Concentric rings breathe outward in sequence from a cobalt core, like a calm sonar heartbeat.',how:'Nest bordered circles with increasing inset, stagger one scale-and-opacity breath per ring, and spawn a halo on tap.'},
+ {id:'a37',code:'A37',title:'Matrix Pixel Ripple',slug:'matrix-pixel-ripple',cat:'Pointer',tags:['matrix','pixels','ripple','click'],fpsTarget:60,dur:1.4,ease:'cubic-bezier(.22,1,.36,1)',summary:'Tapping any cell sends a ripple through the pixel matrix, each ring lighting a beat after the last.',how:'On click, measure every cell distance from the tapped cell, store it as a delay variable, and replay one scale-and-glow keyframe across the grid.'},
+ {id:'a38',code:'A38',title:'Orbital Path Nodes',slug:'orbital-path-nodes',cat:'Ambient',tags:['orbit','satellites','ellipse','depth'],fpsTarget:60,dur:3.2,ease:'linear',summary:'Three satellites ride tilted elliptical orbits, swelling as they swing in front and shrinking behind.',how:'Place each satellite on an offset-path ellipse inside a tilted wrapper, and sync a scale-and-opacity depth cycle to the same period. Tap to pause the system.'},
+ {id:'a39',code:'A39',title:'Scanline CRT Shimmer',slug:'scanline-crt-shimmer',cat:'Ambient',tags:['crt','scanlines','sheen','dark-card'],fpsTarget:60,dur:3.6,ease:'cubic-bezier(.65,0,.35,1)',summary:'A dark CRT card hums with scanlines while a diagonal sheen sweeps the glass.',how:'Layer a repeating-linear-gradient for scanlines, translate a rotated sheen band across on a loop, and flicker the title a single frame. Tap to power down.'},
+ {id:'a40',code:'A40',title:'Gradient Mesh Drift',slug:'gradient-mesh-drift',cat:'Ambient',tags:['gradient-mesh','drift','parallax','pointer'],fpsTarget:60,dur:3.0,ease:'cubic-bezier(.37,0,.63,1)',summary:'Cobalt and cream mesh nodes drift slowly behind the headline and lean with the pointer.',how:'Build each node from a soft radial gradient, drift it on a long alternate loop, and parallax the wrappers at different depths from pointer position.'},
+ {id:'a41',code:'A41',title:'Confetti Minimal Burst',slug:'confetti-minimal-burst',cat:'Feedback',tags:['confetti','burst','celebration','click'],fpsTarget:60,dur:1.0,ease:'cubic-bezier(.16,1,.3,1)',summary:'A restrained monochrome-and-cobalt geometric burst fires from the tap point and settles clean.',how:'Spawn capped geometric pieces with random angle, distance, and spin variables, animate transform and opacity only, and remove each piece on animation end.'},
+ {id:'a42',code:'A42',title:'Checkbox Spring Stroke',slug:'checkbox-spring-stroke',cat:'Feedback',tags:['checkbox','spring','check','stroke'],fpsTarget:60,dur:0.8,ease:'cubic-bezier(.34,1.56,.64,1)',summary:'The checkbox springs with a squash-and-stretch bounce while the check stroke draws itself in.',how:'Toggle a class that fills the box, runs a damped scale keyframe, and draws the check via stroke-dashoffset a beat later. Tap any row.'},
+ {id:'a43',code:'A43',title:'Error Shake Damped',slug:'error-shake-damped',cat:'Feedback',tags:['error','shake','validation','form'],fpsTarget:60,dur:0.9,ease:'cubic-bezier(.36,.07,.19,.97)',summary:'An invalid field shakes with damped oscillation, each swing smaller until it settles on the error.',how:'Replay a decaying translateX keyframe, tint the border, and reveal the message; typing a valid value clears the state. Tap Validate to shake again.'},
+ {id:'a44',code:'A44',title:'Scroll Parallax Layers',slug:'scroll-parallax-layers',cat:'Scroll',tags:['scroll','parallax','layers','depth'],fpsTarget:60,dur:1.6,ease:'ease-out',summary:'Three layers drift at different speeds inside a scrollable stage, cards floating over orbs and rings.',how:'Read the inner container scrollTop into a CSS variable and translate background, mid, and foreground layers by different negative factors. Scroll inside the stage.'},
+ {id:'a45',code:'A45',title:'Progress Path Drawing',slug:'progress-path-drawing',cat:'Scroll',tags:['scroll','svg-path','progress','drawing'],fpsTarget:60,dur:2.2,ease:'cubic-bezier(.65,0,.35,1)',summary:'A winding SVG path draws itself in exact sync with the container scroll, dot riding the tip.',how:'Measure the path length once, map scroll fraction to stroke-dashoffset, and move the tip dot with getPointAtLength. Scroll inside the stage.'},
+ {id:'a46',code:'A46',title:'Success Pulse Halo',slug:'success-pulse-halo',cat:'Feedback',tags:['success','save','halo','check'],fpsTarget:60,dur:1.2,ease:'cubic-bezier(.34,1.56,.64,1)',summary:'Save flips to a drawn check while twin halos pulse outward from the button and fade.',how:'Swap label and fill on success, draw the check stroke, and expand two ring copies with a stagger before resetting. Tap Save.'},
+ {id:'a47',code:'A47',title:'Skeleton Diagonal Shimmer',slug:'skeleton-diagonal-shimmer',cat:'Layout',tags:['skeleton','shimmer','loading','editorial'],fpsTarget:60,dur:1.9,ease:'cubic-bezier(.65,0,.35,1)',summary:'An editorial skeleton card shimmers diagonally, then crossfades into the loaded story.',how:'Build avatar, lines, and image block from muted shapes, sweep a rotated sheen band, and fade the real content over the ghost. Tap to toggle loaded.'},
+ {id:'a48',code:'A48',title:'Notification Bell Swing',slug:'notification-bell-swing',cat:'Icon',tags:['bell','notification','pendulum','badge'],fpsTarget:60,dur:1.45,ease:'cubic-bezier(.36,.07,.19,.97)',summary:'The bell swings like a damped pendulum from its crown while the badge pops with each new alert.',how:'Set transform-origin at the bell crown, decay the rotate keyframes swing by swing, and pop the count badge on the first beat. Tap the bell.'},
+ {id:'a49',code:'A49',title:'Battery Charge Flow',slug:'battery-charge-flow',cat:'Feedback',tags:['battery','charge','progress','pulse'],fpsTarget:60,dur:2.4,ease:'ease-out',summary:'The battery fills with a pulsing cobalt flow, percentage counting up to a glowing full charge.',how:'Drive fill width and the counter from one eased value, pulse brightness while charging, and glow the shell at one hundred percent. Tap to recharge.'},
+ {id:'a50',code:'A50',title:'Page Turn Corner Peek',slug:'page-turn-corner-peek',cat:'Layout',tags:['page-turn','corner','peek','hover'],fpsTarget:60,dur:1.0,ease:'cubic-bezier(.22,1,.36,1)',summary:'The page corner lifts on hover and folds further on tap, peeking at the next page beneath.',how:'Clip a gradient fold triangle into the corner, grow it on hover and again on toggle, and fade the hidden next-page note in under the fold.'}
 ];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const briefFor=x=>`# ${x.title} — Animation Study
@@ -94,6 +113,26 @@ function art(x){
   case 'a28':return `<div class="anm-scene anm-iconmorph"><p class="anm-eyebrow">A28 · Tap the icon</p><button type="button" class="anm-morph-btn" data-anm-morph data-state="menu" aria-label="Morph icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-l1" d="M12 16 H36"/><path class="m-l2" d="M12 24 H36"/><path class="m-l3" d="M12 32 H36"/><circle class="m-sun" cx="24" cy="24" r="7"/></svg></button><p class="anm-morph-label" data-anm-morph-label>Menu → Close</p></div>`;
   case 'a29':return `<div class="anm-scene anm-stack"><p class="anm-eyebrow">A29 · Stacked depth</p><div class="anm-stack-wrap" data-anm-stack><div class="anm-modal is-parent"><b>Settings</b><span>Parent layer</span><button type="button" class="anm-stage-btn" data-anm-nest>Open nested</button></div><div class="anm-modal is-child"><b>Confirm</b><span>Nested layer</span><button type="button" class="anm-stage-btn" data-anm-unnest>Close</button></div></div></div>`;
   case 'a30':return `<div class="anm-scene anm-pill"><p class="anm-eyebrow">A30 · Pill to modal</p><div class="anm-pill-box" data-anm-pill><button type="button" class="anm-pill-btn" data-anm-pill-open>Feedback</button><div class="anm-pill-form"><b>Feedback</b><label>Your note<input type="text" placeholder="Make it cool…" aria-label="Feedback note"></label><button type="button" class="anm-stage-btn" data-anm-pill-close>Send ✓</button></div></div></div>`;
+  case 'a31':return `<div class="anm-scene anm-radar" data-anm-radar><p class="anm-eyebrow">A31 · Tap to ping</p><div class="anm-radar-scope">${[[68,30,.55],[30,62,1.7],[78,74,2.5],[44,22,.2],[58,84,2.95]].map(b=>`<i class="anm-blip" style="left:${b[0]}%;top:${b[1]}%;--d:${b[2]}s"></i>`).join('')}</div></div>`;
+  case 'a32':return `<div class="anm-scene anm-cubes-scene"><p class="anm-eyebrow">A32 · Sine wave grid</p><div class="anm-cubes" aria-hidden="true">${Array.from({length:24},(_,n)=>`<i class="anm-cube" style="--i:${(n%6)+Math.floor(n/6)}"></i>`).join('')}</div></div>`;
+  case 'a33':return `<div class="anm-scene anm-ascii" data-anm-ascii-scene><p class="anm-eyebrow">A33 · Tap to ripple</p><pre class="anm-ascii-field" data-anm-ascii aria-hidden="true"></pre></div>`;
+  case 'a34':return `<div class="anm-scene anm-blueprint"><p class="anm-eyebrow">A34 · Move to track</p><div class="anm-blue-field" data-anm-blueprint><span class="anm-blue-note">Plan 01</span><i class="anm-blue-x"></i><i class="anm-blue-y"></i><i class="anm-blue-target"></i><span class="anm-blue-coords" data-anm-coords>X 298 · Y 065</span></div></div>`;
+  case 'a35':return `<div class="anm-scene anm-audio" data-anm-audio-scene><p class="anm-eyebrow">A35 · Synth bars</p><div class="anm-bars" aria-hidden="true">${[46,72,58,88,64,96,52,80,42,74,92,60,84,50,70,56].map((h,i)=>`<span class="anm-bar" style="--h:${h}%;--i:${i}"><i></i><b></b></span>`).join('')}</div><button type="button" class="anm-stage-btn" data-anm-audio aria-pressed="false">Pause</button></div>`;
+  case 'a36':return `<div class="anm-scene anm-rings" data-anm-rings><p class="anm-eyebrow">A36 · Tap to pulse</p><div class="anm-ring-stack">${[0,1,2,3,4].map(i=>`<i class="anm-ring" style="--i:${i}"></i>`).join('')}<i class="anm-ring-core"></i></div></div>`;
+  case 'a37':return `<div class="anm-scene anm-pixels-scene"><p class="anm-eyebrow">A37 · Tap a cell</p><div class="anm-pixels" data-anm-pixels>${Array.from({length:60},(_,n)=>`<button type="button" class="anm-pixel ${[4,5,13,16,22,27,32,37,43,46,54,55].includes(n)?'is-on':''}" data-anm-pixel="${n}" aria-label="Pixel ${n+1}"></button>`).join('')}</div></div>`;
+  case 'a38':return `<div class="anm-scene anm-orbital" data-anm-orbital><p class="anm-eyebrow">A38 · Tap to pause</p><div class="anm-orbit-system"><i class="anm-orbit-path" style="--tilt:-16deg"></i><i class="anm-orbit-path" style="--tilt:26deg"></i><i class="anm-orbit-path" style="--tilt:52deg"></i><i class="anm-planet"></i><span class="anm-sat" style="--tilt:-16deg;--od:5.2s"><i></i></span><span class="anm-sat is-b" style="--tilt:26deg;--od:7.4s"><i></i></span><span class="anm-sat is-c" style="--tilt:52deg;--od:9.6s"><i></i></span></div></div>`;
+  case 'a39':return `<div class="anm-scene anm-crt"><p class="anm-eyebrow">A39 · Tap the screen</p><div class="anm-crt-card" data-anm-crt role="button" tabindex="0" aria-pressed="false"><p class="anm-eyebrow">Channel 60</p><h4>Signal found.</h4><p>Scanlines · Sheen · 60 FPS</p></div></div>`;
+  case 'a40':return `<div class="anm-scene anm-mesh" data-anm-mesh>${[16,-12,9,-7].map((d,i)=>`<span class="anm-mesh-node" style="--depth:${d}px;--i:${i}"><i></i></span>`).join('')}<p class="anm-eyebrow">A40 · Move to lean</p><h4>Mesh drift</h4></div>`;
+  case 'a41':return `<div class="anm-scene anm-confetti" data-anm-confetti-scene><p class="anm-eyebrow">A41 · Minimal burst</p><h4>Shipped.</h4><button type="button" class="anm-stage-btn" data-anm-confetti>Celebrate</button><div class="anm-confetti-layer" data-anm-confetti-layer></div></div>`;
+  case 'a42':return `<div class="anm-scene anm-checks"><p class="anm-eyebrow">A42 · Tap a row</p><div class="anm-check-list">${['Design the frame','Ship the motion','Verify on phone'].map(t=>`<button type="button" class="anm-check-row" data-anm-check aria-pressed="false"><span class="anm-check-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 L10 18 L19.5 6"/></svg></span><span class="anm-check-label">${t}</span></button>`).join('')}</div></div>`;
+  case 'a43':return `<div class="anm-scene anm-error"><p class="anm-eyebrow">A43 · Damped shake</p><div class="anm-error-card is-error" data-anm-error-card><label for="anm-error-input-${x.id}">Email address</label><div class="anm-error-row"><input id="anm-error-input-${x.id}" data-anm-error-input type="text" value="frames@" autocomplete="off" aria-label="Email address"><button type="button" data-anm-validate>Validate</button></div><p class="anm-error-msg" data-anm-error-msg>Enter a valid email address.</p></div></div>`;
+  case 'a44':return `<div class="anm-scene anm-parallax"><p class="anm-eyebrow">A44 · Scroll inside</p><div class="anm-scroll-wrap"><span class="anm-scroll-chip">Scroll ↓</span><div class="anm-para-scroll" data-anm-para><div class="anm-para-inner"><div class="anm-para-layer is-bg"><i class="anm-para-orb" style="left:6%;top:26px;width:118px;height:118px"></i><i class="anm-para-orb" style="right:4%;top:210px;width:84px;height:84px"></i><i class="anm-para-orb" style="left:38%;top:330px;width:64px;height:64px"></i></div><div class="anm-para-layer is-mid"><i class="anm-para-ring" style="right:12%;top:52px;width:96px;height:96px"></i><i class="anm-para-ring" style="left:8%;top:238px;width:72px;height:72px"></i><i class="anm-para-ring" style="right:30%;top:356px;width:54px;height:54px"></i></div><div class="anm-para-cards">${[['Layer one','Foreground · 01'],['Layer two','Foreground · 02'],['Layer three','Foreground · 03'],['Layer four','Foreground · 04']].map(c=>`<div class="anm-para-card"><span>${c[1]}</span><b>${c[0]}</b></div>`).join('')}</div></div></div></div></div>`;
+  case 'a45':return `<div class="anm-scene anm-pathdraw"><p class="anm-eyebrow">A45 · Scroll the path</p><div class="anm-scroll-wrap"><span class="anm-scroll-chip" data-anm-path-pct>0%</span><div class="anm-path-scroll" data-anm-path-scroll><div class="anm-path-inner"><div class="anm-path-rail"><svg viewBox="0 0 76 176" aria-hidden="true"><path class="anm-path-track" d="M38 8 C 64 38, 12 66, 38 96 S 64 148, 38 168"/><path class="anm-path-prog" data-anm-path-prog d="M38 8 C 64 38, 12 66, 38 96 S 64 148, 38 168"/><circle class="anm-path-dot" data-anm-path-dot cx="38" cy="8" r="5"/></svg></div><div class="anm-path-rows">${[['Sketch','Step · 01'],['Build','Step · 02'],['Polish','Step · 03'],['Ship','Step · 04']].map(c=>`<div class="anm-path-row"><span>${c[1]}</span><b>${c[0]}</b></div>`).join('')}</div></div></div></div></div>`;
+  case 'a46':return `<div class="anm-scene anm-success" data-anm-success-scene><p class="anm-eyebrow">A46 · Success halo</p><h4>Save the frame</h4><button type="button" class="anm-save-btn" data-anm-save><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 L10 18 L19.5 6"/></svg><span data-anm-save-label>Save</span><i class="anm-save-halo"></i><i class="anm-save-halo"></i></button></div>`;
+  case 'a47':return `<div class="anm-scene anm-skeleton"><p class="anm-eyebrow">A47 · Tap to load</p><div class="anm-skel-card" data-anm-skel role="button" tabindex="0" aria-pressed="false"><div class="anm-skel-ghost"><div class="anm-skel-head"><i class="anm-skel-avatar"></i><div class="anm-skel-lines"><i></i><i></i></div></div><i class="anm-skel-block"></i><div class="anm-skel-lines is-foot"><i></i><i></i></div></div><div class="anm-skel-real"><p class="anm-eyebrow">Loaded · Issue 001</p><b>The frame arrives.</b><p>Skeleton first, story second — the layout never jumps while content loads.</p></div></div></div>`;
+  case 'a48':return `<div class="anm-scene anm-bell-scene"><p class="anm-eyebrow">A48 · Tap the bell</p><button type="button" class="anm-bell-btn" data-anm-bell aria-label="Notification bell"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 a3 3 0 0 1 3 3 c6 1.6 9 6 9 13 l1.6 9 H10.4 L12 22 c0-7 3-11.4 9-13 a3 3 0 0 1 3-3 Z"/><path d="M19.5 38 a4.8 4.8 0 0 0 9 0"/></svg><span class="anm-bell-badge" data-anm-bell-badge>3</span></button></div>`;
+  case 'a49':return `<div class="anm-scene anm-battery" data-anm-battery-scene><p class="anm-eyebrow">A49 · Tap to recharge</p><div class="anm-battery-row"><div class="anm-battery-shell" data-anm-battery><div class="anm-battery-fill"></div><svg class="anm-battery-bolt" viewBox="0 0 24 32" aria-hidden="true"><path d="M14 1 L4 18 H11 L8 31 L21 12 H13.5 Z"/></svg></div><p class="anm-battery-pct"><span data-anm-battery-pct>18</span><small>%</small></p></div></div>`;
+  case 'a50':return `<div class="anm-scene anm-page-scene"><p class="anm-eyebrow">A50 · Hover, then tap corner</p><div class="anm-page" data-anm-page><div class="anm-page-front"><p class="anm-eyebrow">Chapter 01</p><b>The corner lifts.</b><p>A peek at what waits on the next page, before you commit to the turn.</p></div><p class="anm-page-next">Next: Chapter 02 — Motion, measured.</p><button type="button" class="anm-page-corner" data-anm-page-corner aria-label="Peek at next page" aria-pressed="false"></button></div></div>`;
  }
  return '';
 }
@@ -240,6 +279,158 @@ function bindPointer(stageEl){
  }
 }
 
+/* A33 ASCII field */
+function asciiField(stageEl,staticOnly=false){
+ const el=stageEl.querySelector('[data-anm-ascii]');if(!el)return;
+ clearInterval(stageEl._asciiTimer);
+ const ramp=' .·:;+*#@',cols=30,rows=9;
+ const frame=t=>{
+  let out='';
+  for(let y=0;y<rows;y++){for(let x=0;x<cols;x++){
+   const dx=(x-cols/2)/(cols/2),dy=(y-rows/2)/(rows/2),d=Math.hypot(dx,dy*1.7);
+   const v=.5+.5*Math.sin(d*10-t*4.2+Math.sin(x*.32)*.7);
+   out+=ramp[Math.min(ramp.length-1,Math.floor(v*ramp.length))];
+  }out+='\n';}
+  el.textContent=out.trimEnd();
+ };
+ if(reduced.matches||staticOnly){frame(1.2);return;}
+ let tick=0;frame(0);
+ stageEl._asciiTimer=setInterval(()=>{tick++;frame(tick*.24);if(tick>=26)clearInterval(stageEl._asciiTimer);},90);
+}
+/* A37 pixel ripple */
+function ripplePixels(stageEl,idx=27){
+ const grid=stageEl.querySelector('[data-anm-pixels]');if(!grid)return;
+ const cx=idx%10,cy=Math.floor(idx/10);
+ [...grid.children].forEach((cell,n)=>{cell.style.setProperty('--d',Math.round(Math.hypot(n%10-cx,Math.floor(n/10)-cy)));});
+ grid.classList.remove('is-rippling');void grid.offsetWidth;grid.classList.add('is-rippling');
+ clearTimeout(stageEl._rippleTimer);stageEl._rippleTimer=setTimeout(()=>grid.classList.remove('is-rippling'),1600);
+}
+/* A41 confetti burst */
+function confettiBurst(stageEl,xPct=50,yPct=42){
+ const layer=stageEl.querySelector('[data-anm-confetti-layer]');if(!layer||reduced.matches)return;
+ const colors=['#0d0f14','#2f5bff','#7da6ff','#c9c4b4'],shapes=['','is-circle','is-tri','is-bar'];
+ for(let n=0;n<30;n++){
+  const piece=document.createElement('i'),angle=Math.random()*Math.PI*2,dist=70+Math.random()*150;
+  piece.className='anm-confetto '+shapes[n%shapes.length];
+  piece.style.left=xPct+'%';piece.style.top=yPct+'%';
+  piece.style.setProperty('--c',colors[n%colors.length]);
+  piece.style.setProperty('--tx',(Math.cos(angle)*dist).toFixed(0)+'px');
+  piece.style.setProperty('--ty',(Math.sin(angle)*dist*.72+44).toFixed(0)+'px');
+  piece.style.setProperty('--rot',((Math.random()*560-280)|0)+'deg');
+  layer.append(piece);piece.addEventListener('animationend',()=>piece.remove());
+ }
+ while(layer.children.length>90)layer.firstChild.remove();
+}
+/* A43 error shake */
+function shakeError(stageEl){
+ const card=stageEl.querySelector('[data-anm-error-card]'),input=stageEl.querySelector('[data-anm-error-input]'),msg=stageEl.querySelector('[data-anm-error-msg]');
+ if(!card||!input)return;
+ const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+ card.classList.toggle('is-valid',valid);card.classList.toggle('is-error',!valid);
+ msg.textContent=valid?'Looks good — address accepted.':'Enter a valid email address.';
+ if(valid||reduced.matches)return;
+ card.classList.remove('is-shaking');void card.offsetWidth;card.classList.add('is-shaking');
+ card.addEventListener('animationend',()=>card.classList.remove('is-shaking'),{once:true});
+}
+/* A46 success halo */
+function successPulse(stageEl){
+ const scene=stageEl.querySelector('[data-anm-success-scene]'),label=stageEl.querySelector('[data-anm-save-label]');
+ if(!scene)return;
+ clearTimeout(stageEl._succTimer);
+ scene.classList.remove('is-success');void scene.offsetWidth;scene.classList.add('is-success');
+ if(label)label.textContent='Saved';
+ stageEl._succTimer=setTimeout(()=>{scene.classList.remove('is-success');if(label)label.textContent='Save';},2500);
+}
+/* A48 bell swing */
+function ringBell(stageEl,increment=false){
+ const btn=stageEl.querySelector('[data-anm-bell]'),badge=stageEl.querySelector('[data-anm-bell-badge]');
+ if(!btn)return;
+ if(increment&&badge)badge.textContent=String(Math.min(9,(parseInt(badge.textContent,10)||0)+1));
+ btn.classList.remove('is-ringing');void btn.offsetWidth;btn.classList.add('is-ringing');
+ btn.addEventListener('animationend',()=>btn.classList.remove('is-ringing'),{once:true});
+}
+/* A49 battery charge */
+function chargeBattery(stageEl){
+ const shell=stageEl.querySelector('[data-anm-battery]'),pct=stageEl.querySelector('[data-anm-battery-pct]');
+ if(!shell||!pct)return;
+ clearInterval(stageEl._battTimer);
+ const set=v=>{shell.style.setProperty('--charge',v+'%');pct.textContent=String(v);};
+ if(reduced.matches){set(100);shell.classList.add('is-full');shell.classList.remove('is-charging');return;}
+ shell.classList.remove('is-full');shell.classList.add('is-charging');set(18);
+ let tick=0;const total=52;
+ stageEl._battTimer=setInterval(()=>{
+  tick++;const t=Math.min(1,tick/total),v=Math.round(18+82*(1-Math.pow(1-t,3)));
+  set(v);
+  if(t>=1){clearInterval(stageEl._battTimer);shell.classList.remove('is-charging');shell.classList.add('is-full');}
+ },42);
+}
+/* A47 skeleton load cycle */
+function skeletonCycle(stageEl){
+ const card=stageEl.querySelector('[data-anm-skel]');if(!card)return;
+ clearTimeout(stageEl._skelTimer);
+ if(reduced.matches){card.classList.add('is-loaded');card.setAttribute('aria-pressed','true');return;}
+ card.classList.remove('is-loaded');card.setAttribute('aria-pressed','false');
+ stageEl._skelTimer=setTimeout(()=>{card.classList.add('is-loaded');card.setAttribute('aria-pressed','true');},1550);
+}
+/* A45 path sync + auto scroll */
+function pathSync(stageEl){
+ const scroller=stageEl.querySelector('[data-anm-path-scroll]'),prog=stageEl.querySelector('[data-anm-path-prog]'),dot=stageEl.querySelector('[data-anm-path-dot]'),pct=stageEl.querySelector('[data-anm-path-pct]');
+ if(!scroller||!prog)return;
+ let len=260;try{len=prog.getTotalLength()||260;}catch(_err){}
+ const max=Math.max(1,scroller.scrollHeight-scroller.clientHeight);
+ const frac=Math.max(0,Math.min(1,scroller.scrollTop/max));
+ prog.style.strokeDasharray=String(len);prog.style.strokeDashoffset=String(len*(1-frac));
+ try{const pt=prog.getPointAtLength(len*frac);dot.setAttribute('cx',pt.x.toFixed(1));dot.setAttribute('cy',pt.y.toFixed(1));}catch(_err){}
+ if(pct)pct.textContent=Math.round(frac*100)+'%';
+}
+function pathAuto(stageEl){
+ const scroller=stageEl.querySelector('[data-anm-path-scroll]');if(!scroller)return;
+ cancelAnimationFrame(stageEl._pathRaf);
+ const max=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+ if(reduced.matches){scroller.scrollTop=max;pathSync(stageEl);return;}
+ const start=performance.now(),dur=1900;scroller.scrollTop=0;pathSync(stageEl);
+ const step=now=>{
+  const t=Math.min(1,(now-start)/dur),ease=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  scroller.scrollTop=max*ease;pathSync(stageEl);
+  if(t<1)stageEl._pathRaf=requestAnimationFrame(step);
+ };
+ stageEl._pathRaf=requestAnimationFrame(step);
+}
+/* Pointer / scroll binds A34, A40, A43, A44, A45 */
+function bindNew(stageEl){
+ if(stageEl._nBound)return;stageEl._nBound=true;
+ const id=stageEl.dataset.animationStage;
+ if(id==='a34'){
+  const field=stageEl.querySelector('[data-anm-blueprint]'),coords=stageEl.querySelector('[data-anm-coords]');
+  const move=e=>{const r=field.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));field.style.setProperty('--cx',(x*100)+'%');field.style.setProperty('--cy',(y*100)+'%');coords.textContent='X '+String(Math.round(x*480)).padStart(3,'0')+' · Y '+String(Math.round(y*172)).padStart(3,'0');};
+  field.addEventListener('pointermove',move);field.addEventListener('pointerdown',move);
+ }
+ if(id==='a40'){
+  const scene=stageEl.querySelector('[data-anm-mesh]');
+  scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();scene.style.setProperty('--mx',(((e.clientX-r.left)/r.width-.5)*2).toFixed(3));scene.style.setProperty('--my',(((e.clientY-r.top)/r.height-.5)*2).toFixed(3));});
+  scene.addEventListener('pointerleave',()=>{scene.style.setProperty('--mx','0');scene.style.setProperty('--my','0');});
+ }
+ if(id==='a43'){
+  const input=stageEl.querySelector('[data-anm-error-input]');
+  input.addEventListener('input',()=>{
+   const card=stageEl.querySelector('[data-anm-error-card]'),msg=stageEl.querySelector('[data-anm-error-msg]');
+   const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+   card.classList.toggle('is-valid',valid);card.classList.toggle('is-error',!valid);
+   msg.textContent=valid?'Looks good — address accepted.':'Enter a valid email address.';
+  });
+ }
+ if(id==='a44'){
+  const scroller=stageEl.querySelector('[data-anm-para]');
+  const sync=()=>scroller.style.setProperty('--sy',String(Math.round(scroller.scrollTop)));
+  scroller.addEventListener('scroll',sync,{passive:true});sync();
+ }
+ if(id==='a45'){
+  const scroller=stageEl.querySelector('[data-anm-path-scroll]');
+  scroller.addEventListener('scroll',()=>pathSync(stageEl),{passive:true});
+  ['wheel','touchstart','pointerdown'].forEach(ev=>scroller.addEventListener(ev,()=>cancelAnimationFrame(stageEl._pathRaf),{passive:true}));
+  pathSync(stageEl);
+ }
+}
 function play(stageEl){
  const x=ITEMS.find(i=>i.id===stageEl?.dataset.animationStage);if(!stageEl||!x)return 0;
  clearTimeout(stageEl._anmTimer);
@@ -250,6 +441,17 @@ function play(stageEl){
  if(x.id==='a5')bindMarquee(stageEl);
  if(x.id==='a8')typeLoop(stageEl);
  if(['a11','a12','a13','a14','a15','a17','a19','a20'].includes(x.id))bindPointer(stageEl);
+ if(['a34','a40','a43','a44','a45'].includes(x.id))bindNew(stageEl);
+ if(x.id==='a33')asciiField(stageEl);
+ if(x.id==='a37')ripplePixels(stageEl);
+ if(x.id==='a41')confettiBurst(stageEl);
+ if(x.id==='a42'){const row=stageEl.querySelector('[data-anm-check]');if(row){row.classList.add('is-checked');row.setAttribute('aria-pressed','true');}}
+ if(x.id==='a43')shakeError(stageEl);
+ if(x.id==='a45')pathAuto(stageEl);
+ if(x.id==='a46')successPulse(stageEl);
+ if(x.id==='a47')skeletonCycle(stageEl);
+ if(x.id==='a48')ringBell(stageEl);
+ if(x.id==='a49')chargeBattery(stageEl);
  if(reduced.matches){stageEl.classList.add('is-settled');return 0;}
  stageEl.classList.add('is-playing');
  const total=Math.round(x.dur*1000)+160;
@@ -280,6 +482,10 @@ if('IntersectionObserver' in window&&!reduced.matches){
 }else{
  document.querySelectorAll('[data-animation-stage]').forEach(s=>{s.classList.add('is-settled');if(s.dataset.animationStage==='a1')rollSlot(s);});
 }
+document.querySelectorAll('#stories [data-animation-stage]').forEach(s=>{
+ if(['a34','a40','a43','a44','a45'].includes(s.dataset.animationStage))bindNew(s);
+ if(s.dataset.animationStage==='a33')asciiField(s,true);
+});
 function openFull(x){
  document.querySelector('.anm-full')?.remove();
  const wrap=document.createElement('div');wrap.className='anm-full';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label',x.title+' full preview');
@@ -288,11 +494,12 @@ function openFull(x){
  const st=wrap.querySelector('[data-animation-stage]'),closeBtn=wrap.querySelector('.anm-close');
  requestAnimationFrame(()=>play(st));closeBtn.focus();
  let closed=false,auto=0;
- const close=()=>{if(closed)return;closed=true;clearTimeout(auto);clearTimeout(st._anmTimer);clearInterval(st._scrTimer);wrap.classList.add('is-leaving');setTimeout(()=>{wrap.remove();document.body.style.overflow='';},200);removeEventListener('keydown',keys);};
+ const close=()=>{if(closed)return;closed=true;clearTimeout(auto);clearTimeout(st._anmTimer);clearInterval(st._scrTimer);clearInterval(st._asciiTimer);clearInterval(st._battTimer);clearTimeout(st._skelTimer);clearTimeout(st._succTimer);clearTimeout(st._rippleTimer);cancelAnimationFrame(st._pathRaf);wrap.classList.add('is-leaving');setTimeout(()=>{wrap.remove();document.body.style.overflow='';},200);removeEventListener('keydown',keys);};
  const keys=e=>{if(e.key==='Escape')close();};
  addEventListener('keydown',keys);closeBtn.addEventListener('click',close);
  auto=setTimeout(close,reduced.matches?400:x.dur*1000+2600);
 }
+document.addEventListener('keydown',e=>{const card=e.target.closest?.('[data-anm-crt],[data-anm-skel]');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.click();}});
 document.addEventListener('pointerover',e=>{const fan=e.target.closest?.('.anm-fan-strip');if(fan)fan.parentElement.querySelectorAll('.anm-fan-strip').forEach(el=>el.classList.toggle('is-open',el===fan));});
 document.addEventListener('click',e=>{
  const roll=e.target.closest('[data-anm-roll]');
@@ -320,6 +527,36 @@ document.addEventListener('click',e=>{
  if(pillOpen){pillOpen.closest('[data-anm-pill]').classList.add('is-open');return;}
  const pillClose=e.target.closest('[data-anm-pill-close]');
  if(pillClose){pillClose.closest('[data-anm-pill]').classList.remove('is-open');return;}
+ const radar=e.target.closest('[data-anm-radar]');
+ if(radar){const scope=radar.querySelector('.anm-radar-scope'),r=scope.getBoundingClientRect(),ping=document.createElement('i');ping.className='anm-ping';ping.style.left=((e.clientX-r.left)/r.width*100)+'%';ping.style.top=((e.clientY-r.top)/r.height*100)+'%';scope.append(ping);ping.addEventListener('animationend',()=>ping.remove());return;}
+ const ascii=e.target.closest('[data-anm-ascii-scene]');
+ if(ascii){asciiField(ascii.closest('[data-animation-stage]'));return;}
+ const audioBtn=e.target.closest('[data-anm-audio]');
+ if(audioBtn){const scene=audioBtn.closest('[data-anm-audio-scene]'),muted=scene.classList.toggle('is-muted');audioBtn.textContent=muted?'Play':'Pause';audioBtn.setAttribute('aria-pressed',String(muted));return;}
+ const rings=e.target.closest('[data-anm-rings]');
+ if(rings){const stack=rings.querySelector('.anm-ring-stack'),halo=document.createElement('i');halo.className='anm-halo-pop';stack.append(halo);halo.addEventListener('animationend',()=>halo.remove());return;}
+ const pixel=e.target.closest('[data-anm-pixel]');
+ if(pixel){ripplePixels(pixel.closest('[data-animation-stage]'),Number(pixel.dataset.anmPixel));return;}
+ const orbital=e.target.closest('[data-anm-orbital]');
+ if(orbital){orbital.classList.toggle('is-paused');return;}
+ const crt=e.target.closest('[data-anm-crt]');
+ if(crt){const off=crt.classList.toggle('is-off');crt.setAttribute('aria-pressed',String(off));return;}
+ const confettiBtn=e.target.closest('[data-anm-confetti]');
+ if(confettiBtn){const stageEl=confettiBtn.closest('[data-animation-stage]'),r=stageEl.getBoundingClientRect();confettiBurst(stageEl,(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);return;}
+ const check=e.target.closest('[data-anm-check]');
+ if(check){const on=check.classList.toggle('is-checked');check.setAttribute('aria-pressed',String(on));return;}
+ const validate=e.target.closest('[data-anm-validate]');
+ if(validate){shakeError(validate.closest('[data-animation-stage]'));return;}
+ const save=e.target.closest('[data-anm-save]');
+ if(save){const stageEl=save.closest('[data-animation-stage]'),scene=save.closest('[data-anm-success-scene]');if(scene.classList.contains('is-success')){clearTimeout(stageEl._succTimer);scene.classList.remove('is-success');save.querySelector('[data-anm-save-label]').textContent='Save';}else successPulse(stageEl);return;}
+ const skel=e.target.closest('[data-anm-skel]');
+ if(skel){const stageEl=skel.closest('[data-animation-stage]');clearTimeout(stageEl._skelTimer);const loaded=skel.classList.toggle('is-loaded');skel.setAttribute('aria-pressed',String(loaded));return;}
+ const bell=e.target.closest('[data-anm-bell]');
+ if(bell){ringBell(bell.closest('[data-animation-stage]'),true);return;}
+ const battery=e.target.closest('[data-anm-battery-scene]');
+ if(battery){chargeBattery(battery.closest('[data-animation-stage]'));return;}
+ const corner=e.target.closest('[data-anm-page-corner]');
+ if(corner){const page=corner.closest('[data-anm-page]'),open=page.classList.toggle('is-open');corner.setAttribute('aria-pressed',String(open));return;}
  const btn=e.target.closest('[data-animation-try]');if(!btn)return;
  e.preventDefault();e.stopPropagation();
  const x=ITEMS.find(i=>i.id===btn.dataset.animationTry);if(x)openFull(x);
