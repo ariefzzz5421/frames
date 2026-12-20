@@ -231,6 +231,7 @@
     document.querySelector('#frame-title').focus();
   }
   document.querySelector('#add-frame-open')?.addEventListener('click', () => openFrameDialog());
+  document.querySelector('#custom-open-top')?.addEventListener('click', () => openFrameDialog());
   document.querySelector('#frame-close')?.addEventListener('click', () => frameDialog.close());
   frameDialog?.addEventListener('click', e => { if (e.target === frameDialog) frameDialog.close(); });
   frameForm?.addEventListener('submit', event => {
@@ -1155,7 +1156,7 @@
        the chassis, so each mode shows its genuine responsive layout. */
     var LOGICAL={desktop:[1280,800],tablet:[768,1024],phone:[390,844]};
     function fit(){
-      var bw=bay.clientWidth;if(bw<10)return;var vw=innerWidth,bh=shell.dataset.vp==='phone'?(vw>=900?510:vw>=640?460:400):shell.dataset.vp==='tablet'?(vw>=900?480:vw>=640?430:350):(vw>=900?370:vw>=640?310:218);
+      var bw=bay.clientWidth;if(bw<10)return;var bh=shell.dataset.vp==='phone'?Math.min(510,Math.round(bw*1.35)):shell.dataset.vp==='tablet'?Math.min(480,Math.round(bw*1.1)):Math.round(bw*.625);bay.style.height=bh+'px';
       var m=shell.dataset.vp,tw,th;
       if(m==='tablet'){var pad=bw<420?18:24;th=Math.min(bh-pad*2,(bw-pad*2)/.75);tw=th*.75;}
       else if(m==='phone'){var pp=16;th=Math.min(bh-pp*2,(bw-pp*2)/.4615);tw=th*.4615;}
