@@ -490,6 +490,7 @@
     { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', href: 'animation/#a1' },
     { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', href: 'animation/#a2' },
     { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', href: 'animation/#a3' },
+    ...(window.COMPONENT_CATALOG || []),
     ...(window.INTRO_CATALOG || []),
   ];
   const CATEGORIES = [
@@ -893,7 +894,7 @@
     let tertiary = view;
     if (secondary) {
       secondary.classList.add('card-action', 'card-action--secondary');
-      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-intro-try');
+      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-intro-try') || secondary.hasAttribute('data-component-try');
       const raw = secondary.textContent.replace(/\s*↗\s*$/, '').trim();
       const label = isTry ? 'Try on site'
         : /^explore/i.test(raw) || /^open study/i.test(raw) ? 'Explore'
