@@ -434,44 +434,46 @@ html[data-theme-sweep="to-light"]::view-transition-new(root){animation-direction
 .foot>span{text-align:center}
 @media(max-width:640px){.masthead{grid-template-columns:minmax(0,1fr)}.masthead .cmd-search-open{display:none}.foot{flex-direction:row;align-items:center;justify-content:center}}
 
-/* Intro splash — once per session, unmask shutter exit (see A1 study).
+/* Intro splash — previous shutter style, smoother choreography (smooth-intro-v2).
    Gate lives in the inline head script: sessionStorage + reduced-motion. */
 .splash{display:none}
 html.splash-on{overflow:hidden}
-html.splash-on .splash{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center}
-.splash-panels{position:absolute;inset:0;display:flex}
-.splash-panels span{flex:1;background:var(--color-paper);animation:splash-panel-out .38s var(--ease-in-out) forwards}
-.splash-panels span:nth-child(1){animation-delay:.86s}
-.splash-panels span:nth-child(2){animation-delay:.90s}
-.splash-panels span:nth-child(3){animation-delay:.94s}
-.splash-panels span:nth-child(4){animation-delay:.98s}
-.splash-panels span:nth-child(5){animation-delay:1.02s}
-@keyframes splash-panel-out{to{transform:translateY(-101%)}}
-.splash-center{position:relative;text-align:center;padding:24px;animation:splash-center-out .24s ease .92s forwards}
-@keyframes splash-center-out{to{opacity:0;transform:translateY(-14px)}}
+html.splash-on .splash{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;overflow:hidden;contain:layout paint;animation:splash-shell-out .01s linear 1.7s forwards}
+@keyframes splash-shell-out{to{visibility:hidden;pointer-events:none}}
+.splash-panels{position:absolute;inset:0;display:flex;overflow:hidden}
+.splash-panels span{flex:1 1 0;margin-right:-1px;background:var(--color-paper);transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform;animation:splash-panel-out .56s cubic-bezier(.65,0,.15,1) forwards}
+.splash-panels span:last-child{margin-right:0}
+.splash-panels span:nth-child(1){animation-delay:.94s}
+.splash-panels span:nth-child(2){animation-delay:.985s}
+.splash-panels span:nth-child(3){animation-delay:1.03s}
+.splash-panels span:nth-child(4){animation-delay:1.075s}
+.splash-panels span:nth-child(5){animation-delay:1.12s}
+@keyframes splash-panel-out{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-101%,0)}}
+.splash-center{position:relative;text-align:center;padding:24px;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform,opacity;animation:splash-center-out .42s cubic-bezier(.22,1,.36,1) .84s forwards}
+@keyframes splash-center-out{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(0,-12px,0) scale(.995)}}
 .splash-mark{width:72px;height:72px;margin:0 auto 20px;display:block}
-.splash-mark .frame-back{fill:none;stroke:var(--color-ink);stroke-width:2;stroke-dasharray:84;stroke-dashoffset:84;animation:splash-draw .38s var(--ease-out) .02s forwards}
-.splash-mark .frame-front{fill:none;stroke:var(--color-accent);stroke-width:2;stroke-dasharray:84;stroke-dashoffset:84;animation:splash-draw .38s var(--ease-out) .14s forwards}
-.splash-mark .frame-dot{fill:var(--color-accent);transform-origin:18px 18px;transform:scale(0);animation:splash-dot .25s var(--ease-out) .42s forwards}
+.splash-mark .frame-back{fill:none;stroke:var(--color-ink);stroke-width:2;stroke-dasharray:84;stroke-dashoffset:84;animation:splash-draw .5s cubic-bezier(.22,1,.36,1) .02s forwards}
+.splash-mark .frame-front{fill:none;stroke:var(--color-accent);stroke-width:2;stroke-dasharray:84;stroke-dashoffset:84;animation:splash-draw .5s cubic-bezier(.22,1,.36,1) .13s forwards}
+.splash-mark .frame-dot{fill:var(--color-accent);transform-origin:18px 18px;transform:scale(0);animation:splash-dot .34s cubic-bezier(.22,1,.36,1) .46s forwards}
 @keyframes splash-draw{to{stroke-dashoffset:0}}
 @keyframes splash-dot{to{transform:scale(1)}}
 .splash-title{font-family:var(--font-display);font-weight:900;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--color-ink);margin:0;overflow:hidden}
-.splash-title span{display:inline-block;transform:translateY(110%);animation:splash-rise .38s var(--ease-out) forwards}
-.splash-title span:first-child{animation-delay:.16s;margin-right:.28em}
-.splash-title .splash-title-accent{color:var(--color-accent);animation-delay:.24s}
-@keyframes splash-rise{to{transform:translateY(0)}}
-.splash-sub{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--color-muted);margin:16px 0 0;opacity:0;animation:splash-fade .3s ease .42s forwards}
+.splash-title span{display:inline-block;transform:translate3d(0,110%,0);will-change:transform;animation:splash-rise .52s cubic-bezier(.22,1,.36,1) forwards}
+.splash-title span:first-child{animation-delay:.15s;margin-right:.28em}
+.splash-title .splash-title-accent{color:var(--color-accent);animation-delay:.23s}
+@keyframes splash-rise{to{transform:translate3d(0,0,0)}}
+.splash-sub{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--color-muted);margin:16px 0 0;opacity:0;animation:splash-fade .42s cubic-bezier(.22,1,.36,1) .44s forwards}
 @keyframes splash-fade{to{opacity:1}}
 .splash-bar{width:min(220px,56vw);height:2px;margin:26px auto 0;background:var(--color-rule);overflow:hidden}
-.splash-bar span{display:block;height:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:left;animation:splash-load .62s var(--ease-in-out) .08s forwards}
+.splash-bar span{display:block;height:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:left;animation:splash-load .74s cubic-bezier(.65,0,.2,1) .06s forwards}
 @keyframes splash-load{to{transform:scaleX(1)}}
 .splash.is-done{pointer-events:none}
-.splash.is-done .splash-center{animation:none;opacity:0;transform:translateY(-14px);transition:opacity .3s ease,transform .3s ease}
-.splash.is-done .splash-panels span{animation:none;transform:translateY(-101%);transition:transform .34s var(--ease-in-out)}
-.splash.is-done .splash-panels span:nth-child(2){transition-delay:.03s}
-.splash.is-done .splash-panels span:nth-child(3){transition-delay:.06s}
-.splash.is-done .splash-panels span:nth-child(4){transition-delay:.09s}
-.splash.is-done .splash-panels span:nth-child(5){transition-delay:.12s}
+.splash.is-done .splash-center{animation:none;opacity:0;transform:translate3d(0,-12px,0) scale(.995);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1)}
+.splash.is-done .splash-panels span{animation:none;transform:translate3d(0,-101%,0);transition:transform .5s cubic-bezier(.65,0,.15,1)}
+.splash.is-done .splash-panels span:nth-child(2){transition-delay:.04s}
+.splash.is-done .splash-panels span:nth-child(3){transition-delay:.08s}
+.splash.is-done .splash-panels span:nth-child(4){transition-delay:.12s}
+.splash.is-done .splash-panels span:nth-child(5){transition-delay:.16s}
 @media(prefers-reduced-motion:reduce){.splash{display:none!important}}
 
 /* Custom icon dropdowns for Category / Type filters */
@@ -609,12 +611,12 @@ html[data-theme-fx="flash"]::view-transition-new(root){animation:fx-flash .5s ea
 
 /* Intro switcher */
 .intro-switcher{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 12px 8px}.intro-switcher button{min-height:36px;border:1px solid var(--color-rule-strong);border-radius:999px;background:transparent;color:var(--color-ink);font:700 .72rem var(--font-mono);cursor:pointer}.intro-switcher button[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
-.splash[data-variant="zoom"] .splash-center{animation:splash-zoom-center .72s var(--ease-out) both}.splash[data-variant="zoom"] .splash-panels span{animation-name:splash-fade-out}
+.splash[data-variant="zoom"] .splash-center{animation:splash-zoom-center 1.26s cubic-bezier(.22,1,.36,1) both}.splash[data-variant="zoom"] .splash-panels span{animation-name:splash-fade-out}
 .splash[data-variant="fade"] .splash-panels span{animation-name:splash-fade-out}
 .splash[data-variant="sweep"] .splash-panels span{animation-name:splash-sweep-out}
-@keyframes splash-zoom-center{from{opacity:0;transform:scale(.82)}55%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.14)}}
+@keyframes splash-zoom-center{0%{opacity:0;transform:translate3d(0,8px,0) scale(.9)}30%{opacity:1;transform:translate3d(0,0,0) scale(1)}72%{opacity:1;transform:translate3d(0,0,0) scale(1.01)}100%{opacity:0;transform:translate3d(0,-8px,0) scale(1.08)}}
 @keyframes splash-fade-out{to{opacity:0}}
-@keyframes splash-sweep-out{to{transform:translateX(101%)}}
+@keyframes splash-sweep-out{to{transform:translate3d(101%,0,0)}}
 .tp-toggle--corner{top:12px;bottom:auto}
 
 /* ————— Breathing room: card buttons + footer ————— */

@@ -23,7 +23,7 @@
         if ((introParam || !sessionStorage.getItem('frontend-frames.splash')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('splash-on');
           sessionStorage.setItem('frontend-frames.splash', '1');
-          setTimeout(() => document.documentElement.classList.remove('splash-on'), 1400);
+          setTimeout(() => document.documentElement.classList.remove('splash-on'), 2300);
         }
       } catch {}
     })();

@@ -964,14 +964,38 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 })();
 
-/* Intro splash dismissal: auto after the shutter exit, click/Escape to skip.
+/* Intro splash dismissal: finish is synced to the last panel animation.
    The once-per-session + reduced-motion gate is in the inline head script. */
 (function(){
   var splash=document.getElementById('splash');
   if(!splash)return;
   var splashTemplate=splash.cloneNode(true);
+  var done=true;
+  var fallbackTimer=0;
   function setVariant(v){document.documentElement.dataset.introVariant=v;try{localStorage.setItem('frontend-frames.intro',v);}catch(e){}
     document.querySelectorAll('[data-intro-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.introVariant===v)));}
+  function finish(skip){
+    if(done)return; done=true;
+    clearTimeout(fallbackTimer);
+    var current=splash;
+    if(skip)current.classList.add('is-done');
+    setTimeout(function(){
+      current.remove();
+      if(!document.getElementById('splash'))document.documentElement.classList.remove('splash-on');
+    },skip?700:40);
+  }
+  function bindSplash(){
+    /* Intro plays to completion before the site opens; click does not cut it.
+       Escape remains an explicit skip. Syncing to the last panel prevents a
+       late deferred script from shortening or holding the transition. */
+    clearTimeout(fallbackTimer);
+    var last=splash.querySelector('.splash-panels span:last-child');
+    var animation=last&&last.getAnimations().find(function(a){return String(a.animationName||'').indexOf('splash-')===0;});
+    if(animation&&animation.finished){
+      animation.finished.then(function(){finish(false);}).catch(function(){});
+    }
+    fallbackTimer=setTimeout(function(){finish(false);},2100);
+  }
   setVariant(document.documentElement.dataset.introVariant||'shutter');
   document.querySelectorAll('[data-intro-variant]').forEach(b=>b.addEventListener('click',()=>setVariant(b.dataset.introVariant)));
   window.replayIntro=function(variant){
@@ -980,25 +1004,13 @@
     splash=splashTemplate.cloneNode(true);splash.dataset.variant=document.documentElement.dataset.introVariant;
     if(document.documentElement.classList.contains('intro-featured')){var sub=splash.querySelector('.splash-sub');if(sub)sub.textContent='Featured intro';}
     document.body.prepend(splash);document.documentElement.classList.add('splash-on');done=false;bindSplash();
-    setTimeout(function(){finish(false);},1440);
   };
   document.getElementById('intro-replay')?.addEventListener('click',()=>window.replayIntro());
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
   if(!document.documentElement.classList.contains('splash-on'))return;
   splash.dataset.variant=document.documentElement.dataset.introVariant;
-  var done=false;
-  function finish(skip){
-    if(done)return; done=true;
-    if(skip)splash.classList.add('is-done');
-    setTimeout(function(){
-      splash.remove();
-      document.documentElement.classList.remove('splash-on');
-    },skip?420:40);
-  }
-  function bindSplash(){/* Intro plays to completion before the site opens; click does not cut it. Escape remains an explicit skip. */}
+  done=false;
   bindSplash();
-  setTimeout(function(){finish(false);},1440);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(true);});
-
 })();
 
 /* Language: one sidebar button -> popup list (names only) ->
