@@ -931,11 +931,11 @@ html{scroll-behavior:smooth}
 .vf-shell[data-vp="tablet"] .tp-toggle--segmented b{padding:20px 24px}
 .vf-shell[data-vp="tablet"] .tp-toggle--rocker{width:88px;height:112px;top:22px}
 .vf-shell[data-vp="phone"] .tp-site{padding:14px 16px}
-.vf-shell[data-vp="phone"] .tp-nav{min-height:72px}
-.vf-shell[data-vp="phone"] .tp-brand{font-size:14px;gap:6px}.vf-shell[data-vp="phone"] .tp-brand svg{width:22px;height:22px}
-.vf-shell[data-vp="phone"] .tp-toggle{right:16px;top:12px;min-height:48px;padding:0 16px;font-size:13px;border-width:1px}
-.vf-shell[data-vp="phone"] .tp-toggle--pill{width:82px}.vf-shell[data-vp="phone"] .tp-toggle--pill .tt-thumb{width:34px;height:34px;font-size:16px}
-.vf-shell[data-vp="phone"] .theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(32px)}
-.vf-shell[data-vp="phone"] .tp-toggle--circle,.vf-shell[data-vp="phone"] .tp-toggle--orbital,.vf-shell[data-vp="phone"] .tp-toggle--corner,.vf-shell[data-vp="phone"] .tp-toggle--aperture{width:52px;height:52px;font-size:20px}
-.vf-shell[data-vp="phone"] .tp-toggle--segmented b{padding:10px 12px}
-.vf-shell[data-vp="phone"] .tp-toggle--rocker{width:52px;height:64px;top:10px}
+.vf-shell[data-vp="phone"] .tp-nav{min-height:96px}
+.vf-shell[data-vp="phone"] .tp-brand{font-size:19px;gap:8px}.vf-shell[data-vp="phone"] .tp-brand svg{width:30px;height:30px}
+.vf-shell[data-vp="phone"] .tp-toggle{right:16px;top:14px;min-height:64px;padding:0 20px;font-size:17px;border-width:1px}
+.vf-shell[data-vp="phone"] .tp-toggle--pill{width:110px}.vf-shell[data-vp="phone"] .tp-toggle--pill .tt-thumb{width:46px;height:46px;font-size:20px}
+.vf-shell[data-vp="phone"] .theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(44px)}
+.vf-shell[data-vp="phone"] .tp-toggle--circle,.vf-shell[data-vp="phone"] .tp-toggle--orbital,.vf-shell[data-vp="phone"] .tp-toggle--corner,.vf-shell[data-vp="phone"] .tp-toggle--aperture{width:68px;height:68px;font-size:26px}
+.vf-shell[data-vp="phone"] .tp-toggle--segmented b{padding:14px 16px}
+.vf-shell[data-vp="phone"] .tp-toggle--rocker{width:68px;height:84px;top:12px}
