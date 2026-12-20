@@ -313,7 +313,7 @@
       const cats = (story.dataset.cat || '').split(' ');
       const tags = (story.dataset.tags || '').split(' ');
       const introOk = !cats.includes('intros') || ((!window.__introFilter || window.__introFilter === 'all' || story.dataset.introCat === window.__introFilter) && (!window.__introTrigger || window.__introTrigger === 'all' || story.dataset.introTrigger === window.__introTrigger));
-      const visible = introOk && !cats.includes('animation') && (activeCat === 'all' || cats.includes(activeCat))
+      const visible = introOk && (activeCat === 'all' || cats.includes(activeCat))
         && (activeTag === 'all' || tags.includes(activeTag))
         && (!q || story.textContent.toLowerCase().includes(q));
       story.hidden = !visible;
@@ -321,8 +321,7 @@
     });
     if (shown) shown.textContent = String(count).padStart(2, '0');
     const empty = document.querySelector('#collection-empty');
-    if (empty) { empty.hidden = count !== 0; empty.classList.toggle('is-coming-soon', activeCat === 'animation');
-      empty.textContent = activeCat === 'animation' ? 'Coming soon' : 'No frames match — clear the search or pick another category.'; }
+    if (empty) { empty.hidden = count !== 0; empty.textContent = 'No frames match — clear the search or pick another category.'; }
   }
   function setCat(value) {
     activeCat = value;
@@ -487,9 +486,7 @@
     { code: '06', name: 'Leon Vasari', icon: 'leon', cat: 'Core Sites', href: 'designs/leon-vasari/' },
     { code: '07', name: 'Nature Portfolio', icon: 'nature', cat: 'Core Sites', href: 'designs/nature-portfolio/' },
     { code: '08', name: 'AI Runtime', icon: 'ai', cat: 'Core Sites', href: 'designs/ai-runtime/' },
-    { code: 'A1', name: 'Unmask Shutter', icon: 'shutter', cat: 'Animation', href: 'animation/#a1' },
-    { code: 'A2', name: 'Book-Open Transition', icon: 'book', cat: 'Animation · Components', href: 'animation/#a2' },
-    { code: 'A3', name: 'Splash Intro', icon: 'splash', cat: 'Animation', href: 'animation/#a3' },
+    ...(window.ANIMATION_CATALOG || []),
     ...(window.COMPONENT_CATALOG || []),
     ...(window.INTRO_CATALOG || []),
   ];
@@ -894,7 +891,7 @@
     let tertiary = view;
     if (secondary) {
       secondary.classList.add('card-action', 'card-action--secondary');
-      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-intro-try') || secondary.hasAttribute('data-component-try');
+      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-intro-try') || secondary.hasAttribute('data-component-try') || secondary.hasAttribute('data-animation-try');
       const raw = secondary.textContent.replace(/\s*↗\s*$/, '').trim();
       const label = isTry ? 'Try on site'
         : /^explore/i.test(raw) || /^open study/i.test(raw) ? 'Explore'
