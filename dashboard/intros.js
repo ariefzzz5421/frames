@@ -23,6 +23,7 @@ ${x.how}
 
 ## Implementation rules
 - Keep the real page mounted behind the overlay; never delay SSR or hide main content.
+- Preview canvas is logo-only: centered emblem + wordmark, no miniature navbar, masthead, search, or cards.
 - Pre-paint gate checks the session key and prefers-reduced-motion; skip instantly when either applies.
 - Provide Skip and Escape, set pointer-events:none during exit, then unmount completely.
 - Show progress or percentage only when the mechanic itself is a counter; otherwise keep the stage clean.
@@ -90,14 +91,8 @@ function centerFor(x){
     default: return wrap(lockup);
   }
 }
-const mini=`<div class="intro-mini" aria-hidden="true">
-  <div class="intro-mini-nav"><span class="intro-mini-brand">${mark()}<b>Frontend Frames</b></span><span class="intro-mini-links">Collection&nbsp;&nbsp;Animation&nbsp;&nbsp;Components&nbsp;&nbsp;Icons</span><span class="intro-mini-search">⌘K&nbsp; Search</span></div>
-  <div class="intro-mini-hero">
-    <div class="intro-mini-copy"><p class="intro-mini-kicker">INTERFACE MAGAZINE · ISSUE 01</p><h4>Frames in<br><em>motion.</em></h4><p class="intro-mini-sub">A living archive of interface studies — intros, loaders, themes and components, each one playable.</p><div class="intro-mini-cta"><span class="is-solid">Explore collection</span><span>View briefs</span></div></div>
-    <figure class="intro-mini-feature"><div class="intro-mini-feature-art"><span class="intro-mini-feature-mark">${mark('intro-mark intro-mark--large')}</span><b>Intro<br>Frames.</b></div><figcaption><span>I01 / Shutters</span><span>50 studies</span></figcaption></figure>
-  </div>
-  <div class="intro-mini-cards"><article><small>ANIMATION</small><b>Slot Odometer</b><span>A1 · Typography</span></article><article><small>COMPONENTS</small><b>Paper Receipt</b><span>C1 · Interactive</span></article><article><small>ICONS</small><b>610 glyphs</b><span>Search · Copy · Tray</span></article></div>
-</div>`;
+/* Logo-only preview canvas: emblem + wordmark, no mini navbar/masthead/search/cards. */
+const mini=`<div class="intro-mini intro-mini--logo" aria-hidden="true"><span class="intro-mini-lockup">${mark('intro-mark intro-mini-mark')}<strong class="intro-mini-word"><span>Frontend</span><span>Frames.</span></strong></span></div>`;
 const panelCounts={'panels-up':5,'panels-fold':8,'panels-split':2,'panels-edges':4,'panels-diagonal':6,'panels-zipper':10,'panels-letterbox':2,'panels-corners':4};
 const gridCounts={'grid-wave':24,'grid-columns':6,'grid-checker':24,'grid-mosaic':20,'grid-blueprint':24,'grid-pixels':24};
 const overlay=x=>{
