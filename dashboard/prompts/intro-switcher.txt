@@ -16,7 +16,7 @@ Build a short site intro with switchable exit styles (shutter, zoom, fade, sweep
 ## Rules
 - Total timeline under 1.3 seconds; content is already rendered underneath.
 - Show automatically once per session; Replay and a valid intro query may force it.
-- Click or Escape skips immediately; reduced motion skips entirely.
+- Do not render a Skip button and do not add click or Escape dismissal. The intro always runs to completion before the page becomes interactive; reduced motion renders the settled page without the intro animation. Add a bounded failsafe timer so the overlay can never trap the page indefinitely.
 - Persist the selected variant locally and reflect it in pressed states.
 - Keep the logo, wordmark, subtitle, and progress hairline aligned in light and dark themes.
 - Verify mobile/desktop, refresh, query replay, menu replay, and zero horizontal overflow.

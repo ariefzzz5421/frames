@@ -11,12 +11,12 @@
 Use only the configured brand, logo, colors, typography, and toggle style. Do not copy any demo brand or require demo-specific assets.
 
 ## Goal
-Build a full-screen opening splash made of five vertical panels in the configured surface color. Center the configured logo/wordmark, hold briefly, fade the brand out, then stagger the panels upward to reveal the page already rendered underneath. Show it once per session, allow click/Escape to skip, and skip it entirely for reduced motion. Keep a static first-paint twin or inline gate so page content never flashes before the splash.
+Build a full-screen opening splash made of five vertical panels in the configured surface color. Center the configured logo/wordmark, hold briefly, fade the brand out, then stagger the panels upward to reveal the page already rendered underneath. Show it once per session. Do not render a Skip button and do not add click or Escape dismissal; the intro always runs to completion before the page becomes interactive, while reduced motion renders the settled page without the intro animation. Keep a static first-paint twin or inline gate so page content never flashes before the splash.
 
 ## Implementation notes
 - Use the configured logo, wordmark, typography, and semantic color tokens in both light and dark themes.
 - Render the destination underneath or keep it ready so the reveal never exposes a blank frame.
 - Animate transform and opacity where possible; avoid layout-thrashing properties.
-- Provide a clear skip path and never trap keyboard or screen-reader users behind the loader.
+- Keep the overlay covering the page and blocking interaction until the full intro timeline finishes, then unmount completely. Add a bounded failsafe timer so keyboard and screen-reader users are never trapped behind the intro indefinitely.
 - Respect `prefers-reduced-motion` with an instant or minimal fade reveal.
 - Verify mobile and desktop widths, refresh behavior, session gating if used, and zero horizontal overflow.

@@ -20,8 +20,6 @@
 .intro-full{position:fixed;inset:0;z-index:100;background:var(--color-paper);transition:opacity .22s}
 .intro-full.is-leaving{opacity:0;pointer-events:none}
 .intro-preview--full{width:100%;height:100%;aspect-ratio:auto;border:0}
-.intro-full.is-capture .intro-skip{display:none}
-.intro-skip{position:fixed;z-index:101;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:1px solid var(--color-rule-strong);border-radius:999px;background:var(--color-sheet);color:var(--color-ink);font:700 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
 @keyframes intro-cover{0%,72%{opacity:1}100%{opacity:0}}
 @keyframes intro-center{0%{opacity:0}16%,74%{opacity:1}100%{opacity:0}}
 @keyframes intro-panel{0%,42%{transform:none;opacity:1}100%{transform:translate(var(--tx,0),var(--ty,-105%)) rotate(var(--rot,0deg)) scale(var(--ps,1));opacity:var(--po,1)}}
@@ -205,9 +203,8 @@
 .intro-mini-mark{width:10.5cqw;height:10.5cqw;stroke-width:1.6}
 .intro-mini-word{display:flex;gap:.28em;font:700 8.2cqw/1 var(--font-display);letter-spacing:-.03em}
 .intro-mini-word span:last-child{color:var(--color-accent)}
-.intro-full.is-transparent{background:transparent;pointer-events:none}
+.intro-full.is-transparent{background:transparent;pointer-events:auto}
 .intro-full.is-transparent .intro-preview--full{background:transparent;border:0}
-.intro-full.is-transparent .intro-skip{pointer-events:auto}
 
 
 /* Filter pills: wrap instead of cutting off at the edge */

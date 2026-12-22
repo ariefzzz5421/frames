@@ -11,12 +11,12 @@
 Use only the configured brand, logo, colors, typography, and toggle style. Do not copy any demo brand or require demo-specific assets.
 
 ## Goal
-Build a short opening splash using a configured brand video or animated logo sequence. Keep it around two seconds, muted and inline on mobile, skippable by click/Escape, once per session, with a poster/fallback frame and reduced-motion bypass. Reveal the already-rendered homepage without layout shift when it ends.
+Build a short opening splash using a configured brand video or animated logo sequence. Keep it around two seconds, muted and inline on mobile, once per session, with a poster/fallback frame and reduced-motion bypass. Do not render a Skip button and do not add click or Escape dismissal; reveal the already-rendered homepage without layout shift only after the intro finishes.
 
 ## Implementation notes
 - Use the configured logo, wordmark, typography, and semantic color tokens in both light and dark themes.
 - Render the destination underneath or keep it ready so the reveal never exposes a blank frame.
 - Animate transform and opacity where possible; avoid layout-thrashing properties.
-- Provide a clear skip path and never trap keyboard or screen-reader users behind the loader.
+- Keep the overlay covering the page and blocking interaction until the full intro timeline finishes, then unmount completely. Add a bounded failsafe timer so keyboard and screen-reader users are never trapped behind the intro indefinitely.
 - Respect `prefers-reduced-motion` with an instant or minimal fade reveal.
 - Verify mobile and desktop widths, refresh behavior, session gating if used, and zero horizontal overflow.

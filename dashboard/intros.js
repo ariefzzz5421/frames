@@ -24,12 +24,12 @@ ${x.how}
 ## Implementation rules
 - Keep the real page mounted behind the overlay; never delay SSR or hide main content.
 - Preview canvas is logo-only: centered emblem + wordmark, no miniature navbar, masthead, search, or cards.
-- Pre-paint gate checks the session key and prefers-reduced-motion; skip instantly when either applies.
-- Provide Skip and Escape, set pointer-events:none during exit, then unmount completely.
+- Pre-paint gate checks the session key so a refresh in the same session does not replay the intro; for prefers-reduced-motion, render the settled page without the intro animation.
+- Do not render a Skip button and do not add click or Escape dismissal. Keep the overlay covering the page and blocking interaction until the full intro timeline finishes; only then reveal the page, set pointer-events:none during exit, and unmount completely. Add a bounded failsafe timer so the overlay can never trap the page indefinitely.
 - Show progress or percentage only when the mechanic itself is a counter; otherwise keep the stage clean.
 - Let the reveal finish and hold the settled page before any preview repeat; never restart mid-exit.
 - Animate transform, opacity, and clip-path only. Keep the miniature/real layout readable at 360px.
-- Verify fresh session, refresh skip, replay, reduced motion, and zero horizontal overflow.`;
+- Verify fresh session, refresh does not replay, replay, reduced motion, no Skip button or click/Escape dismissal, the page becomes interactive only after the intro finishes, and zero horizontal overflow.`;
 const mark=(cls='intro-mark')=>`<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="intro-dot" x="15.5" y="15.5" width="5" height="5"/></svg>`;
 const word=`<strong class="intro-word"><span>Frames.</span></strong>`;
 const lockup=`<span class="intro-lockup">${mark()}${word}</span>`;
@@ -226,16 +226,16 @@ function openFull(x,capture=false){
   document.querySelector('.intro-full')?.remove();
   const wrap=document.createElement('div');wrap.className='intro-full'+(capture?' is-capture':' is-transparent');
   wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label',x.name+' intro preview');
-  wrap.innerHTML=stage(x,'intro-preview--full',!capture)+(capture?'':'<button type="button" class="intro-skip">Skip ↵</button>');
+  wrap.innerHTML=stage(x,'intro-preview--full',!capture);
   document.body.append(wrap);document.body.style.overflow='hidden';
   const st=wrap.querySelector('[data-intro-stage]');
   requestAnimationFrame(()=>play(st));
   let closed=false,autoTimer=null;
   const close=()=>{if(closed)return;closed=true;clearTimeout(autoTimer);stopStage(st);wrap.classList.add('is-leaving');setTimeout(()=>{wrap.remove();document.body.style.overflow=''},220);removeEventListener('keydown',keys)};
-  const keys=e=>{if(e.key==='Escape')close();if(capture&&(e.key==='r'||e.key==='R'))play(st)};
+  const scheduleClose=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(close,reduced.matches?350:(x.dur*1000+(capture?2800:1050)))};
+  const keys=e=>{if(capture&&(e.key==='r'||e.key==='R')){play(st);scheduleClose()}};
   addEventListener('keydown',keys);
-  wrap.querySelector('.intro-skip')?.addEventListener('click',close);
-  if(!capture)autoTimer=setTimeout(close,reduced.matches?350:(x.dur*1000+1050));
+  scheduleClose();
   return close;
 }
 document.addEventListener('click',e=>{
