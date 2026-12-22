@@ -469,3 +469,7 @@
 .theme-preview-extra[data-fx="circuit-trace"] .tpx-site--dark{-webkit-mask-image:linear-gradient(90deg,#000 38%,transparent 62%);mask-image:linear-gradient(90deg,#000 38%,transparent 62%);-webkit-mask-size:260% 260%;mask-size:260% 260%;-webkit-mask-position:0% 0%;mask-position:0% 0%}
 .theme-preview-extra[data-fx="circuit-trace"].is-light .tpx-site--dark{-webkit-mask-position:100% 100%;mask-position:100% 100%}
 .theme-preview-extra[data-fx="circuit-trace"] .tpx-fx-layer{background:linear-gradient(color-mix(in srgb,var(--tpx-accent) 48%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--tpx-accent) 48%,transparent) 2px,transparent 2px),radial-gradient(circle,color-mix(in srgb,var(--tpx-accent) 85%,#fff) 3px,transparent 4px);background-size:38px 38px,38px 38px,38px 38px}
+
+/* Themes layout: brand centred in nav row, toggle top-left corner */
+.tpx-nav{justify-content:center;min-height:40px}
+.tpx-toggle{right:auto;left:12px;max-width:46%}

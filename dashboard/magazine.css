@@ -961,3 +961,15 @@ html{scroll-behavior:smooth}
   .brand-mark .frame-back,.brand-mark .frame-front,.brand-mark .frame-dot{animation:none;transition:none}
   .brand-name{transition:none}
 }
+
+/* Themes layout: Frames lockup centred in preview, toggle top-left
+   (clear of the viewport switcher overlay at top-right) */
+.tp-site{display:grid;place-items:center}
+.tp-nav{justify-content:center;min-height:0;padding-bottom:0;border-bottom:0}
+.tp-toggle{right:auto;left:48px}
+.tp-toggle--corner{right:auto;left:48px}
+.theme-preview.is-light.tp-circle .tp-site--dark,.theme-preview.is-light.tp-ripple .tp-site--dark{clip-path:circle(0% at 33px 33px)}
+.tp-circle .tp-site--dark,.tp-ripple .tp-site--dark{clip-path:circle(150% at 33px 33px)}
+.vf-shell[data-vp="tablet"] .tp-toggle{right:auto;left:32px}
+.vf-shell[data-vp="phone"] .tp-toggle{right:auto;left:16px}
+.vf-shell[data-vp="phone"] .tp-toggle--segmented b,.vf-shell[data-vp="phone"] .tp-toggle--glass{padding:10px 11px}
