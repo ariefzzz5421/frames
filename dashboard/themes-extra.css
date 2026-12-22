@@ -1,4 +1,4 @@
-/* Frontend Frames — Themes T13–T100 (extra studies, injected by themes-extra.js).
+/* Frames — Themes T13–T100 (extra studies, injected by themes-extra.js).
    Own preview anatomy mirroring T1–T12: mini site (light under dark), unique
    toggle per study, dark layer animated away by the study's mechanic. */
 @property --tpx-p{syntax:'<percentage>';inherits:false;initial-value:100%}

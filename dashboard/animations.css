@@ -1,4 +1,4 @@
-/* Frontend Frames Animation — A1-A50. */
+/* Frames Animation — A1-A50. */
 .anm-stage{--anm-bg:#0b0d12;--anm-fg:#f4f3ee;--anm-accent:#2f5bff;position:relative;width:100%;max-width:100%;box-sizing:border-box;container-type:inline-size;aspect-ratio:16/10;min-height:300px;overflow:hidden;border:1px solid var(--color-rule-strong);background:var(--color-sheet);color:var(--color-ink);isolation:isolate;touch-action:pan-y}
 .anm-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8%;text-align:center;box-sizing:border-box}
 .anm-scene>*{max-width:100%;box-sizing:border-box}

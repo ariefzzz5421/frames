@@ -1,4 +1,4 @@
-/* Frontend Frames · Customize panel
+/* Frames · Customize panel
    Personalization lives in memory only — nothing is stored, so every
    refresh starts again from the defaults below. (Theme and language
    have their own separate storage and are not touched here.) */

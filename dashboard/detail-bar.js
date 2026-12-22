@@ -1,4 +1,4 @@
-/* Frontend Frames · detail header bar for Core Site pages
+/* Frames · detail header bar for Core Site pages
    Code + title + Bookmark + Recreation Prompt (Copy Prompt).
    Self-contained: no dependency on the design page's own styles. */
 (() => {
@@ -62,7 +62,7 @@
   bar.className = 'ff-detail-bar';
   bar.setAttribute('aria-label', code + ' ' + name + ' — frame actions');
   bar.innerHTML =
-    '<a class="ff-icon ff-back" href="../../" aria-label="Back to Frontend Frames" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></a>' +
+    '<a class="ff-icon ff-back" href="../../" aria-label="Back to Frames" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></a>' +
     '<span class="ff-code">' + code + '</span>' +
     '<span class="ff-name"></span>' +
     '<button type="button" class="ff-icon ff-bookmark" aria-pressed="false" aria-label="Bookmark" title="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>' +

@@ -192,7 +192,7 @@ $('#tray-close').addEventListener('click',closeTray);
 $('#tray-clear').addEventListener('click',()=>{tray=[];saveTray();renderTray();renderGrid();$('#tray-status').textContent='Tray cleared.';});
 $('#export-sprite').addEventListener('click',()=>{
   if(!tray.length){$('#tray-status').textContent='Add icons to the tray first.';return;}
-  download('frontend-frames-icons.svg',sprite(),'image/svg+xml');$('#tray-status').textContent='Sprite exported ('+tray.length+' icons).';
+  download('frames-icons.svg',sprite(),'image/svg+xml');$('#tray-status').textContent='Sprite exported ('+tray.length+' icons).';
 });
 $('#copy-sprite').addEventListener('click',()=>{
   if(!tray.length){$('#tray-status').textContent='Add icons to the tray first.';return;}
@@ -200,7 +200,7 @@ $('#copy-sprite').addEventListener('click',()=>{
 });
 $('#export-json').addEventListener('click',()=>{
   if(!tray.length){$('#tray-status').textContent='Add icons to the tray first.';return;}
-  download('frontend-frames-icons.json',JSON.stringify(tray.map(n=>{const i=byName(n);return{name:i.name,category:i.cat,svg:svg(i,state.size,state.stroke,state.color||'#000000')};}),null,2),'application/json');
+  download('frames-icons.json',JSON.stringify(tray.map(n=>{const i=byName(n);return{name:i.name,category:i.cat,svg:svg(i,state.size,state.stroke,state.color||'#000000')};}),null,2),'application/json');
   $('#tray-status').textContent='JSON exported ('+tray.length+' icons).';
 });
 document.querySelectorAll('[data-icon-count]').forEach(el=>{el.textContent=ICONS.length;});

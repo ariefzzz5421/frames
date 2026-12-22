@@ -1,4 +1,4 @@
-/* Frontend Frames — Themes T13–T100: 88 unique transition + toggle studies.
+/* Frames — Themes T13–T100: 88 unique transition + toggle studies.
    Injected into #stories before magazine.js (defer order), so filtering,
    search, bookmarks and the unified action bar pick the cards up.
    THEMES_EXTRA_ITEMS: [name, toggle, glyph, toggleShape, toggleMotion, slug, decor, summary, insight] */
@@ -12,7 +12,7 @@ var THEMES_EXTRA_ITEMS = [["Diamond Iris", "Rotary Dial", "◎", "dial", "spin",
   var LOGO = '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tpx-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg>';
   function miniSite(mode) {
     return '<div class="tpx-site tpx-site--' + mode + '" aria-hidden="true">' +
-      '<div class="tpx-nav"><span class="tpx-brand">' + LOGO + '<b>Frontend Frames.</b></span></div>' +
+      '<div class="tpx-nav"><span class="tpx-brand">' + LOGO + '<b>Frames.</b></span></div>' +
       '<p class="tpx-hero">Build <em>better.</em></p>' +
       '<span class="tpx-line tpx-line--a"></span><span class="tpx-line tpx-line--b"></span>' +
       '<div class="tpx-chips"><i>Collection</i><i>Themes</i><i>Icons</i></div>' +

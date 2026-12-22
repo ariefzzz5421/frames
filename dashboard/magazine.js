@@ -673,7 +673,7 @@
     flash:['aperture','HALF-CIRCLE','◐']
   };
   const miniSite = mode => `<div class="tp-site tp-site--${mode}" aria-hidden="true">
-    <div class="tp-nav"><span class="tp-brand"><svg viewBox="0 0 36 36"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tp-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg><b>Frontend Frames</b></span></div>
+    <div class="tp-nav"><span class="tp-brand"><svg viewBox="0 0 36 36"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tp-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg><b>Frames</b></span></div>
   </div>`;
   document.querySelectorAll('.theme-preview').forEach(preview => {
     const fx = [...preview.classList].find(c => c.startsWith('tp-'))?.slice(3);

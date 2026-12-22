@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eeece7">
 <meta name="description" content="SVG icon library with live controls, inspector, collection tray, and sprite export.">
-<title>Icons — Frontend Frames</title>
+<title>Icons — Frames</title>
 <script>(()=>{let t;try{t=localStorage.getItem('frontend-frames.theme')}catch{}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1d1d21':'#eeece7';})();</script>
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +18,9 @@
 <body>
 <header class="top">
   <button class="side-btn" id="side-btn" type="button" aria-label="Open sidebar" aria-expanded="false" aria-controls="icon-sidebar"><span></span><span></span><span></span></button>
-  <a class="brand" href="../" aria-label="Frontend Frames home">
+  <a class="brand" href="../" aria-label="Frames home">
     <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
-    <span>Frontend Frames</span>
+    <span>Frames</span>
   </a>
   <nav class="top-links"><a href="../">Collection</a><a href="../animation/">Animation</a><button class="tray-open" type="button">Tray <span id="tray-count">0</span></button></nav>
 </header>
@@ -76,7 +76,7 @@
   <p class="empty" id="empty" hidden>No icons match. <button type="button" id="reset-filters">Reset filters</button></p>
 
 
-  <footer class="foot"><span>© 2026 Frontend Frames</span><span>Icons: Lucide (ISC license)</span></footer>
+  <footer class="foot"><span>© 2026 Frames</span><span>Icons: Lucide (ISC license)</span></footer>
 </main>
 
 <dialog class="tb-brief-dialog" id="tb-brief-dialog" aria-labelledby="tb-brief-title">
@@ -125,7 +125,7 @@
 </aside>
 <div class="side-scrim" id="side-scrim" hidden></div>
 <aside class="icon-sidebar" id="icon-sidebar" aria-label="Site sidebar" hidden>
-  <div class="side-head"><span class="micro accent">Frontend Frames</span><button class="inspector-close" id="side-close" type="button" aria-label="Close sidebar">×</button></div>
+  <div class="side-head"><span class="micro accent">Frames</span><button class="inspector-close" id="side-close" type="button" aria-label="Close sidebar">×</button></div>
   <nav class="side-nav">
     <a href="../">Collection</a>
     <a href="../?cat=animation#collection">Animation <b>50</b></a>

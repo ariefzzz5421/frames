@@ -1,4 +1,4 @@
-/* Frontend Frames · Bouncing Dots route transition.
+/* Frames · Bouncing Dots route transition.
    Same-origin page navigations bounce out under a Bouncing Dots loader
    and settle on arrival. Hash-only jumps, downloads, new tabs, modified
    clicks, external links, and reduced-motion stay native.
