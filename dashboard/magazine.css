@@ -939,3 +939,25 @@ html{scroll-behavior:smooth}
 .vf-shell[data-vp="phone"] .tp-toggle--circle,.vf-shell[data-vp="phone"] .tp-toggle--orbital,.vf-shell[data-vp="phone"] .tp-toggle--corner,.vf-shell[data-vp="phone"] .tp-toggle--aperture{width:68px;height:68px;font-size:26px}
 .vf-shell[data-vp="phone"] .tp-toggle--segmented b{padding:14px 16px}
 .vf-shell[data-vp="phone"] .tp-toggle--rocker{width:68px;height:84px;top:12px}
+
+/* ——— Rebrand: animated Frames logo ———
+   Overlapping frames glide in from opposite corners and lock, the
+   accent dot pops last; hover/focus separates the frames again.
+   Transform/opacity only, settled state is the classic mark. */
+.brand-mark{overflow:visible}
+.brand-mark .frame-back,.brand-mark .frame-front,.brand-mark .frame-dot{transform-box:fill-box;transform-origin:center}
+.brand-mark .frame-back{animation:brand-frame-back .9s cubic-bezier(.76,0,.24,1) both;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+.brand-mark .frame-front{animation:brand-frame-front .9s cubic-bezier(.76,0,.24,1) .08s both;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+.brand-mark .frame-dot{animation:brand-dot-pop .55s cubic-bezier(.34,1.56,.64,1) .55s both;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes brand-frame-back{from{opacity:0;transform:translate(-7px,-7px)}to{opacity:1;transform:none}}
+@keyframes brand-frame-front{from{opacity:0;transform:translate(7px,7px)}to{opacity:1;transform:none}}
+@keyframes brand-dot-pop{from{opacity:0;transform:scale(0) rotate(45deg)}to{opacity:1;transform:none}}
+.sidebar-brand:hover .frame-back,.sidebar-brand:focus-visible .frame-back{transform:translate(-2.5px,-2.5px)}
+.sidebar-brand:hover .frame-front,.sidebar-brand:focus-visible .frame-front{transform:translate(2.5px,2.5px)}
+.sidebar-brand:hover .frame-dot,.sidebar-brand:focus-visible .frame-dot{transform:scale(1.35) rotate(45deg)}
+.brand-name{background-image:linear-gradient(var(--color-accent),var(--color-accent));background-repeat:no-repeat;background-size:0% 2px;background-position:0 100%;transition:background-size .5s cubic-bezier(.76,0,.24,1)}
+.sidebar-brand:hover .brand-name,.sidebar-brand:focus-visible .brand-name{background-size:100% 2px}
+@media(prefers-reduced-motion:reduce){
+  .brand-mark .frame-back,.brand-mark .frame-front,.brand-mark .frame-dot{animation:none;transition:none}
+  .brand-name{transition:none}
+}

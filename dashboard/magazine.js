@@ -799,7 +799,7 @@
       },cycle);
     },initialDelay);
   }
-  const loaderPreviews=[...document.querySelectorAll('.loader-preview')];
+  const loaderPreviews=[...document.querySelectorAll('.loader-preview:not([data-loader-extra])')];
   loaderPreviews.forEach(preview=>mountLoaderArt(preview));
   if('IntersectionObserver' in window&&!loaderReduced.matches){
     const loaderIO=new IntersectionObserver(es=>es.forEach(en=>{
@@ -855,7 +855,7 @@
     if (!actions || actions.dataset.anatomy) return;
     actions.dataset.anatomy = '1';
     actions.classList.remove('story-actions--themes');
-    const view = actions.querySelector('.prompt-action[data-prompt]');
+    const view = actions.querySelector('.prompt-action');
     const secondary = [...actions.children].find(el => el !== view);
     const title = card.querySelector('h3')?.textContent || 'study';
 
@@ -892,7 +892,7 @@
     let tertiary = view;
     if (secondary) {
       secondary.classList.add('card-action', 'card-action--secondary');
-      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-intro-try') || secondary.hasAttribute('data-component-try') || secondary.hasAttribute('data-animation-try');
+      const isTry = secondary.hasAttribute('data-theme-try') || secondary.hasAttribute('data-loader-try') || secondary.hasAttribute('data-loader-try-extra') || secondary.hasAttribute('data-theme-try-extra') || secondary.hasAttribute('data-intro-try') || secondary.hasAttribute('data-component-try') || secondary.hasAttribute('data-animation-try');
       const raw = secondary.textContent.replace(/\s*↗\s*$/, '').trim();
       const label = isTry ? 'Try on site'
         : /^explore/i.test(raw) || /^open study/i.test(raw) ? 'Explore'
