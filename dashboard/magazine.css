@@ -973,3 +973,33 @@ html{scroll-behavior:smooth}
 .vf-shell[data-vp="tablet"] .tp-toggle{right:auto;left:32px}
 .vf-shell[data-vp="phone"] .tp-toggle{right:auto;left:16px}
 .vf-shell[data-vp="phone"] .tp-toggle--segmented b,.vf-shell[data-vp="phone"] .tp-toggle--glass{padding:10px 11px}
+
+
+/* Themes toggles: compact icon-only controls, clear of centred brand
+   and the viewport widget (top-right). Long labels live in aria-label
+   and the card kicker, never inside the miniature button. */
+.tp-toggle{left:40px;top:40px;min-width:88px;width:88px;height:88px;min-height:88px;padding:0;font-size:34px}
+.tp-toggle--pill{width:132px;min-width:132px;padding:0 8px}
+.tp-toggle--pill .tt-thumb{width:64px;height:64px;font-size:30px}
+.theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(52px)}
+.tp-toggle--circle,.tp-toggle--orbital,.tp-toggle--corner,.tp-toggle--aperture{width:88px;height:88px;font-size:40px}
+.tp-toggle--segmented,.tp-toggle--glass{width:132px;min-width:132px;padding:6px}
+.tp-toggle--segmented b{flex:1;padding:20px 0;font-size:30px;text-align:center}
+.tp-toggle--rocker{width:72px;min-width:72px;height:112px;min-height:112px;top:28px}
+.tp-toggle--keycap{font-size:30px;letter-spacing:.02em}
+.vf-shell[data-vp="tablet"] .tp-toggle{left:28px;top:28px;min-width:64px;width:64px;height:64px;min-height:64px;padding:0;font-size:26px}
+.vf-shell[data-vp="tablet"] .tp-toggle--pill{width:100px;min-width:100px;padding:0 6px}
+.vf-shell[data-vp="tablet"] .tp-toggle--pill .tt-thumb{width:46px;height:46px;font-size:22px}
+.vf-shell[data-vp="tablet"] .theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(40px)}
+.vf-shell[data-vp="tablet"] .tp-toggle--circle,.vf-shell[data-vp="tablet"] .tp-toggle--orbital,.vf-shell[data-vp="tablet"] .tp-toggle--corner,.vf-shell[data-vp="tablet"] .tp-toggle--aperture{width:64px;height:64px;font-size:30px}
+.vf-shell[data-vp="tablet"] .tp-toggle--segmented,.vf-shell[data-vp="tablet"] .tp-toggle--glass{width:100px;min-width:100px;padding:5px}
+.vf-shell[data-vp="tablet"] .tp-toggle--segmented b{padding:14px 0;font-size:22px}
+.vf-shell[data-vp="tablet"] .tp-toggle--rocker{width:54px;min-width:54px;height:84px;min-height:84px;top:18px}
+.vf-shell[data-vp="phone"] .tp-toggle{left:14px;top:14px;min-width:38px;width:38px;height:38px;min-height:38px;padding:0;font-size:17px}
+.vf-shell[data-vp="phone"] .tp-toggle--pill{width:62px;min-width:62px;padding:0 4px}
+.vf-shell[data-vp="phone"] .tp-toggle--pill .tt-thumb{width:28px;height:28px;font-size:14px}
+.vf-shell[data-vp="phone"] .theme-preview.is-light .tp-toggle--pill .tt-thumb{transform:translateX(24px)}
+.vf-shell[data-vp="phone"] .tp-toggle--circle,.vf-shell[data-vp="phone"] .tp-toggle--orbital,.vf-shell[data-vp="phone"] .tp-toggle--corner,.vf-shell[data-vp="phone"] .tp-toggle--aperture{width:38px;height:38px;font-size:18px}
+.vf-shell[data-vp="phone"] .tp-toggle--segmented,.vf-shell[data-vp="phone"] .tp-toggle--glass{width:62px;min-width:62px;padding:3px}
+.vf-shell[data-vp="phone"] .tp-toggle--segmented b{padding:7px 0;font-size:13px}
+.vf-shell[data-vp="phone"] .tp-toggle--rocker{width:34px;min-width:34px;height:52px;min-height:52px;top:8px}

@@ -661,15 +661,15 @@
   const themeToggles = {
     sweep:['pill','PILL SWITCH','<span class="tt-thumb">☀</span>'],
     circle:['circle','CIRCULAR ICON','☀'],
-    fade:['text','TEXT LINK','☀ Light'],
+    fade:['text','TEXT LINK','☀'],
     slide:['rocker','VERTICAL ROCKER','☀<i></i>☾'],
-    shutter:['segmented','SEGMENTED','<b>Light</b><b>Dark</b>'],
-    diagonal:['tactical','DAY / NIGHT','DAY / NIGHT'],
-    zoom:['glass','GLASS 3-STATE','Auto · Light · Dark'],
-    split:['chevron','DUAL CHEVRON','⇄ Theme'],
+    shutter:['segmented','SEGMENTED','<b>☀</b><b>☾</b>'],
+    diagonal:['tactical','DAY / NIGHT','◐'],
+    zoom:['glass','GLASS 3-STATE','◐'],
+    split:['chevron','DUAL CHEVRON','⇄'],
     ripple:['orbital','ORBITAL RING','☀'],
     curtain:['corner','FLOATING CORNER','☀'],
-    pixel:['keycap','KEYCAP ⌘J','⌘J ☀'],
+    pixel:['keycap','KEYCAP ⌘J','⌘J'],
     flash:['aperture','HALF-CIRCLE','◐']
   };
   const miniSite = mode => `<div class="tp-site tp-site--${mode}" aria-hidden="true">
@@ -688,12 +688,12 @@
       e.stopPropagation();
       const light=preview.classList.toggle('is-light');
       btn.setAttribute('aria-pressed',String(!light));
-      if(variant==='text') btn.textContent=light?'☾ Dark':'☀ Light';
-      if(variant==='tactical') btn.textContent=light?'NIGHT':'DAY';
+      if(variant==='text') btn.textContent=light?'☾':'☀';
+      if(variant==='tactical') btn.textContent=light?'◑':'◐';
       if(['circle','orbital','corner'].includes(variant)) btn.textContent=light?'☾':'☀';
       if(variant==='pill') btn.querySelector('.tt-thumb').textContent=light?'☾':'☀';
-      if(variant==='keycap') btn.textContent=light?'⌘J ☾':'⌘J ☀';
-      if(variant==='chevron') btn.textContent=light?'⇄ Dark':'⇄ Light';
+      if(variant==='keycap') btn.textContent='⌘J';
+      if(variant==='chevron') btn.textContent='⇄';
     });
   });
 
@@ -1113,7 +1113,7 @@
     phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>'
   };
   document.querySelectorAll('#stories .story').forEach(function(card){
-    var preview=card.querySelector(':scope > .story-media, :scope > .theme-preview, :scope > .loader-preview, :scope > .intro-preview');
+    var preview=card.querySelector(':scope > .story-media, :scope > .theme-preview, :scope > .theme-preview-extra, :scope > .loader-preview, :scope > .intro-preview');
     if(!preview||preview.closest('.vf-shell'))return;
     var title=(card.querySelector('h3')||{}).textContent||'frame';
     var slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

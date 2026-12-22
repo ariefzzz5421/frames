@@ -473,3 +473,62 @@
 /* Themes layout: brand centred in nav row, toggle top-left corner */
 .tpx-nav{justify-content:center;min-height:40px}
 .tpx-toggle{right:auto;left:12px;max-width:46%}
+
+
+/* Themes T13–T100 inside Viewport Frame Shell: logical-viewport scale,
+   icon-only compact toggle top-left, brand centred, widget top-right.
+   Toggle name stays in aria-label + card kicker; no long text in button. */
+.tpx-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+.theme-preview-extra{width:100%;height:100%;aspect-ratio:auto;border-block:0}
+.tpx-site{padding:48px 56px}
+.tpx-nav{justify-content:center;min-height:54px;padding-bottom:28px}
+.tpx-brand{gap:16px;font-size:38px}
+.tpx-brand svg{width:52px;height:52px}
+.tpx-hero{margin:42px 0 12px;font-size:64px}
+.tpx-line{height:14px;margin-top:20px}
+.tpx-chips{gap:16px;margin-top:36px}
+.tpx-chips i{font-size:24px;padding:12px 22px}
+.tpx-cards{gap:22px;margin-top:36px}
+.tpx-cards i{height:96px;border-radius:22px}
+.tpx-toggle{left:40px;top:40px;width:88px;min-width:88px;height:88px;min-height:88px;max-width:88px;padding:0;gap:0}
+.tpx-glyph{font-size:38px}
+.tpx-toggle--disc,.tpx-toggle--ring,.tpx-toggle--hex,.tpx-toggle--diamond,.tpx-toggle--seal,
+.tpx-toggle--blob,.tpx-toggle--arch,.tpx-toggle--square,.tpx-toggle--dial{width:88px;height:88px;min-height:88px}
+.tpx-toggle--capsule-v{width:64px;min-width:64px;height:124px;min-height:124px;padding:0}
+.tpx-toggle--lever{width:112px;min-width:112px;max-width:112px;justify-content:center}
+.tpx-toggle--lever::after{width:34px;height:34px;margin-left:14px}
+.tpx-toggle--wide,.tpx-toggle--ticket,.tpx-toggle--tag,.tpx-toggle--chip,.tpx-toggle--ghost,.tpx-toggle--pill{width:112px;min-width:112px;max-width:112px}
+.vf-shell[data-vp="tablet"] .tpx-site{padding:34px 40px}
+.vf-shell[data-vp="tablet"] .tpx-nav{min-height:42px;padding-bottom:20px}
+.vf-shell[data-vp="tablet"] .tpx-brand{gap:12px;font-size:28px}
+.vf-shell[data-vp="tablet"] .tpx-brand svg{width:38px;height:38px}
+.vf-shell[data-vp="tablet"] .tpx-hero{margin:30px 0 8px;font-size:46px}
+.vf-shell[data-vp="tablet"] .tpx-line{height:10px;margin-top:14px}
+.vf-shell[data-vp="tablet"] .tpx-chips{gap:12px;margin-top:26px}
+.vf-shell[data-vp="tablet"] .tpx-chips i{font-size:17px;padding:9px 16px}
+.vf-shell[data-vp="tablet"] .tpx-cards{gap:16px;margin-top:26px}
+.vf-shell[data-vp="tablet"] .tpx-cards i{height:70px;border-radius:16px}
+.vf-shell[data-vp="tablet"] .tpx-toggle{left:28px;top:28px;width:64px;min-width:64px;height:64px;min-height:64px;max-width:64px}
+.vf-shell[data-vp="tablet"] .tpx-glyph{font-size:28px}
+.vf-shell[data-vp="tablet"] .tpx-toggle--disc,.vf-shell[data-vp="tablet"] .tpx-toggle--ring,.vf-shell[data-vp="tablet"] .tpx-toggle--hex,.vf-shell[data-vp="tablet"] .tpx-toggle--diamond,.vf-shell[data-vp="tablet"] .tpx-toggle--seal,
+.vf-shell[data-vp="tablet"] .tpx-toggle--blob,.vf-shell[data-vp="tablet"] .tpx-toggle--arch,.vf-shell[data-vp="tablet"] .tpx-toggle--square,.vf-shell[data-vp="tablet"] .tpx-toggle--dial{width:64px;height:64px;min-height:64px}
+.vf-shell[data-vp="tablet"] .tpx-toggle--capsule-v{width:48px;min-width:48px;height:92px;min-height:92px}
+.vf-shell[data-vp="tablet"] .tpx-toggle--lever,.vf-shell[data-vp="tablet"] .tpx-toggle--wide,.vf-shell[data-vp="tablet"] .tpx-toggle--ticket,.vf-shell[data-vp="tablet"] .tpx-toggle--tag,.vf-shell[data-vp="tablet"] .tpx-toggle--chip,.vf-shell[data-vp="tablet"] .tpx-toggle--ghost,.vf-shell[data-vp="tablet"] .tpx-toggle--pill{width:84px;min-width:84px;max-width:84px}
+.vf-shell[data-vp="tablet"] .tpx-toggle--lever::after{width:24px;height:24px;margin-left:10px}
+.vf-shell[data-vp="phone"] .tpx-site{padding:14px 16px}
+.vf-shell[data-vp="phone"] .tpx-nav{min-height:24px;padding-bottom:9px}
+.vf-shell[data-vp="phone"] .tpx-brand{gap:6px;font-size:14px}
+.vf-shell[data-vp="phone"] .tpx-brand svg{width:20px;height:20px}
+.vf-shell[data-vp="phone"] .tpx-hero{margin:14px 0 4px;font-size:23px}
+.vf-shell[data-vp="phone"] .tpx-line{height:5px;margin-top:7px}
+.vf-shell[data-vp="phone"] .tpx-chips{gap:6px;margin-top:12px}
+.vf-shell[data-vp="phone"] .tpx-chips i{font-size:8.5px;padding:4px 8px}
+.vf-shell[data-vp="phone"] .tpx-cards{gap:8px;margin-top:12px}
+.vf-shell[data-vp="phone"] .tpx-cards i{height:36px;border-radius:8px}
+.vf-shell[data-vp="phone"] .tpx-toggle{left:12px;top:10px;width:36px;min-width:36px;height:36px;min-height:36px;max-width:36px}
+.vf-shell[data-vp="phone"] .tpx-glyph{font-size:16px}
+.vf-shell[data-vp="phone"] .tpx-toggle--disc,.vf-shell[data-vp="phone"] .tpx-toggle--ring,.vf-shell[data-vp="phone"] .tpx-toggle--hex,.vf-shell[data-vp="phone"] .tpx-toggle--diamond,.vf-shell[data-vp="phone"] .tpx-toggle--seal,
+.vf-shell[data-vp="phone"] .tpx-toggle--blob,.vf-shell[data-vp="phone"] .tpx-toggle--arch,.vf-shell[data-vp="phone"] .tpx-toggle--square,.vf-shell[data-vp="phone"] .tpx-toggle--dial{width:36px;height:36px;min-height:36px}
+.vf-shell[data-vp="phone"] .tpx-toggle--capsule-v{width:30px;min-width:30px;height:52px;min-height:52px}
+.vf-shell[data-vp="phone"] .tpx-toggle--lever,.vf-shell[data-vp="phone"] .tpx-toggle--wide,.vf-shell[data-vp="phone"] .tpx-toggle--ticket,.vf-shell[data-vp="phone"] .tpx-toggle--tag,.vf-shell[data-vp="phone"] .tpx-toggle--chip,.vf-shell[data-vp="phone"] .tpx-toggle--ghost,.vf-shell[data-vp="phone"] .tpx-toggle--pill{width:46px;min-width:46px;max-width:46px}
+.vf-shell[data-vp="phone"] .tpx-toggle--lever::after{width:14px;height:14px;margin-left:6px}
