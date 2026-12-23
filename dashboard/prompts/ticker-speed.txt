@@ -1,2 +1,2 @@
 TK5 Speed Counter (Digit Odometer)
-Precision number animation with requestAnimationFrame ease-out 450ms or vertical 0-9 digit roll, tabular-nums, fixed width so card never shifts. Lock exactly to formattedValue at end, reduced-motion instant final value, anti-overlap on iOS Safari, light/dark tokens.
+Precision number animation with requestAnimationFrame ease-out 450ms or vertical 0-9 digit roll, tabular-nums, fixed width so card never shifts. Lock exactly to formattedValue at end, reduced-motion instant final value, anti-overlap on iOS Safari, light/dark tokens. Show representative official asset logos (BTC, NVDA, BBCA) above the counter.

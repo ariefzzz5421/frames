@@ -12,11 +12,7 @@ var THEMES_EXTRA_ITEMS = [["Diamond Iris", "Rotary Dial", "◎", "dial", "spin",
   var LOGO = '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="21" height="21"/><rect x="12" y="12" width="21" height="21"/><rect class="tpx-logo-dot" x="15.5" y="15.5" width="5" height="5"/></svg>';
   function miniSite(mode) {
     return '<div class="tpx-site tpx-site--' + mode + '" aria-hidden="true">' +
-      '<div class="tpx-nav"><span class="tpx-brand">' + LOGO + '<b>Frames.</b></span></div>' +
-      '<span class="tpx-hero" aria-hidden="true"></span>' +
-      '<span class="tpx-line tpx-line--a"></span><span class="tpx-line tpx-line--b"></span>' +
-      '<div class="tpx-chips"><i>Collection</i><i>Themes</i><i>Icons</i></div>' +
-      '<div class="tpx-cards"><i></i><i></i><i></i></div></div>';
+      '<span class="tpx-brand">' + LOGO + '<b>Frames</b></span></div>';
   }
   function briefFor(item, num) {
     return 'Recreate the "' + item[0] + '" theme transition (' + num + ') for a light/dark toggle.\n\n' +
