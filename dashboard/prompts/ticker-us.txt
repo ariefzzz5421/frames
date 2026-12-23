@@ -1,0 +1,2 @@
+T2 US Top Market Tape
+Horizontal US stock tape for NVDA AAPL MSFT TSLA META with USD prices and clear percent badges. Mini logo 16px shrink-0, high-contrast green/red, pause on hover, dual-track seamless loop, tabular-nums, reduced motion, light/dark tokens, sample data labeled.

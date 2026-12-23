@@ -1,0 +1,2 @@
+T1 Combined Market Tape (ALL)
+Build a seamless dual-track marquee combining Crypto, US stocks, IDX, and gold/commodities with thin category separators and edge fade mask. Duplicate items as [...items,...items], animate translateX(0 to -50%), pause on hover, presets Combined | US | IDX, JetBrains Mono tabular-nums, prefers-reduced-motion static, zero overflow at 360px. Light and dark theme tokens. Label sample prices as sample data; never present them as live.
