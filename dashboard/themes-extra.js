@@ -13,7 +13,7 @@ var THEMES_EXTRA_ITEMS = [["Diamond Iris", "Rotary Dial", "◎", "dial", "spin",
   function miniSite(mode) {
     return '<div class="tpx-site tpx-site--' + mode + '" aria-hidden="true">' +
       '<div class="tpx-nav"><span class="tpx-brand">' + LOGO + '<b>Frames.</b></span></div>' +
-      '<p class="tpx-hero">Build <em>better.</em></p>' +
+      '<span class="tpx-hero" aria-hidden="true"></span>' +
       '<span class="tpx-line tpx-line--a"></span><span class="tpx-line tpx-line--b"></span>' +
       '<div class="tpx-chips"><i>Collection</i><i>Themes</i><i>Icons</i></div>' +
       '<div class="tpx-cards"><i></i><i></i><i></i></div></div>';

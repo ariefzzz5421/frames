@@ -1,2 +1,2 @@
-T3 IDX Stock Market Tape
+TK3 IDX Stock Market Tape
 IDX tape BBCA BBRI BMRI TLKM GOTO with rank #1-#5 and Rp formatting. Warm Paper light vs Obsidian dark tokens, local number format, min-w-0, whitespace-nowrap inside masked tape, pause on hover, reduced motion, sample data labeled.

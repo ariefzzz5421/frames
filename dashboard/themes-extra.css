@@ -532,3 +532,4 @@
 .vf-shell[data-vp="phone"] .tpx-toggle--capsule-v{width:30px;min-width:30px;height:52px;min-height:52px}
 .vf-shell[data-vp="phone"] .tpx-toggle--lever,.vf-shell[data-vp="phone"] .tpx-toggle--wide,.vf-shell[data-vp="phone"] .tpx-toggle--ticket,.vf-shell[data-vp="phone"] .tpx-toggle--tag,.vf-shell[data-vp="phone"] .tpx-toggle--chip,.vf-shell[data-vp="phone"] .tpx-toggle--ghost,.vf-shell[data-vp="phone"] .tpx-toggle--pill{width:46px;min-width:46px;max-width:46px}
 .vf-shell[data-vp="phone"] .tpx-toggle--lever::after{width:14px;height:14px;margin-left:6px}
+.tpx-hero{display:block;height:22px}
