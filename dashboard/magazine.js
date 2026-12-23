@@ -168,6 +168,7 @@
     renderCustomCards();
   }
   function renderCustomCards() {
+    return; /* Custom frames return with user accounts. */
     const grid = document.querySelector('#stories');
     if (!grid) return;
     grid.querySelectorAll('.story--custom').forEach(el => el.remove());
@@ -593,7 +594,8 @@
       btn.title = on ? 'Saved' : 'Bookmark';
     });
   }
-  document.querySelectorAll('.story .prompt-action, .anim-card .prompt-action[data-prompt]').forEach(action => {
+  /* Saved/bookmarks return with user accounts — no bookmark buttons for now. */
+  [].forEach(action => {
     const card0 = action.closest('.story, .anim-card');
     const slug = card0?.dataset.saveSlug || (action.dataset.prompt || '').split('/').pop().replace(/\.txt$/, '');
     if (!slug) return;
@@ -973,7 +975,7 @@
   var splashTemplate=splash.cloneNode(true);
   var done=true;
   var fallbackTimer=0;
-  function setVariant(v){document.documentElement.dataset.introVariant=v;try{localStorage.setItem('frontend-frames.intro',v);}catch(e){}
+  function setVariant(v){v='shutter';document.documentElement.dataset.introVariant=v;
     document.querySelectorAll('[data-intro-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.introVariant===v)));}
   function finish(skip){
     if(done)return; done=true;

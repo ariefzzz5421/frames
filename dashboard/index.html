@@ -14,13 +14,10 @@
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1d1d21' : '#eeece7';
       try {
-        const introParam = new URLSearchParams(location.search).get('intro');
-        const introVariants = ['shutter','zoom','fade','sweep'];
-        let introVariant = introVariants.includes(introParam) ? introParam : localStorage.getItem('frontend-frames.intro');
-        if (!introVariants.includes(introVariant)) introVariant = 'shutter';
-        document.documentElement.dataset.introVariant = introVariant;
-        if (introParam) document.documentElement.classList.add('intro-featured');
-        if ((introParam || !sessionStorage.getItem('frontend-frames.splash')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        /* Intro is locked to the default (shutter) until accounts ship:
+           stored choices and ?intro= variants are ignored. */
+        document.documentElement.dataset.introVariant = 'shutter';
+        if ((!sessionStorage.getItem('frontend-frames.splash')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('splash-on');
           sessionStorage.setItem('frontend-frames.splash', '1');
           setTimeout(() => document.documentElement.classList.remove('splash-on'), 2300);
@@ -77,46 +74,11 @@
             <a class="nav-item" href="./icons/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.2 3.9L17 18.5 12 15.7 7 18.5l1.2-5.6L4 9l5.8-.7L12 3Z"/></svg><span class="nav-name">Icons</span><span class="nav-badge nav-badge--letter" data-icon-count>…</span></a>
           </div></div>
         </div>
-        <div class="nav-group nav-section nav-frames" data-open="true" data-expanded="true">
-          <button class="nav-section-head micro" type="button" aria-expanded="true"><span>Core Sites (08)</span><span class="nav-badge" data-badge="frames">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="nav-section-body"><div class="nav-section-inner">
-            <div class="nav-row"><a class="nav-item" href="./designs/saltwake/"><span class="nav-index">01</span><span class="nav-name">Saltwake</span></a><button class="save-btn" type="button" data-save="saltwake" data-name="Saltwake" data-href="./designs/saltwake/" aria-pressed="false" aria-label="Save Saltwake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/lumora/"><span class="nav-index">02</span><span class="nav-name">Lumora</span></a><button class="save-btn" type="button" data-save="lumora" data-name="Lumora" data-href="./designs/lumora/" aria-pressed="false" aria-label="Save Lumora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/phoenix-ignis/"><span class="nav-index">03</span><span class="nav-name">Phoenix Ignis</span></a><button class="save-btn" type="button" data-save="phoenix-ignis" data-name="Phoenix Ignis" data-href="./designs/phoenix-ignis/" aria-pressed="false" aria-label="Save Phoenix Ignis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/3d-portfolio/"><span class="nav-index">04</span><span class="nav-name">3D Portfolio</span></a><button class="save-btn" type="button" data-save="3d-portfolio" data-name="3D Portfolio" data-href="./designs/3d-portfolio/" aria-pressed="false" aria-label="Save 3D Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/orvante/"><span class="nav-index">05</span><span class="nav-name">Orvante</span></a><button class="save-btn" type="button" data-save="orvante" data-name="Orvante" data-href="./designs/orvante/" aria-pressed="false" aria-label="Save Orvante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/leon-vasari/"><span class="nav-index">06</span><span class="nav-name">Leon Vasari</span></a><button class="save-btn" type="button" data-save="leon-vasari" data-name="Leon Vasari" data-href="./designs/leon-vasari/" aria-pressed="false" aria-label="Save Leon Vasari"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/nature-portfolio/"><span class="nav-index">07</span><span class="nav-name">Nature Portfolio</span></a><button class="save-btn" type="button" data-save="nature-portfolio" data-name="Nature Portfolio" data-href="./designs/nature-portfolio/" aria-pressed="false" aria-label="Save Nature Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-            <div class="nav-row"><a class="nav-item" href="./designs/ai-runtime/"><span class="nav-index">08</span><span class="nav-name">AI Runtime</span></a><button class="save-btn" type="button" data-save="ai-runtime" data-name="AI Runtime" data-href="./designs/ai-runtime/" aria-pressed="false" aria-label="Save AI Runtime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>
-          </div></div>
-        </div>
-        <div class="nav-group nav-section" data-open="false">
-          <button class="nav-section-head micro" type="button" aria-expanded="false"><span>Extend</span><span class="nav-badge" data-badge="extend">0</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="nav-section-body"><div class="nav-section-inner">
+        <div class="nav-group nav-legend-group">
             <div class="cat-legend micro" aria-label="Frame categories"><span><b>A</b> Animation</span><span><b>C</b> Components</span><span><b>L</b> Loaders</span><span><b>S</b> Core Sites</span><span><b>T</b> Themes</span><span><b>I</b> Intro</span></div>
-            <button class="nav-item add-frame-open" type="button" id="add-frame-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-name">Add Frame</span></button>
-            <button class="nav-item saved-toggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span class="nav-name">Saved</span><span class="nav-badge" data-badge="saved">0</span></button>
-            <div class="saved-more"><div class="saved-more-inner"><div class="saved-list"><p class="nav-empty">Nothing saved yet — tap the star on a frame.</p></div></div></div>
-            <div class="custom-list"></div>
-          </div></div>
         </div>
-        <div class="nav-group nav-section" data-open="false">
-          <button class="nav-section-head micro" type="button" aria-expanded="false"><span>Meta</span><span class="nav-badge" data-badge="meta"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="nav-section-body"><div class="nav-section-inner">
-            <a class="nav-item" href="https://github.com/ariefzzz5421/Frontend-Frames" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></svg><span class="nav-name">Repository</span></a>
-            <a class="nav-item" href="https://ariefz.xyz/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z"/></svg><span class="nav-name">ariefz.xyz</span></a>
-            <button class="nav-item customize-open-btn" type="button" id="customize-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="16" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/></svg><span class="nav-name">Customize</span></button>
-            <p class="nav-label micro nav-label--sub">Intro</p>
-            <div class="intro-switcher" role="group" aria-label="Intro style">
-              <button type="button" data-intro-variant="shutter">Shutter</button>
-              <button type="button" data-intro-variant="zoom">Zoom</button>
-              <button type="button" data-intro-variant="fade">Fade</button>
-              <button type="button" data-intro-variant="sweep">Sweep</button>
-            </div>
-            <button class="nav-item" type="button" id="intro-replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="nav-name">Replay intro</span></button>
-            <button class="nav-item prompt-action" type="button" data-prompt="./prompts/intro-switcher.txt" data-title="Intro Switcher" data-number="Featured"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 13h6"/></svg><span class="nav-name">Intro brief</span><span class="nav-badge">Featured</span></button>
+        <div class="nav-group nav-lang-group">
             <button class="nav-item lang-open" type="button" aria-haspopup="dialog" aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z"/></svg><img class="lang-current-flag" src="https://flagcdn.com/w80/us.png" alt="" width="24" height="18" loading="lazy"><span class="nav-name lang-current-name">English</span><svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          </div></div>
         </div>
       </nav>
     </aside>
@@ -129,7 +91,7 @@
           <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="frame-back" x="3" y="3" width="21" height="21" rx="1"/><rect class="frame-front" x="12" y="12" width="21" height="21" rx="1"/><rect class="frame-dot" x="15.5" y="15.5" width="5" height="5"/></svg>
           <span class="brand-name">Frames<span>Interface magazine</span></span>
         </a>
-        <nav class="topnav" aria-label="Categories"><a href="./">Collection</a><a href="./?cat=core#collection">Core Sites</a><a href="./?cat=intros#collection">Intro <b>100</b></a><a href="./animation/">Animation <b>50</b></a><a href="./?cat=components#collection">Components <b>50</b></a><a href="./?cat=loaders#collection">Loaders <b>100</b></a><a href="./?cat=themes#collection">Themes <b>100</b></a><a href="./icons/">Icons <b data-icon-count>610</b></a></nav><button class="cmd-search-open" type="button" data-cmd-open aria-label="Search (Command K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button><button class="theme-toggle theme-toggle--yin-yang" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false" title="Switch theme"><span class="theme-toggle-track" aria-hidden="true"><svg class="yin-yang-disc" viewBox="0 0 48 48" focusable="false"><circle class="yy-light" cx="24" cy="24" r="23"/><path class="yy-dark" d="M24 1a23 23 0 0 1 0 46 11.5 11.5 0 0 1 0-23 11.5 11.5 0 0 0 0-23Z"/><circle class="yy-dot yy-dot--light" cx="24" cy="12.5" r="3.4"/><circle class="yy-dot yy-dot--dark" cx="24" cy="35.5" r="3.4"/><circle class="yy-ring" cx="24" cy="24" r="23"/></svg></span></button><button class="custom-cta" type="button" id="custom-open-top">+ Custom</button>
+        <nav class="topnav" aria-label="Categories"><a href="./">Collection</a><a href="./?cat=core#collection">Core Sites</a><a href="./?cat=intros#collection">Intro <b>100</b></a><a href="./animation/">Animation <b>50</b></a><a href="./?cat=components#collection">Components <b>50</b></a><a href="./?cat=loaders#collection">Loaders <b>100</b></a><a href="./?cat=themes#collection">Themes <b>100</b></a><a href="./icons/">Icons <b data-icon-count>610</b></a></nav><button class="cmd-search-open" type="button" data-cmd-open aria-label="Search (Command K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button><button class="theme-toggle theme-toggle--yin-yang" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false" title="Switch theme"><span class="theme-toggle-track" aria-hidden="true"><svg class="yin-yang-disc" viewBox="0 0 48 48" focusable="false"><circle class="yy-light" cx="24" cy="24" r="23"/><path class="yy-dark" d="M24 1a23 23 0 0 1 0 46 11.5 11.5 0 0 1 0-23 11.5 11.5 0 0 0 0-23Z"/><circle class="yy-dot yy-dot--light" cx="24" cy="12.5" r="3.4"/><circle class="yy-dot yy-dot--dark" cx="24" cy="35.5" r="3.4"/><circle class="yy-ring" cx="24" cy="24" r="23"/></svg></span></button>
       </div>
 
       <header class="shell" id="top">
