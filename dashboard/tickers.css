@@ -100,3 +100,18 @@
 .tk2-brick small{display:block;font-size:9px;letter-spacing:.14em;color:var(--color-muted);font-weight:600}
 .tk2-btns{display:flex;gap:6px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.tk2-brick-track{animation:none}.tk2-flip,.tk2-arrow,.tk2-clash .bid,.tk2-clash .ask,.tk2-clash .mid,.tk2-vol-bars i{transition:none}}
+/* TK31–TK50 Batch 3 */
+.tk3-alert{border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;transition:opacity .4s,transform .4s}
+.tk3-clock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.tk3-clock div{border:1px solid var(--color-rule);border-radius:8px;padding:8px 4px}
+.tk3-ladder{display:grid;gap:3px}
+.tk3-ladder div{display:flex;justify-content:space-between;position:relative;padding:2px 6px;font-size:11px}
+.tk3-ladder i{position:absolute;right:0;top:0;bottom:0;opacity:.22}
+.tk3-dots{display:flex;gap:5px;flex-wrap:wrap}
+.tk3-dots i{width:12px;height:12px;border-radius:50%}
+.tk3-news{overflow:hidden;white-space:nowrap;border-block:1px solid var(--color-rule);padding:10px 0}
+.tk3-scrub{width:100%;accent-color:var(--color-accent)}
+.tk3-donut{display:flex;align-items:center;gap:14px}
+.tk3-donut svg{width:96px;height:96px;flex:0 0 96px;transform:rotate(-90deg)}
+.tk3-donut circle{fill:none;stroke-width:16;cursor:pointer;transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){.tk3-alert{transition:none}}
