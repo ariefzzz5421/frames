@@ -30,3 +30,31 @@
 .ticker-live{display:flex;align-items:center;justify-content:space-between;gap:10px;border-block:1px solid var(--color-rule);padding:14px 4px;font-family:var(--font-mono);font-variant-numeric:tabular-nums;min-width:0}.ticker-live-label{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.16em;color:var(--color-muted)}.ticker-dot{width:8px;height:8px;border-radius:50%;background:#10b981;animation:ticker-pulse 1.6s infinite}@keyframes ticker-pulse{50%{opacity:.35}}.ticker-price{font-size:clamp(18px,5vw,28px);font-weight:800;white-space:nowrap;transition:color .45s}.ticker-price.flash-up{color:#059669}.ticker-price.flash-down{color:#e11d48}
 .ticker-counter{font:800 clamp(34px,9vw,58px) var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;white-space:nowrap}.ticker-counter-label{font:600 10px var(--font-mono);letter-spacing:.16em;color:var(--color-muted)}
 @media(prefers-reduced-motion:reduce){.ticker-track,.ticker-dot{animation:none}}
+/* TK6–TK15 Batch 1 */
+.ticker-tools{margin:0 0 18px}.ticker-tools .intro-tools-row{display:flex;gap:6px;flex-wrap:wrap}
+.tk-diag{transform:rotate(-2deg) scale(1.06);background:var(--color-ink);color:var(--color-sheet);border-radius:6px;padding:4px 0}
+.tk-diag .ticker-tape{border:0}.tk-diag:hover .ticker-track{animation-play-state:paused}
+.tk-arc{width:100%;height:auto;color:var(--color-ink)}.tk-arc text{font:700 13px var(--font-mono);font-variant-numeric:tabular-nums;fill:currentColor;letter-spacing:.04em}
+.tk-med{background:color-mix(in srgb,var(--color-accent) 8%,transparent)}
+.tk-scroll{overflow-y:auto;max-height:190px;border:1px solid var(--color-rule);border-radius:8px;overscroll-behavior:contain}
+.tk-scroll .ticker-tape{position:sticky;top:0;background:var(--color-sheet);z-index:1}
+.tk-scroll-pad{padding:14px;font:600 11px var(--font-mono);color:var(--color-muted);line-height:2;text-align:center}
+.tk-rail-wrap{position:relative;min-height:170px;border:1px dashed var(--color-rule);border-radius:8px;padding:16px 64px 16px 16px}
+.tk-rail-note{font:600 11px var(--font-mono);color:var(--color-muted)}
+.tk-rail{position:absolute;top:0;right:0;bottom:0;width:52px;overflow:hidden;border-left:1px solid var(--color-rule);background:var(--color-paper);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.tk-rail-track{display:flex;flex-direction:column;gap:18px;padding:12px 6px;font:700 10px var(--font-mono);font-variant-numeric:tabular-nums;animation:tk-rail-scroll 16s linear infinite;will-change:transform}
+.tk-rail:hover .tk-rail-track{animation-play-state:paused}
+@keyframes tk-rail-scroll{to{transform:translate3d(0,-50%,0)}}
+.tk-odo{display:flex;font:800 clamp(34px,9vw,54px)/1 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tk-odo-digit{display:inline-block;height:1em;overflow:hidden;width:.62em;text-align:center}
+.tk-odo-col{display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tk-odo-col span{height:1em;line-height:1}
+.tk-flap{display:flex;gap:3px;flex-wrap:wrap;font:800 clamp(18px,5vw,28px) var(--font-mono);font-variant-numeric:tabular-nums}
+.tk-flap-cell{display:inline-grid;place-items:center;min-width:1.05em;padding:8px 2px;border:1px solid var(--color-rule);border-radius:5px;background:var(--color-paper);transform-origin:center;transition:transform .18s ease}
+.tk-flap-cell.tk-flipping{transform:rotateX(-90deg)}
+.tk-scramble{font:800 clamp(24px,7vw,40px) var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk-slot{display:flex;align-items:baseline;gap:10px;font-family:var(--font-mono);font-variant-numeric:tabular-nums;min-width:0}
+.tk-slot>span:first-child{font-size:10px;letter-spacing:.16em;color:var(--color-muted)}
+.tk-slot-int{font-size:clamp(26px,7vw,42px);font-weight:800;white-space:nowrap}
+.tk-slot-dec{font-size:clamp(18px,5vw,28px);font-weight:700;color:var(--color-accent);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.tk-rail-track{animation:none}.tk-odo-col,.tk-flap-cell{transition:none}.tk-diag{transform:none}}

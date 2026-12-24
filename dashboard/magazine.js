@@ -314,7 +314,8 @@
     document.querySelectorAll('#stories .story').forEach(story => {
       const cats = (story.dataset.cat || '').split(' ');
       const tags = (story.dataset.tags || '').split(' ');
-      const introOk = !cats.includes('intros') || ((!window.__introFilter || window.__introFilter === 'all' || story.dataset.introCat === window.__introFilter) && (!window.__introTrigger || window.__introTrigger === 'all' || story.dataset.introTrigger === window.__introTrigger));
+      const tickerOk = !cats.includes('tickers') || !window.__tickerGroup || window.__tickerGroup==='all' || story.dataset.tickerGroup===window.__tickerGroup;
+      const introOk = tickerOk && (!cats.includes('intros') || ((!window.__introFilter || window.__introFilter === 'all' || story.dataset.introCat === window.__introFilter) && (!window.__introTrigger || window.__introTrigger === 'all' || story.dataset.introTrigger === window.__introTrigger)));
       const visible = introOk && (activeCat === 'all' || cats.includes(activeCat))
         && (activeTag === 'all' || tags.includes(activeTag))
         && (!q || story.textContent.toLowerCase().includes(q));
@@ -331,6 +332,7 @@
     catDropdown.set(value);
     const introTools = document.querySelector('#intro-tools');
     if (introTools) introTools.hidden = value !== 'intros';
+    const tickerTools=document.querySelector('#ticker-tools'); if(tickerTools) tickerTools.hidden=value!=='tickers';
     applyCollectionFilter();
   }
   chips.forEach(chip => chip.addEventListener('click', () => setCat(chip.dataset.catfilter)));
