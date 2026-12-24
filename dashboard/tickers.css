@@ -58,3 +58,45 @@
 .tk-slot-int{font-size:clamp(26px,7vw,42px);font-weight:800;white-space:nowrap}
 .tk-slot-dec{font-size:clamp(18px,5vw,28px);font-weight:700;color:var(--color-accent);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.tk-rail-track{animation:none}.tk-odo-col,.tk-flap-cell{transition:none}.tk-diag{transform:none}}
+/* TK16–TK30 Batch 2 */
+.tk2{font-family:var(--font-mono);font-variant-numeric:tabular-nums;min-width:0}
+.tk2-label{font-size:10px;letter-spacing:.16em;color:var(--color-muted);text-transform:uppercase}
+.tk2-hero{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+.tk2-hero .cur,.tk2-hero .dec{font-size:clamp(16px,4vw,22px);font-weight:700;opacity:.55}
+.tk2-hero .int{font-size:clamp(38px,10vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.tk2-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.tk2-big{font-size:clamp(20px,5.5vw,30px);font-weight:800;white-space:nowrap}
+.tk2-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--color-rule);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;background:var(--color-paper);transition:color .4s,border-color .4s;white-space:nowrap}
+.tk2-pill.flash-up{color:#059669;border-color:#059669}.tk2-pill.flash-down{color:#e11d48;border-color:#e11d48}
+.tk2-gas-low{color:#059669;border-color:#059669}.tk2-gas-mid{color:#d97706;border-color:#d97706}.tk2-gas-high{color:#e11d48;border-color:#e11d48}
+.tk2-flip{transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:center}
+.tk2-flip.flipping{transform:rotateX(90deg)}
+.tk2-delta{position:relative;display:flex;align-items:center;gap:10px}
+.tk2-arrow{font-size:18px;opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.tk2-arrow.pop{opacity:1;transform:translateY(0)}
+.tk2-spark{width:100%;height:64px;display:block}
+.tk2-spark polyline{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.tk2-area{transition:opacity .5s}.tk2-area.pulse{opacity:.55}
+.tk2-candles{display:flex;align-items:flex-end;gap:8px;height:84px;padding:0 4px}
+.tk2-candle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.tk2-candle i{display:block;width:2px;background:currentColor;opacity:.6}
+.tk2-candle b{display:block;width:70%;min-width:10px;border-radius:2px}
+.tk2-vol{position:relative;padding:18px 4px 6px;overflow:hidden}
+.tk2-vol-bars{position:absolute;inset:auto 0 0 0;height:72px;display:flex;align-items:flex-end;gap:4px;opacity:.28}
+.tk2-vol-bars i{flex:1;background:var(--color-accent);transform-origin:bottom;transition:transform .6s ease;border-radius:2px 2px 0 0}
+.tk2-vol-price{position:relative;font-size:clamp(24px,6vw,36px);font-weight:800}
+.tk2-heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.tk2-heat button{height:34px;border:0;border-radius:5px;cursor:pointer;padding:0}
+.tk2-legend{display:flex;justify-content:space-between;font-size:10px;color:var(--color-muted);letter-spacing:.1em}
+.tk2-clash{position:relative;height:26px;border:1px solid var(--color-rule);border-radius:999px;overflow:hidden;background:var(--color-paper)}
+.tk2-clash .bid,.tk2-clash .ask{position:absolute;top:0;bottom:0;width:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tk2-clash .bid{left:0;transform-origin:left;background:#10b981}
+.tk2-clash .ask{right:0;transform-origin:right;background:#f43f5e}
+.tk2-clash .mid{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--color-sheet);box-shadow:0 0 10px var(--color-accent);transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.tk2-bricks{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk2-brick-track{display:flex;width:max-content;animation:ticker-scroll 22s linear infinite;will-change:transform}
+.tk2-brick-seq{display:flex;gap:8px;padding-right:8px}
+.tk2-brick{border:1px solid var(--color-rule-strong);background:var(--color-paper);border-radius:6px;padding:10px 14px;font-weight:800;font-size:14px;white-space:nowrap}
+.tk2-brick small{display:block;font-size:9px;letter-spacing:.14em;color:var(--color-muted);font-weight:600}
+.tk2-btns{display:flex;gap:6px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.tk2-brick-track{animation:none}.tk2-flip,.tk2-arrow,.tk2-clash .bid,.tk2-clash .ask,.tk2-clash .mid,.tk2-vol-bars i{transition:none}}
