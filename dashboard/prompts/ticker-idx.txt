@@ -1,2 +1,2 @@
 TK3 IDX Stock Market Tape
-IDX tape BBCA BBRI BMRI TLKM GOTO with rank #1-#5 and Rp formatting. Warm Paper light vs Obsidian dark tokens, local number format, min-w-0, whitespace-nowrap inside masked tape, pause on hover, reduced motion, sample data labeled. Use official company logos for BBCA, BBRI, BMRI, TLKM, GOTO at 20px on a white rounded tile, never hash/initial placeholders.
+Top 10 IDX companies by market cap ranked #1-#10 (BBCA BBRI BMRI BREN BYAN DCII AMMN ASII TLKM DNET) with Rp formatting. Warm Paper light vs Obsidian dark tokens, local number format, min-w-0, whitespace-nowrap inside masked tape, pause on hover, reduced motion, sample data labeled with snapshot date. Official company logos at 20px on a white rounded tile, never hash/initial placeholders.

@@ -109,9 +109,8 @@
 .tpx-try[data-next="light"] .tpx-try-panel{background:#f6f5f1;color:#111318}
 .tpx-try[data-next="dark"] .tpx-try-panel{background:#0b0d12;color:#f5f5f7}
 .tpx-try .tpx-fx-layer{opacity:.8}
-.tpx-try-label{position:relative;z-index:4;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,6vw,54px);font-weight:900;line-height:1.05}
-.tpx-try-label small{display:block;margin-top:10px;font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.tpx-brand--try{position:relative;z-index:4;font-size:clamp(30px,6vw,54px)}
+.tpx-brand--try svg{width:clamp(38px,7vw,64px);height:clamp(38px,7vw,64px)}
 @media(prefers-reduced-motion:reduce){
   .tpx-site--dark,.tpx-fx-layer,.tpx-toggle,.tpx-glyph{transition:none}
   .theme-preview-extra.is-animating .tpx-toggle{animation:none}}

@@ -97,10 +97,11 @@ var THEMES_EXTRA_ITEMS = [["Diamond Iris", "Rotary Dial", "◎", "dial", "spin",
     overlay.dataset.next = next;
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-label', item[0] + ' theme transition running. Click to skip.');
+    /* Inside Try: same Frames mini-site as the card preview — only the
+       transition mechanic differs, no study name/label text. */
     overlay.innerHTML =
-      '<div class="tpx-site tpx-site--dark tpx-try-panel">' +
-        '<p class="tpx-try-label">' + item[2] + ' ' + item[0] +
-        '<small>' + num + ' · ' + item[1] + ' · switching to ' + next + '</small></p></div>' +
+      '<div class="tpx-site tpx-site--dark tpx-try-panel" aria-hidden="true">' +
+        '<span class="tpx-brand tpx-brand--try">' + LOGO + '<b>Frames</b></span></div>' +
       '<span class="tpx-fx-layer" aria-hidden="true"></span>';
     document.body.appendChild(overlay);
     var dur = parseFloat(getComputedStyle(overlay).getPropertyValue('--tpx-dur')) || 0.68;
